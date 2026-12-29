@@ -35,7 +35,7 @@ function war() {
   return `<section class="paper dense"><h2>${esc(c.title)}</h2>${c.sections.map((s) => `<h3>${esc(s.title)}</h3>${s.html}`).join('')}</section>`;
 }
 function wild() {
-  const all = Object.entries(db.handbook.scenarios).filter(([k]) => k !== 'war'), seen = new Set();
+  const all = Object.entries(db.handbook.scenarios).filter(([k]) => !['war', 'quake'].includes(k)), seen = new Set();
   return `<section class="paper dense roomy"><h2>山野速查</h2>${all.map(([, s]) => `<h3>${esc(s.label)}</h3><table>${s.first.filter(([a]) => !seen.has(a) && seen.add(a)).map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table>`).join('')}</section>`;
 }
 // 卡片是印給身邊的人看的，兩種介面都印中文

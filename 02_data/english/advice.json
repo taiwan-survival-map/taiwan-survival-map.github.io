@@ -1,6 +1,114 @@
 {
- "checked": "2026-12-29",
+ "checked": "2026-12-30",
  "sources": {
+  "nfa-home": {
+   "label": "Taiwan NFA",
+   "name": "When you are at home, National Fire Agency",
+   "url": "https://www.nfa.gov.tw/eng/index.php?code=list&flag=detail&ids=1371&article_id=8967",
+   "taiwan": true
+  },
+  "nfa-indoor": {
+   "label": "Taiwan NFA",
+   "name": "General Indoor Situation (office and home), National Fire Agency",
+   "url": "https://www.nfa.gov.tw/eng/index.php?code=list&flag=detail&ids=1371&article_id=8964",
+   "taiwan": true
+  },
+  "nfa-outdoor": {
+   "label": "Taiwan NFA",
+   "name": "When you are in an outdoor space, National Fire Agency",
+   "url": "https://www.nfa.gov.tw/eng/index.php?code=list&flag=detail&ids=1371&article_id=8965",
+   "taiwan": true
+  },
+  "nfa-limited": {
+   "label": "Taiwan NFA",
+   "name": "Earthquake emergency evacuation guidelines for people with limited mobility, National Fire Agency",
+   "url": "https://www.nfa.gov.tw/eng/index.php?code=list&flag=detail&ids=1371&article_id=8962",
+   "taiwan": true
+  },
+  "nfa-stuck": {
+   "label": "Taiwan NFA",
+   "name": "In an indoor space after the earthquake (got stuck and cannot leave the building), National Fire Agency",
+   "url": "https://www.nfa.gov.tw/eng/index.php?code=list&flag=detail&ids=1371&article_id=9005",
+   "taiwan": true
+  },
+  "nfa-after": {
+   "label": "Taiwan NFA",
+   "name": "Precautions for aftershocks, National Fire Agency",
+   "url": "https://www.nfa.gov.tw/eng/index.php?code=list&flag=detail&ids=1371&article_id=9007",
+   "taiwan": true
+  },
+  "nfa-coast": {
+   "label": "Taiwan NFA",
+   "name": "In an outdoor space after the earthquake, National Fire Agency",
+   "url": "https://www.nfa.gov.tw/eng/index.php?code=list&flag=detail&ids=1371&article_id=9006",
+   "taiwan": true
+  },
+  "tfd-lift": {
+   "label": "Taipei Fire Department",
+   "name": "Earthquake, Fire Safety Museum of Taipei City Fire Department",
+   "url": "https://fsm.119.gov.taipei/w/fsm119EN/Earthquake_21103115111401737",
+   "taiwan": true
+  },
+  "taichung": {
+   "label": "Taichung Fire Bureau",
+   "name": "Earthquake page, Taichung City Fire Bureau",
+   "url": "https://english.taichung.gov.tw/1141459/post",
+   "taiwan": true
+  },
+  "taichung-door": {
+   "label": "Taichung Fire Bureau",
+   "name": "Earthquake safety page, Taichung City Fire Bureau",
+   "url": "https://english.taichung.gov.tw/797442/post",
+   "taiwan": true
+  },
+  "fdma": {
+   "label": "Japan FDMA",
+   "name": "If you are in an elevator, Fire and Disaster Management Agency",
+   "url": "https://www.fdma.go.jp/relocation/bousai_manual/e/occ/occurrence180.html",
+   "taiwan": false
+  },
+  "usgs-quake": {
+   "label": "USGS",
+   "name": "What should I do during an earthquake?, US Geological Survey",
+   "url": "https://www.usgs.gov/faqs/what-should-i-do-during-earthquake?page=1",
+   "taiwan": false
+  },
+  "usgs-alert": {
+   "label": "USGS",
+   "name": "Be ShakeAlert Safe, US Geological Survey",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/be-shakealertr-safe",
+   "taiwan": false
+  },
+  "shakealert": {
+   "label": "USGS",
+   "name": "Be Safe, ShakeAlert",
+   "url": "https://www.shakealert.org/besafe/",
+   "taiwan": false
+  },
+  "eca": {
+   "label": "Earthquake Country Alliance",
+   "name": "Earthquake safety handout",
+   "url": "https://ready.alaska.gov/Documents/Earthquake%20Safety%20Handout_4%20pages.pdf",
+   "taiwan": false
+  },
+  "uscdc-quake": {
+   "label": "US CDC",
+   "name": "Safety Guidelines: During an Earthquake",
+   "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+   "taiwan": false
+  },
+  "uscdc-after": {
+   "label": "US CDC",
+   "name": "Stay Safe After an Earthquake",
+   "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+   "taiwan": false
+  },
+  "ready-quake": {
+   "label": "Ready.gov",
+   "name": "Earthquakes, US FEMA",
+   "url": "https://www.ready.gov/earthquakes",
+   "taiwan": false
+  },
   "mnd25": {
    "label": "Taiwan MND 2025",
    "name": "In Case of Crisis: Taiwan's National Public Safety Guide, Ministry of National Defense",
@@ -958,6 +1066,338 @@
    ]
   },
   {
+   "when": "地震時在室內",
+   "title": "Earthquake: you are indoors",
+   "topic": "quake",
+   "lines": [
+    {
+     "en": "Drop to the floor and get under a sturdy table, but not a glass one. Protect your head and neck, and hold on to a table leg.",
+     "basis": [
+      {
+       "src": "nfa-home",
+       "quote": "If there is any table nearby you, please do your best to hide under a table"
+      },
+      {
+       "src": "nfa-home",
+       "quote": "(dining table and desk are also workable, except for those that have a glass top), drop, cover and hold on."
+      },
+      {
+       "src": "nfa-home",
+       "quote": "Please hold on to the legs to protect yourself."
+      }
+     ]
+    },
+    {
+     "en": "Don't run outside.",
+     "basis": [
+      {
+       "src": "nfa-indoor",
+       "quote": "Do not get panic and run outdoors."
+      },
+      {
+       "src": "ready-quake",
+       "quote": "DO NOT run outside."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "收到地震的國家級警報",
+   "title": "You get an earthquake alert on your phone",
+   "topic": "quake",
+   "lines": [
+    {
+     "en": "Drop, cover and hold on right where you are. Don't wait to feel the shaking.",
+     "basis": [
+      {
+       "src": "usgs-alert",
+       "quote": "If you feel shaking or get an alert, immediately Drop, Cover, and Hold On,"
+      },
+      {
+       "src": "nfa-indoor",
+       "quote": "It is a must to immediately take the actions of \"Drop, Cover, and Hold On\" and get under a table or stay in a corner."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "地震時在床上",
+   "title": "Earthquake: you are in bed",
+   "topic": "quake",
+   "lines": [
+    {
+     "en": "Stay on the bed. Turn face down and protect your head and neck with a pillow.",
+     "basis": [
+      {
+       "src": "nfa-home",
+       "quote": "If you are on a bed, please turn around your body, keep your face down and protect your head and neck with a pillow."
+      },
+      {
+       "src": "nfa-home",
+       "quote": "Please stay on a bed and stay alert until the earthquake ends."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "地震時在廁所或浴室",
+   "title": "Earthquake: you are in the toilet or bathroom",
+   "topic": "quake",
+   "lines": [
+    {
+     "en": "Don't rush out. Bend down low and protect your head and neck with a plastic basin or your hands.",
+     "basis": [
+      {
+       "src": "nfa-home",
+       "quote": "Please do not rush to leave the bathtub."
+      },
+      {
+       "src": "nfa-home",
+       "quote": "Do not leave the toilet in a panic."
+      },
+      {
+       "src": "nfa-home",
+       "quote": "with surrounding objects (ex. a plastic wash basin) or directly with your hands."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "地震時在廚房",
+   "title": "Earthquake: you are in the kitchen",
+   "topic": "quake",
+   "lines": [
+    {
+     "en": "Turn off the stove only if you can reach it right away. If you can't, take cover first and don't rush to it.",
+     "basis": [
+      {
+       "src": "nfa-home",
+       "quote": "If the stove fire cannot be immediately reached, refuge in the place first."
+      },
+      {
+       "src": "nfa-home",
+       "quote": "Do not rush to the gas stove to turn off the fire as you can be harmed."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "地震時在電梯裡",
+   "title": "Earthquake: you are in a lift (elevator)",
+   "topic": "quake",
+   "lines": [
+    {
+     "en": "Crouch down. Press the buttons for all floors, and get out as soon as it stops.",
+     "basis": [
+      {
+       "src": "tfd-lift",
+       "quote": "or squat to prevent falling."
+      },
+      {
+       "src": "tfd-lift",
+       "quote": "At the same time, press the buttons of all floors and get out of the elevator once it stops immediately."
+      },
+      {
+       "src": "fdma",
+       "quote": "The basic rule is to press the buttons for all floors and get off at the first floor where the elevator stops."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "地震時在開車",
+   "title": "Earthquake: you are driving",
+   "topic": "quake",
+   "lines": [
+    {
+     "en": "Slow down, turn on your hazard lights and pull over in an open place, away from buildings, trees and overpasses. Stay in the car until the shaking stops.",
+     "basis": [
+      {
+       "src": "nfa-outdoor",
+       "quote": "turn on the hazard warning light, pull over to a vacant place,"
+      },
+      {
+       "src": "nfa-outdoor",
+       "quote": "If you can choose where to park your vehicle, please do not park next to a building, under a tree,"
+      },
+      {
+       "src": "nfa-outdoor",
+       "quote": "under a viaduct or nearby any other high-risk areas."
+      },
+      {
+       "src": "usgs-quake",
+       "quote": "STAY INSIDE your car until the shaking stops."
+      }
+     ]
+    },
+    {
+     "en": "On the coast, don't stay in the car. Go to high ground, on foot if it's close.",
+     "basis": [
+      {
+       "src": "cwa",
+       "quote": "if there are earthquake happened or quickly ebbed, the public should move to uphill place and inland."
+      },
+      {
+       "src": "nfa-coast",
+       "quote": "If the evacuation route is within a short distance, avoid using a vehicle."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "地震時在戶外",
+   "title": "Earthquake: you are outdoors",
+   "topic": "quake",
+   "lines": [
+    {
+     "en": "Protect your head and neck. Move away from buildings, signs, trees, power lines and overpasses. Don't run indoors.",
+     "basis": [
+      {
+       "src": "nfa-outdoor",
+       "quote": "you can protect your head and neck with your belonging and leave these high-risk areas."
+      },
+      {
+       "src": "nfa-outdoor",
+       "quote": "If the earthquake is in progress and you are in an outdoor space near by a building, tree or viaduct,"
+      },
+      {
+       "src": "nfa-outdoor",
+       "quote": "Do not attempt to run indoors during the earthquake."
+      },
+      {
+       "src": "tfd-lift",
+       "quote": "Avoid power lines, signboards, vehides and other hazards."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "地震時在山區",
+   "title": "Earthquake: you are in the mountains",
+   "topic": "quake",
+   "lines": [
+    {
+     "en": "Protect your head and neck. Get away from cliffs, slopes and riverbanks. Watch for falling rocks and landslides.",
+     "basis": [
+      {
+       "src": "nfa-indoor",
+       "quote": "During the earthquake, the most important thing is to protect your head and neck from harm."
+      },
+      {
+       "src": "nfa-after",
+       "quote": "Stay away from cliffs and watch out falling rocks and landslides."
+      },
+      {
+       "src": "taichung",
+       "quote": "Do not hide yourself near the wall, the river dike, the sea dike or the cliff."
+      },
+      {
+       "src": "usgs-quake",
+       "quote": "If you are in a MOUNTAINOUS AREA -- watch out for falling rock, landslides, trees,"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "地震時坐輪椅",
+   "title": "Earthquake: you use a wheelchair",
+   "topic": "quake",
+   "lines": [
+    {
+     "en": "Lock the wheels and stay seated. Bend forward and protect your head and neck until the shaking stops.",
+     "basis": [
+      {
+       "src": "eca",
+       "quote": "Lock your wheels and remain seated until the shaking stops."
+      },
+      {
+       "src": "shakealert",
+       "quote": "Lock the wheels, bend forward, and cover your head and neck with your arms and hands."
+      },
+      {
+       "src": "nfa-limited",
+       "quote": "Keep bending over until the shaking stops."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "地震停了以後",
+   "title": "Earthquake: the shaking has stopped",
+   "topic": "quake",
+   "lines": [
+    {
+     "en": "Check whether anyone is hurt. Put on sturdy shoes, because there may be broken glass.",
+     "basis": [
+      {
+       "src": "ready-quake",
+       "quote": "Check yourself for injury and provide assistance to others if you have training."
+      },
+      {
+       "src": "nfa-after",
+       "quote": "To protect yourself from any injury, you can wear trousers, long sleeves, sturdy shoes and work gloves"
+      }
+     ]
+    },
+    {
+     "en": "If the building is damaged, leave by the stairs. Don't use the lift (elevator).",
+     "basis": [
+      {
+       "src": "ready-quake",
+       "quote": "If in a damaged building, go outside and quickly move away from the building."
+      },
+      {
+       "src": "nfa-after",
+       "quote": "Do not take the elevator and evacuate yourself by stairs."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "地震後被困住",
+   "title": "Earthquake: you are trapped",
+   "topic": "quake",
+   "lines": [
+    {
+     "en": "Call 119 or send a text message. Blow a whistle, or knock on a wall or metal with something hard. Don't keep shouting.",
+     "basis": [
+      {
+       "src": "nfa-stuck",
+       "quote": "If you can reach the mobile phone, please dial 119 or send a SOS message using SMS or instant messaging software!"
+      },
+      {
+       "src": "nfa-stuck",
+       "quote": "If you do not have a whistle, please find a hard object or stone and knock a solid wall or metal nearby you therewith."
+      },
+      {
+       "src": "nfa-stuck",
+       "quote": "Any panic yelling can cause an unnecessary loss of your body energy and unfavorable results"
+      }
+     ]
+    },
+    {
+     "en": "Cover your mouth and nose.",
+     "basis": [
+      {
+       "src": "nfa-stuck",
+       "quote": "In the beginning of the disaster, please cover your mouth and nose and slow down your breath."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "when": "海邊強烈搖晃、海水急退",
    "title": "On the coast: a strong earthquake, or the sea suddenly pulls back",
    "topic": null,
@@ -988,6 +1428,134 @@
   }
  ],
  "topics": [
+  {
+   "id": "quake",
+   "title": "After an earthquake",
+   "section": "地震/搖完之後",
+   "also": [
+    "地震/和空襲不一樣",
+    "地震/地震的官方說法不同"
+   ],
+   "scenarios": [
+    "quake"
+   ],
+   "lines": [
+    {
+     "en": "Check whether anyone is hurt. Put on sturdy shoes.",
+     "basis": [
+      {
+       "src": "ready-quake",
+       "quote": "Check yourself for injury and provide assistance to others if you have training."
+      },
+      {
+       "src": "nfa-after",
+       "quote": "To protect yourself from any injury, you can wear trousers, long sleeves, sturdy shoes and work gloves"
+      }
+     ]
+    },
+    {
+     "en": "If you smell gas, open a window gently and leave right away. Don't use lighters, light switches or anything electrical. Once you are outside, call 119.",
+     "basis": [
+      {
+       "src": "nfa-after",
+       "quote": "In case of any gas leak, open the window gently and leave the scene immediately."
+      },
+      {
+       "src": "uscdc-after",
+       "quote": "Do not use matches, lighters, appliances, or light switches until you are sure there are no gas leaks."
+      },
+      {
+       "src": "tfd-call",
+       "quote": "It’s a hot line for fires and other emergencies."
+      }
+     ]
+    },
+    {
+     "en": "If the building is damaged, leave by the stairs. Outside, stay away from damaged buildings, signs, trees and power poles.",
+     "basis": [
+      {
+       "src": "nfa-after",
+       "quote": "Do not take the elevator and evacuate yourself by stairs."
+      },
+      {
+       "src": "nfa-after",
+       "quote": "Evacuate to a vacant place and stay away from signboards, trees, buildings and utility poles."
+      },
+      {
+       "src": "nfa-after",
+       "quote": "Stay away from any damaged buildings to keep you safe."
+      }
+     ]
+    },
+    {
+     "en": "Expect aftershocks. If it shakes again, drop, cover and hold on again.",
+     "basis": [
+      {
+       "src": "ready-quake",
+       "quote": "Expect aftershocks to follow the largest shock of an earthquake."
+      },
+      {
+       "src": "uscdc-after",
+       "quote": "If you feel an aftershock, DROP, COVER, and HOLD ON."
+      }
+     ]
+    },
+    {
+     "en": "Near a slope or cliff, watch for falling rocks and landslides.",
+     "basis": [
+      {
+       "src": "nfa-coast",
+       "quote": "If you are nearby a slope or cliff, please pay great attention to falling rocks and landslide."
+      }
+     ]
+    },
+    {
+     "en": "On the coast, go to high ground. The sea can look calm and still be dangerous.",
+     "basis": [
+      {
+       "src": "nfa-coast",
+       "quote": "If you are in an area with high risk of tsunami, you are urged to immediately move to a highland"
+      },
+      {
+       "src": "nfa-coast",
+       "quote": "Attention! Even if the ocean looks calm after the earthquake, it does not mean that all risks are gone!"
+      }
+     ]
+    },
+    {
+     "en": "Official sources differ on the coast. Taiwan's weather agency says to go to high ground when a quake happens. The US CDC says to drop, cover and hold on first, then go when the shaking stops.",
+     "differs": "海邊先躲還是先跑",
+     "basis": [
+      {
+       "src": "cwa",
+       "quote": "if there are earthquake happened or quickly ebbed, the public should move to uphill place and inland."
+      },
+      {
+       "src": "uscdc-quake",
+       "quote": "If you are near the shore, drop, cover, and hold on until the shaking stops."
+      }
+     ]
+    },
+    {
+     "en": "Some local pages say to run outside or open a door first. The National Fire Agency says to take cover where you are and not run outdoors.",
+     "differs": "往外跑還是就地躲",
+     "basis": [
+      {
+       "src": "taichung",
+       "quote": "Then, run to the open space outdoors, but watch out for falling objects"
+      },
+      {
+       "src": "taichung-door",
+       "quote": "It is best to open an exit door immediately, as doors are often jammed during quakes."
+      },
+      {
+       "src": "nfa-indoor",
+       "quote": "Do not get panic and run outdoors."
+      }
+     ]
+    }
+   ]
+  },
   {
    "id": "bleeding",
    "title": "Heavy bleeding",

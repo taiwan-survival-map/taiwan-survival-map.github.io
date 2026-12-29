@@ -22,7 +22,7 @@ header>*{pointer-events:auto}
 #results{position:absolute;top:54px;left:0;right:0;z-index:2;max-height:44vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px #0003}
 #results button{display:block;width:100%;min-height:52px;padding:8px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
 #results small,#results p{color:var(--soft)}#results small{display:block}#results p{margin:0;padding:12px 16px}
-#scenarios{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+#scenarios{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
 #scenarios button{height:44px;border:1px solid var(--line);border-radius:22px;background:var(--bg);box-shadow:0 1px 4px #0002}
 #scenarios [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 #notice{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0 0;padding:8px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:0.875rem}
@@ -73,6 +73,7 @@ details[open]>summary::after{transform:rotate(-135deg)}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:0.9375rem;margin-bottom:12px}
 th,td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 td:first-child{min-width:7em}
+.found td{background:var(--fill);font-weight:700}.found td:first-child{box-shadow:inset 4px 0 #b42318;padding-left:12px}
 
 .near{list-style:none;padding:0!important}
 .near li{margin:0!important}
@@ -171,8 +172,9 @@ body.drilling #lang{display:none}
 .show{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:var(--fill)}#panel .show h3{margin-top:0}#panel .show p:last-child{margin-bottom:0}
 .say{font-size:1.25rem;line-height:1.5;font-weight:700}
 .phrases{list-style:none;padding:0!important}.phrases li{padding:8px 0;border-bottom:1px solid var(--line)}.phrases b{display:block;font-size:1.25rem}
+:root:lang(en) #scenarios{grid-template-columns:repeat(5,auto)}
 :root:lang(en) #scenarios button,:root:lang(en) #tabs button{padding:0 2px;font-size:.9375rem;letter-spacing:-.01em}
 :root:lang(en) .offline-base .leaflet-control-attribution::before{content:"Offline map, no roads. "}
 :root:lang(en) .leaflet-control-attribution{max-width:calc(100vw - 24px)}
 :root:lang(en) .area-label{line-height:14px}:root:lang(en) .area-label.county{display:block;min-height:0;border:0}
-@media (max-width:389px){:root:lang(en)[data-text=large] :is(#scenarios,#tabs) button{font-size:.75rem}}
+@media (max-width:389px){:root:lang(en) #scenarios{gap:4px}:root:lang(en) #scenarios button{font-size:.8125rem}:root:lang(en)[data-text=large] :is(#scenarios,#tabs) button{font-size:.75rem}:root:lang(en) .head{flex-wrap:wrap}}

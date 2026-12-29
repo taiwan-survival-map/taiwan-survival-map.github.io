@@ -129,7 +129,7 @@ function home() {
   draw(`<h2>點亮烽火台</h2>
     <p class="lead">${!lit && !due ? '一座代表一個救命動作。答對就點亮，隔幾天換個情境再考。' : `亮了 ${lit} 座，共 ${bank.skills.length} 座。${due ? `<b>今天有 ${due} 座該添柴火。</b>` : resting()}`}</p>
     ${board()}
-    <div class="only"><span id="only">只練一種</span><div role="group" aria-labelledby="only">${Object.entries(api.scenarios).map(([k, v]) => `<button type="button" data-scenario="${k}">${esc(v.label)}</button>`).join('')}</div></div>
+    <div class="only"><span id="only">只練一種</span><div role="group" aria-labelledby="only">${Object.entries(api.scenarios).filter(([k]) => bank.homework[k]).map(([k, v]) => `<button type="button" data-scenario="${k}">${esc(v.label)}</button>`).join('')}</div></div>
     ${save.cards.length ? `<details><summary>求生小卡，翻過 ${save.cards.length} 張，共 ${bank.cards.length} 張</summary><ul class="deck">${bank.cards.filter((c) => save.cards.includes(c.id)).map((c) => `<li>${esc(c.question)}<b>${esc(c.answer.quote)}</b></li>`).join('')}</ul></details>` : ''}
     ${gear()}
     ${Object.keys(save.skills).length ? `<details><summary>練習進度${keep ? '存在這支手機' : '沒有存下來'}</summary><p class="quiet">${keep ? '只記每座練到哪裡、下次日期、上次的題號和翻過的小卡。不含位置和你選的答案，也不會送出手機。' : '重新整理或關掉網頁，進度就會不見。'}</p><div class="row">${keep ? '<button class="btn" type="button" data-act="forget">清掉進度</button>' : '<button class="btn" type="button" data-act="keep">記住進度</button>'}</div></details>` : ''}

@@ -25,7 +25,7 @@ export function guideHtml(scenario, first) {
     return `<li><b>${esc(x.title)}</b>${x.lines.map((l) => (l.zh ? only(l.zh) : esc(l.en))).join(' ')}<small class="src">Checked against: ${esc(labels(x.lines))}</small></li>`;
   }).join('')}</ul>
     ${notice()}
-    <h3>First aid and outdoor dangers</h3>${near.map((x) => `<details><summary>${esc(x.title)}</summary>${list(x.lines)}${timer(x.id)}</details>`).join('')}`;
+    <h3>First aid and other dangers</h3>${near.map((x) => `<details><summary>${esc(x.title)}</summary>${list(x.lines)}${timer(x.id)}</details>`).join('')}`;
 }
 
 /** 卡片編號：急救主題是 id，第一個動作是「when:」加中文列名。 */
@@ -73,11 +73,34 @@ export const shareText = (town, at) => `I am ${town ? `in ${town.en}, ${town.cou
 
 /* ---------- 搜尋 ---------- */
 const act = (when) => `when:${when}`;
+const NONE = /broken|fractur|sprain|dislocat|\bburn|scald|chok|\bstroke|heart|chest|seizure|epilep|unconscious|faint|collaps|passed out|asthma|electr|\bfire\b|smoke|overdos|suicid|pregnan|\bfell\b|\bfall|crash|accident|head injur|concuss/;
+// 地震：和 find.js 一樣，先看傷勢和瓦斯，再看人在哪裡，沒說就給室內的做法
+const SHAKE = /earth ?quake|after ?shock|tremor|\bquake|(ground|house|building|room|floor).*\bshak|\bshak.*(ground|house|building|room|floor)/;
+const TRAPPED = /trapped|stuck|buried|rubble|collaps|pinned/;
+// q 同時提到地震和 re；test 給 ROUTES.find 用
+const quake = (re) => ({ test: (q) => SHAKE.test(q) && re.test(q.replace(new RegExp(SHAKE, 'g'), ' ')) });
 /* 由上往下第一個符合的為準。寫法和 find.js 的 ROUTES 一樣：常見說法都明寫，不靠字面猜。
    字串是英文卡片，陣列是只有中文的手冊段落。第三個值 true：只沾到邊，要先給 119。 */
 export const ROUTES = [
+  [quake(/bleed|blood/), [act('大量出血'), act('地震停了以後')]],
+  [{ test: (q) => SHAKE.test(q) && NONE.test(q.replace(TRAPPED, '')) }, [], true],
+  [quake(/\bgas\b/), ['quake']],
+  [quake(/coast|beach|shore|\bsea\b|seaside|ocean|harbou?r|tsunami/), [act('海邊強烈搖晃、海水急退')]],
+  [quake(/elevator|\blift\b/), [act('地震時在電梯裡'), act('地震後被困住')]],
+  [quake(/shelter|basement|air ?raid/), [act('地震時在室內'), 'quake']],
+  [quake(/alert|warning|alarm/), [act('收到地震的國家級警報')]],
+  [quake(/driv|\bcar\b|highway|motorway|scooter/), [act('地震時在開車')]],
+  [quake(/\bbed\b|sleep|asleep/), [act('地震時在床上')]],
+  [quake(/toilet|bathroom|shower|\bbath\b/), [act('地震時在廁所或浴室')]],
+  [quake(/kitchen|stove|cooking/), [act('地震時在廚房')]],
+  [quake(/mountain|hik(e|ing)|trail|cliff|slope|landslide|rock ?fall/), [act('地震時在山區')]],
+  [quake(/wheel ?chair|disab|mobility/), [act('地震時坐輪椅')]],
+  [quake(TRAPPED), [act('地震後被困住')]],
+  [quake(/out ?doors?|\boutside\b|street/), [act('地震時在戶外'), act('地震時在室內')]],
+  [quake(/\bafter\b|stopped|\bover\b/), [act('地震停了以後'), 'quake']],
+  [SHAKE, [act('地震時在室內'), 'quake']],
+  [/(phone|emergency|presidential|national) .*alert|alert .*phone/, [act('收到地震的國家級警報'), act('警報 1 長 2 短，或看到閃光、聽到爆炸')], true],
   [/tsunami|(sea|ocean|water) (is |has )?(suddenly )?(pull|reced|went|going|goes) ?(back|out|ing)?/, [act('海邊強烈搖晃、海水急退')]],
-  [/earth ?quake/, [act('海邊強烈搖晃、海水急退')], true],
   [/unexploded|\buxo\b|\bbombs?\b|grenade/, [act('看到未爆彈')]],
   [/mine ?field|land ?mine/, [act('懷疑站在雷區')]],
   [/gas leak|smell(s|ing)? (of )?gas|natural gas/, [['戰時撤離與移動/出門前']], true],
@@ -106,7 +129,7 @@ export const ROUTES = [
   [/\blost\b|can.?t find (the|my) (way|trail)/, [act('迷路')]],
   [/driving|\bin (a|the|my) car\b/, [act('正在開車')]],
   // 還沒有英文做法的急症：不拿字面接近的來充數，例如 stroke 不能帶到中暑
-  [/broken|fractur|sprain|dislocat|\bburn|scald|chok|\bstroke|heart|chest|seizure|epilep|unconscious|faint|collaps|passed out|asthma|electr|\bfire\b|smoke|overdos|suicid|pregnan|\bfell\b|\bfall|crash|accident|head injur|concuss/, [], true],
+  [NONE, [], true],
   [/(drink|safe|clean|purify|boil|filter)\w* .*water|water .*(drink|safe|purif|filter)|thirst|dehydrat/, [['找水與淨水/處理']]],
   [/mushroom|(ate|eaten|eat) .*(plant|berr|poison)/, [['食物：不採、不食/']], true],
 ];
@@ -116,7 +139,7 @@ export function find(text, chapterAt) {
   const q = norm(text), route = ROUTES.find(([re]) => re.test(q));
   const card = (id) => {
     const x = first(id) ?? topic(id);
-    return x && { type: 'card', card: id, title: x.title, sub: first(id) ? x.lines.map((l) => l.en ?? l.zh).join(' ') : `First aid and outdoor dangers. ${x.lines[0].en ?? ''}` };
+    return x && { type: 'card', card: id, title: x.title, sub: first(id) ? x.lines.map((l) => l.en ?? l.zh).join(' ') : `First aid and other dangers. ${x.lines[0].en ?? ''}` };
   };
   const chinese = ([path]) => {
     const [chapter, section] = path.split('/'), at = chapterAt(chapter, section);

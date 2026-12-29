@@ -74,7 +74,7 @@ def test_changed_handbook_hides_the_english(raw: dict, handbook: dict, reviewed:
 def test_sources_differing_are_not_decided_for_the_reader(raw: dict) -> None:
     """手冊列為「來源互相矛盾」的急救主題，英文要說來源不同，不能只給一種說法。"""
     said = {x["differs"] for x in every_line(raw) if x.get("differs")}
-    assert {"蛇咬包紮", "止血帶什麼時候用", "溺水 CPR 先吹氣或先按壓", "水母用醋"} <= said
+    assert {"蛇咬包紮", "止血帶什麼時候用", "溺水 CPR 先吹氣或先按壓", "水母用醋", "海邊先躲還是先跑", "往外跑還是就地躲"} <= said
 
 
 def test_every_township_has_an_official_english_name() -> None:

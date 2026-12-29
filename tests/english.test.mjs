@@ -76,7 +76,7 @@ test('切到英文後，每個情境、分頁、地點、搜尋和工具都沒�
   await page.click('#layers'); await seen('圖層'); await page.click('#layers');
   await page.click('#t-report'); await seen('還沒定位的報位置');
   await page.click('#t-near'); await page.waitForSelector('.near button');
-  for (const s of ['war', 'mountain', 'river', 'coast']) {
+  for (const s of ['war', 'quake', 'mountain', 'river', 'coast']) {
     await page.click(`#scenarios [data-key=${s}]`);
     for (const x of ['guide', 'near', 'report', 'mine']) {
       await page.click(`#t-${x}`); await settle(page);
@@ -107,7 +107,7 @@ test('中文、英文、再切回中文：每個畫面和原本一字不差，�
   await page.click('#t-near'); await page.waitForSelector('.near button'); await page.waitForTimeout(400);
   const look = async () => {
     const got = {};
-    for (const s of ['war', 'mountain']) for (const x of ['guide', 'near', 'report', 'mine']) { await page.click(`#scenarios [data-key=${s}]`); await page.click(`#t-${x}`); await settle(page); got[`${s} ${x}`] = await page.evaluate(() => [document.documentElement.lang, document.title, document.querySelector('#panel').innerHTML, document.querySelector('#scenarios').innerText, document.querySelector('#tabs').innerText, document.querySelector('#layer-box').innerHTML, document.querySelector('#q').placeholder, document.querySelector('#sos').textContent, document.querySelector('.leaflet-control-attribution').textContent].join('\n')); }
+    for (const s of ['war', 'quake', 'mountain']) for (const x of ['guide', 'near', 'report', 'mine']) { await page.click(`#scenarios [data-key=${s}]`); await page.click(`#t-${x}`); await settle(page); got[`${s} ${x}`] = await page.evaluate(() => [document.documentElement.lang, document.title, document.querySelector('#panel').innerHTML, document.querySelector('#scenarios').innerText, document.querySelector('#tabs').innerText, document.querySelector('#layer-box').innerHTML, document.querySelector('#q').placeholder, document.querySelector('#sos').textContent, document.querySelector('.leaflet-control-attribution').textContent].join('\n')); }
     return got;
   };
   const was = await look();
@@ -153,9 +153,12 @@ const ASK = [
   ['jellyfish sting', 'Jellyfish stings', /seawater/], ['heat stroke', 'Heat stroke and heat exhaustion', /119/], ['hypothermia', 'Shivering, slurred speech, unsteady walking', /wind/], ['altitude sickness', 'High on a mountain: unsteady walking, or out of breath even at rest', /Go down/],
   ['drowning', "A drowned person isn't breathing", /CPR/], ['rip current', 'A rip current is carrying you out', /parallel/], ['tsunami', 'On the coast: a strong earthquake, or the sea suddenly pulls back', /high ground/], ['air raid siren', 'Siren: 1 long and 2 short, or you see a flash or hear an explosion', /basement/], ['missile', 'Siren: 1 long and 2 short, or you see a flash or hear an explosion', /basement/],
   ['lost', 'You are lost', /stay where you are/], ['flash flood', 'The stream turns muddy or carries leaves and branches', /high ground/], ['lightning', 'Lightning', /building or a car/], ['poison gas', 'Poison gas or chemicals', /upwind/],
-  ['CPR', 'Drowning and CPR', /./, true], ['earthquake', 'On the coast: a strong earthquake, or the sea suddenly pulls back', /./, true], ['allergic reaction', 'Trouble breathing after a bee or wasp sting', /epinephrine/, true], ['gas leak', '出門前', /only in Chinese/, true], ['bear', '台灣黑熊', /only in Chinese/, true],
+  ['earthquake', 'Earthquake: you are indoors', /sturdy table/], ['the building is shaking', 'Earthquake: you are indoors', /Don't run outside/], ['aftershock', 'Earthquake: you are indoors', /sturdy table/], ['earthquake at the beach', 'On the coast: a strong earthquake, or the sea suddenly pulls back', /high ground/],
+  ['earthquake in elevator', 'Earthquake: you are in a lift (elevator)', /all floors/], ['earthquake while driving', 'Earthquake: you are driving', /hazard lights/], ['earthquake in bed', 'Earthquake: you are in bed', /pillow/], ['earthquake bathroom', 'Earthquake: you are in the toilet or bathroom', /Don't rush out/], ['earthquake kitchen', 'Earthquake: you are in the kitchen', /only if you can reach/], ['earthquake while hiking', 'Earthquake: you are in the mountains', /cliffs/], ['earthquake outside', 'Earthquake: you are outdoors', /Don't run indoors/],
+  ['earthquake wheelchair', 'Earthquake: you use a wheelchair', /Lock the wheels/], ['earthquake alert', 'You get an earthquake alert on your phone', /Drop, cover/], ['trapped after earthquake', 'Earthquake: you are trapped', /Call 119/], ['after an earthquake', 'Earthquake: the shaking has stopped', /stairs/], ['earthquake gas smell', 'After an earthquake', /./], ['earthquake bleeding', 'Heavy bleeding', /Press firmly/], ['emergency alert on phone', 'You get an earthquake alert on your phone', /./, true], ['shaking and very cold', 'Shivering, slurred speech, unsteady walking', /wind/],
+  ['CPR', 'Drowning and CPR', /./, true], ['allergic reaction', 'Trouble breathing after a bee or wasp sting', /epinephrine/, true], ['gas leak', '出門前', /only in Chinese/, true], ['bear', '台灣黑熊', /only in Chinese/, true],
   ['drinking water', '處理', /only in Chinese/],
-  ...['broken leg', 'burn', 'choking', 'heart attack', 'stroke', 'unconscious', 'fire', 'asthma', 'seizure', 'aaaa'].map((q) => [q, null, null, true]),
+  ...['earthquake broken leg', 'earthquake fire', 'broken leg', 'burn', 'choking', 'heart attack', 'stroke', 'unconscious', 'fire', 'asthma', 'seizure', 'aaaa'].map((q) => [q, null, null, true]),
 ];
 test('用英文搜尋：常見說法先給對的做法；沒有的，第一眼是可以直接撥的 119', async () => {
   const { ctx, page } = await open();
@@ -177,13 +180,14 @@ test('用英文搜尋：常見說法先給對的做法；沒有的，第一眼�
 test('英文按送出：有做法和地名就打開；沒有的停在 119，不打開別的做法', async () => {
   const { ctx, page } = await open();
   await english(page);
-  for (const q of ['stroke', 'heart attack', 'burn', 'CPR', 'allergic reaction', 'gas leak', 'altitud', 'aaaa']) {
+  for (const q of ['stroke', 'earthquake broken leg', 'emergency alert on phone', 'heart attack', 'burn', 'CPR', 'allergic reaction', 'gas leak', 'altitud', 'aaaa']) {
     await page.fill('#q', q); await page.press('#q', 'Enter'); await settle(page);
     assert.ok(await page.locator('#results .none a[href="tel:119"]').isVisible(), q);
     assert.match(await panel(page), /^War: what to do first/, q);
   }
   await page.fill('#q', 'stroke'); assert.doesNotMatch(await page.locator('#results').innerText(), /heat/i);
   await page.fill('#q', 'snake bite'); await page.press('#q', 'Enter'); await settle(page); assert.match(await panel(page), /^Snake bite/);
+  await page.fill('#q', 'earthquake'); await page.press('#q', 'Enter'); await settle(page); assert.match(await panel(page), /^Earthquake: you are indoors[\s\S]*Don't run outside/);
   await page.fill('#q', 'Daan'); await page.press('#q', 'Enter'); await page.click('#t-near'); await page.waitForSelector('.near button'); assert.match(await panel(page), /Near Da'an District/);
   await ctx.close();
 });
@@ -198,6 +202,19 @@ test('每個第一個動作和主題在英文裡都打得開，來源連結都�
     return [...Object.keys(db.english.first).map((w) => `when:${w}`), ...db.english.topics.map((t) => t.id)].filter((id) => { const d = document.createElement('div'); d.innerHTML = e.cardHtml(id); return !d.querySelector('li') || !d.querySelector('a[href="tel:119"]') || [...d.querySelectorAll('.src a')].some((a) => a.protocol !== 'https:' || a.rel !== 'noopener'); });
   });
   assert.deepEqual(bad, []); assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('地震：按鈕、第一個動作和附近都是英文，附近先寫還在搖不要跑，只列適用震災的', async () => {
+  const { ctx, page } = await open();
+  await english(page); await page.click('#scenarios [data-key=quake]');
+  const guide = await panel(page);
+  assert.match(guide, /^Earthquake: what to do first/); assert.equal(await page.locator('.first li').count(), 13);
+  assert.doesNotMatch(await page.locator('.first').innerText(), /Chinese only/);
+  assert.match(guide, /After an earthquake/);
+  await page.click('#t-near'); await page.waitForSelector('.near button');
+  assert.match(await panel(page), /still shaking, take cover where you are[\s\S]*listed for earthquakes/);
+  assert.equal(await page.locator('.near button[data-kind=airraid]').count(), 0);
   await ctx.close();
 });
 
@@ -269,6 +286,7 @@ for (const [width, height] of [[320, 568], [360, 640], [390, 844], [844, 390], [
       const hit = (sel) => page.evaluate((s) => { const el = document.querySelector(s), r = el.getBoundingClientRect(); return [[.5, .5], [.1, .5], [.9, .5]].every(([x, y]) => el.contains(document.elementFromPoint(r.left + r.width * x, r.top + r.height * y))); }, sel);
       for (const sel of ['#sos', '#lang [data-lang=zh]', '#lang [data-lang=en]', '#locate', '#layers', '#q']) assert.ok(await hit(sel), `${sel} 被蓋住`);
       const cut = () => page.evaluate(() => [...document.querySelectorAll('#scenarios button, #tabs button, #lang button, #sos, #panel .btn, #panel h2, #panel summary')].filter((e) => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+      await page.click('#scenarios [data-key=quake]');
       for (const x of ['guide', 'near', 'report', 'mine']) {
         await page.click(`#t-${x}`); await settle(page);
         await page.evaluate(() => document.querySelectorAll('#panel details').forEach((d) => { d.open = true; }));

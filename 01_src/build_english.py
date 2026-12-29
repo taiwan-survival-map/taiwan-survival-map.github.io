@@ -41,7 +41,7 @@ class Basis(Strict):
 
 
 class Line(Strict):
-    """一句話。en 要有來源原句；zh 是查不到英文依據、照手冊保留的中文；differs 是來源說法不同，指到手冊「來源互相矛盾」的主題。"""
+    """一句話。en 要有來源原句；zh 是查不到英文依據、照手冊保留的中文；differs 是來源說法不同，指到手冊「來源互相矛盾」或「地震的官方說法不同」的主題。"""
 
     en: str = ""
     zh: str = ""
@@ -107,7 +107,7 @@ def build(advice: Advice, handbook: dict, reviewed: dict[str, str]) -> tuple[dic
     """回傳（給網站的內容, 現在的指紋, 收起來的條目）。"""
     acts = {when: act for s in handbook["scenarios"].values() for when, act in s["first"]}
     sections = {f"{c['title']}/{s['title']}": plain(s["html"]) for c in handbook["chapters"] for s in c["sections"]}
-    debate = next((plain(c["html"]) for c in handbook["chapters"] if c["title"] == "來源互相矛盾"), "")
+    debate = next((plain(c["html"]) for c in handbook["chapters"] if c["title"] == "來源互相矛盾"), "") + sections.get("地震/地震的官方說法不同", "")
     bodies = {t.section: "".join(sections.get(k, "") for k in [t.section, *t.also]) if t.section in sections else "" for t in advice.topics}
     now = {f.when: mark(acts[f.when]) for f in advice.first if f.when in acts} | {k: mark(v) for k, v in bodies.items() if v}
 

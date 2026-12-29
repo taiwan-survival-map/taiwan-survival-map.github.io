@@ -13,10 +13,10 @@ SITE = ROOT / "site"
 
 
 def main() -> None:
-    # icon-512.png 只有安裝到主畫面那一刻會用到，那時一定有網路，不放進首次下載
+    # 兩張 png 圖示只有加到主畫面那一刻會用到，不放進首次下載
     files = sorted(
         p for p in SITE.rglob("*")
-        if p.is_file() and p.name not in {"sw.js", ".nojekyll", "icon-512.png"} and not {"airraid", "drill"} & set(p.relative_to(SITE).parts) and not p.name.endswith("LICENSE.txt")
+        if p.is_file() and p.name not in {"sw.js", ".nojekyll", "icon-192.png", "icon-512.png"} and not {"airraid", "drill"} & set(p.relative_to(SITE).parts) and not p.name.endswith("LICENSE.txt")
     )
     digest = hashlib.sha256()
     for p in files:

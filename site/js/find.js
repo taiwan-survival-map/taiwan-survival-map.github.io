@@ -4,10 +4,19 @@ import { norm } from './util.js';
 const read = (path, item) => ({ path, item }); // 手冊的「章/節」；item 是要先給看的那一條裡的字
 const act = (when) => ({ when }); // 「第一個動作」表格的那一列
 /* 常用說法對到手冊的哪裡，由上往下第一個符合的為準。答非所問比找不到更危險，所以常見的說法都明寫，不靠字面比對。
+   第四個值 true：兩種情況的做法相反，按送出不直接打開第一條。
    第三個值 true：手冊只有沾到邊的內容，要同時說明沒有這一項並給 119。這時只列明寫的那幾條，按送出也不打開。 */
 export const ROUTES = [
-  [/海嘯|海水.{0,6}退|海邊.*搖/, [act('海邊強烈搖晃、海水急退'), read('海岸/海嘯')]],
-  [/地震/, [act('海邊強烈搖晃、海水急退')], true],
+  [/海嘯|海水.{0,6}退|海邊.*(搖|地震)|地震.*(海邊|海灘|港口)/, [act('海邊強烈搖晃、海水急退'), read('海岸/海嘯')]],
+  // 地震：先看傷勢和瓦斯，再看人在哪裡，沒說就給室內的做法
+  [/(地震|餘震).*(流血|出血|失血)/, [act('大量出血'), act('地震停了以後'), read('地震/搖完之後')]],
+  [/(地震|餘震).*瓦斯|瓦斯.*(地震|餘震)/, [read('地震/搖完之後', '聞到瓦斯味'), read('戰時撤離與移動/出門前', '聞到瓦斯味')]],
+  [/(地震|餘震).*(空襲|地下室|防空|避難|收容)|(空襲|地下室|防空|避難|收容).*(地震|餘震)/, [read('地震/和空襲不一樣', '地下室'), act('地震時在室內')]],
+  ...[[/電梯/, '地震時在電梯裡'], [/開車|車上|車內/, '地震時在開車'], [/床|睡/, '地震時在床上'], [/廁所|浴室|洗澡/, '地震時在廁所或浴室'], [/廚房|煮|爐|關火/, '地震時在廚房'], [/山上|山區|登山|爬山|步道|落石/, '地震時在山區'],
+    [/戶外|室外|路上|騎樓/, '地震時在戶外'], [/輪椅|行動不便/, '地震時坐輪椅'], [/受困|被困|困住|壓住|倒塌/, '地震後被困住'], [/後(?!龍|壁)|停了|搖完/, '地震停了以後']]
+    .map(([re, when]) => [new RegExp(`(地震|餘震).*(${re.source})|(${re.source}).*(地震|餘震)`), [act(when), read('地震/搖晃的時候'), read('地震/搖完之後')]]),
+  [/國家級警報/, [act('收到地震的國家級警報'), act('警報 1 長 2 短，或看到閃光、聽到爆炸'), read('地震/收到地震的國家級警報')], false, true], // 地震和空襲都可能，讓人自己選
+  [/地震|餘震|房子.*搖|搖晃/, [act('地震時在室內'), read('地震/地震的第一個動作'), read('地震/搖晃的時候'), read('地震/搖完之後')]],
   [/未爆彈|炸彈|手榴彈|可疑物/, [act('看到未爆彈'), read('戰時求生/未爆彈與地雷')]],
   [/地雷|雷區/, [act('懷疑站在雷區'), read('戰時求生/未爆彈與地雷')]],
   [/毒氣|化武|化學|毒瓦斯/, [act('化學物質'), read('戰時求生/化學與核災害')]],
@@ -62,6 +71,9 @@ const ABSENT = /骨折|扭傷|脫臼|昏|暈|(失去|沒有?|無)意識|叫不�
 const NEVER = /燒傷|燙(傷|到)|燒燙|(水|油|湯).*燙|灼傷|水泡|觸電|觸到電|電到|被電(?!話)|漏電|電擊|^(農藥|殺蟲劑|除草劑|老鼠藥)|(農藥|殺蟲劑|除草劑|老鼠藥)中毒|(被|噴|潑|沾|誤).*(農藥|殺蟲劑|除草劑|老鼠藥)|(喝|吞|吃).*(漂白水|消毒水|農藥|清潔劑|洗碗精|洗衣|鹽酸|酒精|汽油|電池)|(喝|吞|吃錯|誤食).*藥/;
 // 說的是手冊有教的情況，例如「溺水昏倒」「中暑暈倒」「蜂螫過敏」
 const COVERED = /蜂|中暑|熱衰竭|熱傷害|高山|溺水|失溫|水母|沙洲|困.*(岩石|石頭|溪|河)|(溪|河).*困/;
+// 手冊的地震一章有寫這幾種，前面有「地震」時不算手冊沒有。骨折、昏倒這些還是算
+const QUAKE = /受困|被困|困(在|住)|電梯|山崩|倒塌|壓住/g;
+const missing = (q) => ABSENT.test(/地震|餘震/.test(q) ? q.replace(QUAKE, '') : q);
 // 同時還有這些情況時，那一條照樣給
 const ALSO = [[/流血|失血|止血|出血|噴血/, '大量出血'], [/爆炸|空襲|飛彈|轟炸/, '附近正在爆炸'], [/(沒有?|停止)(呼吸|心跳)/, '溺水者沒有呼吸']];
 const FILLER = /有人|如果|怎麼辦|怎麼做|怎麼|如何|處理|急救|被|了|我|的|？|\?|，|。/g;
@@ -115,20 +127,20 @@ export function findGuide(hb, text, limit = 4) {
   if (!q) return { hits: [], absent: false, sure: false };
   const same = [...index.first.values()].find((x) => x.head === whole); // 照打標題就先給那一條
   const never = NEVER.test(whole);
-  if (!same && (never || (ABSENT.test(whole) && !COVERED.test(whole)))) {
+  if (!same && (never || (missing(whole) && !COVERED.test(whole)))) {
     const also = ALSO.filter(([re, when]) => re.test(whole) && !(never && when === '溺水者沒有呼吸'));
     return { hits: also.map(([, when]) => index.first.get(when)), absent: true, sure: false };
   }
   const route = ROUTES.find(([re]) => re.test(whole));
-  let hits, sure = !!route;
+  let hits, sure = !!route && !route[3];
   if (route) {
     hits = route[1].map((t) => {
       if (t.when) return index.first.get(t.when);
       const x = index.path(t.path);
       return card(x, t.item && x.items.find((i) => i.includes(t.item)), true);
     });
-  } else hits = rank([...index.first.values()], q).slice(0, 2);
-  if (same) hits = [same, ...hits.filter((h) => h !== same)];
+  } else hits = rank([...index.first.values()].filter((x) => !x.head.startsWith('地震')), q).slice(0, 2); // 只打「廚房」「山區」的人不一定在問地震
+  if (same) { hits = [same, ...hits.filter((h) => h !== same)]; sure = true; }
   else if (route?.[2]) return { hits, absent: true, sure: false };
   const seen = (x) => hits.some((h) => h.type === 'read' && h.chapter === x.chapter && h.section === x.section);
   const tables = /^(出事先做這五件事|遇襲當下)$/; // 已經直接列出那一條，不用再列整張表

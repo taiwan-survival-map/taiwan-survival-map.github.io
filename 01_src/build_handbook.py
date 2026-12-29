@@ -20,6 +20,8 @@ OUT = ROOT / "site" / "data" / "handbook.json"
 SCENARIOS: dict[str, dict[str, Any]] = {
     "war": {"label": "戰時", "table": "遇襲當下", "rows": None,
             "chapters": ["戰時一頁速查", "戰時求生", "戰時撤離與移動", "被盤查或拘留", "戰時長期野外生活"]},
+    "quake": {"label": "地震", "table": "地震的第一個動作", "rows": None,
+              "chapters": ["地震", "求救"]},
     "mountain": {"label": "山區", "table": "出事先做這五件事",
                  "rows": ["迷路", "發抖、口齒不清、走不穩", "高山上走路不穩、休息時仍喘", "蛇咬", "蜂螫後呼吸困難"],
                  "chapters": ["出事先做這五件事", "求救", "山區", "失溫", "避難", "找水與淨水", "食物：不採、不食"]},

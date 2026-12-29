@@ -149,9 +149,10 @@ def main(public: bool = True) -> None:
         note=f"{len(bad)} 筆座標有誤，沒有畫在地圖上，但搜尋得到地址。軍事營區不顯示。實際開設與否以縣市政府公告為準。",
         **status("shelter"),
     )
+    # 同一鄉鎮、相近的點排在一起，內容不變，壓縮後的首次下載量比較小
     dump(OUT / "shelters.json", {
         "rows": [[s.lat, s.lng, s.name, s.town, strip_town(s.address, s.town), s.capacity, s.hazards.replace(",", "、"),
-                  int(s.indoor) + 2 * int(s.outdoor) + 4 * int(s.weak), int(s.quality)] for s in good],
+                  int(s.indoor) + 2 * int(s.outdoor) + 4 * int(s.weak), int(s.quality)] for s in sorted(good, key=lambda s: (s.town, s.address, s.name))],
         "noloc": [[s.name, s.town, strip_town(s.address, s.town), s.reason] for s in bad],
     })
     report["避難收容處所"] = {
@@ -210,7 +211,7 @@ def main(public: bool = True) -> None:
         note="通訊受地形、氣候和電力影響，到點也不保證打得通。" if signals else "這一版還沒匯入，請先到官方網頁下載。",
         **status("signal"),
     )
-    dump(OUT / "signals.json", {"rows": [[s.lat, s.lng, s.name, s.place, s.county, s.carriers, s.note] for s in signals]})
+    dump(OUT / "signals.json", {"rows": [[s.lat, s.lng, s.name, s.place, s.county, s.carriers, s.note] for s in sorted(signals, key=lambda s: (s.lat, s.lng))]})
     metas["base"] = SourceMeta(
         title="鄉鎮市區界線（taiwan-atlas 2021.9.20 簡化版）", agency="內政部國土測繪中心", url="https://data.gov.tw/dataset/7441",
         license=OGDL, as_of="2021-09-20", note="離線時的底圖，只有行政區界，沒有道路和地形。",

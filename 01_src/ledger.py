@@ -32,11 +32,15 @@ PARTIAL: dict[str, str] = {
     "確定對方不在附近": "原頁寫事先約定會合點，順序是手冊整理",
     "停下，雙手放在看得見的地方": "原頁寫雙手要看得見、不做突然動作",
     "先離開危險區，再就醫": "原頁談的是受攻擊後留紀錄，不是獲釋後",
+    "每個房間先看好躲哪裡": "原頁只寫一起練習三步驟、檢查避難場所，「每個房間」是手冊的話",
+    "能用手機就打 119": "原頁寫傳訊息、敲管線或牆壁、吹哨子，沒有提 119",
 }
 # 帶出整節來源的開場句
 INTRO = re.compile(r"以下|分級取自|做法依|數字取自|稱為浸水足")
 TABLE_HEADS = ("| 表現 |", "| 用途 |", "| 情況 |", "| 主題 |", "| 說法 |")
 OWN_CHAPTERS = {"戰時一頁速查", "出事先做這五件事", "常見但錯誤的做法"}
+OWN_SECTIONS = {"地震的第一個動作"}
+CONFLICTS = {"來源互相矛盾", "地震的官方說法不同"}  # 章或節
 
 
 def find_quote(url: str, quotes: dict[str, str | None]) -> tuple[bool, str | None]:
@@ -82,12 +86,12 @@ def main() -> int:
             else:
                 found.append(f"{name}：{quote}")
         note = next((why for key, why in PARTIAL.items() if key in line), "")
-        if chapter == "尚未查證":
+        if chapter == "尚未查證" or section == "地震一章沒有查到的":
             verdict = "手冊自己列為未查證"
-        elif chapter == "來源互相矛盾":
+        elif CONFLICTS & {chapter, section}:
             verdict = "來源不同，兩種並列"
         elif not used:
-            verdict = "整理或重複前文" if chapter in OWN_CHAPTERS else "手冊的整理，沒有單獨來源"
+            verdict = "整理或重複前文" if chapter in OWN_CHAPTERS or section in OWN_SECTIONS else "手冊的整理，沒有單獨來源"
         elif note:
             verdict = "只有部分支持"
         elif not found:
