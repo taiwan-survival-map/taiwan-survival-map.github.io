@@ -306,7 +306,7 @@ test('地震情境：地圖不開防空避難點，附近只列適用震災的�
   assert.equal(bad, 0);
   assert.equal(await page.locator('#l-airraid').isChecked().catch(() => false), false);
   await page.click('#t-guide'); await page.click('[data-do=drill]'); await page.click('[data-act=safe]'); await page.waitForSelector('[data-scenario=war]');
-  assert.equal(await page.locator('[data-scenario=quake]').count(), 0); // 還沒有地震題
+  await page.click('[data-scenario=quake]'); await page.waitForSelector('#drill .setup'); assert.match(await page.locator('#drill .setup').innerText(), /搖|地震/);
   assert.deepEqual(errors, []);
   await ctx.close();
 });

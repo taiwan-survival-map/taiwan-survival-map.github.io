@@ -53,8 +53,8 @@ body.drilling>#sos,body:has(#t-report[aria-selected=true])>#sos{display:none}
 #grip{position:relative;flex:none;height:26px;border:0;background:none;touch-action:none;display:grid;place-items:center}
 #grip::before{content:"";position:absolute;inset:-18px 25% 0}
 #grip i{width:44px;height:5px;border-radius:3px;background:var(--line)}
-#tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);touch-action:none}
-#tabs button{height:46px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft)}
+#tabs{flex:none;display:grid;grid-template-columns:repeat(5,auto);border-bottom:1px solid var(--line);touch-action:none}
+#tabs button{min-width:44px;height:46px;padding:0 2px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft)}
 #tabs [aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--ink)}
 #panel{flex:1;overflow:auto;overscroll-behavior:contain;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));outline-offset:-3px}
 #panel h2{margin:0 0 8px;font-size:1.25rem;line-height:1.35}#panel h3{margin:22px 0 6px;font-size:1.0625rem}#panel h4{margin:18px 0 4px;font-size:1rem}
@@ -177,8 +177,8 @@ body.drilling #lang{display:none}
 #tools{pointer-events:none}#tools>*{pointer-events:auto}
 :root:lang(en) #scenarios button,:root:lang(en) #tabs button{padding:0 2px;font-size:.9375rem;letter-spacing:-.01em}
 /* 五個英文情境要放進一排，字寬的手機也不能切掉，所以跟著螢幕寬度縮 */
-:root:lang(en) #scenarios button{font-size:min(.9375rem,3.7vw)}
+:root:lang(en) #scenarios button{font-size:min(.9375rem,3.7vw)}:root:lang(en) #tabs button{font-size:min(.9375rem,4.6vw)}:root:lang(en) .drill-tab .dock{display:none}
 :root:lang(en) .offline-base .leaflet-control-attribution::before{content:"Offline map, no roads. "}
 :root:lang(en) .leaflet-control-attribution{max-width:calc(100vw - 24px)}
 :root:lang(en) .area-label{line-height:14px}:root:lang(en) .area-label.county{display:block;min-height:0;border:0}
-@media (max-width:389px){:root:lang(en) #scenarios{gap:4px}:root:lang(en)[data-text=large] #tabs button{font-size:.75rem}:root:lang(en) .head{flex-wrap:wrap}}
+@media (max-width:389px){:root:lang(en) #scenarios{gap:4px}:root:lang(en) .head{flex-wrap:wrap}}

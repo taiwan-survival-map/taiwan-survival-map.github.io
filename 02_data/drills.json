@@ -11,10 +11,17 @@
   "溺水 CPR 先吹氣或先按壓",
   "止血帶什麼時候用",
   "失溫時手腳能不能加熱",
-  "看到黑熊要不要出聲"
+  "看到黑熊要不要出聲",
+  "往外跑還是就地躲",
+  "先開門",
+  "先關火、關瓦斯",
+  "能不能站在騎樓下",
+  "停車後留不留在車內",
+  "海邊先躲還是先跑"
  ],
  "homework": {
   "war": "到「附近」看離家最近的兩個避難點，親自去問平時有沒有開。",
+  "quake": "今晚看好每個房間要躲哪裡，全家一起練一次趴下、掩護、穩住。",
   "mountain": "下次上山前，把路線附近的可通訊點抄在紙本地圖上。",
   "river": "下次到溪邊，下水前先看好兩側哪裡能往高處走。",
   "coast": "下次到海邊，先找好往高處的路，和 3 樓以上的堅固建築。"
@@ -1215,9 +1222,519 @@
     "https://www.weather.gov/ilm/ripcurrents"
    ],
    "reviewed_on": "2026-12-29"
+  },
+  {
+   "id": "quake-01",
+   "scenario": "quake",
+   "kind": "choose",
+   "level": 1,
+   "title": "在家吃飯時地震",
+   "setup": "假設你住七樓，正在餐桌旁吃晚餐，突然搖得很厲害。餐桌是木頭的，很堅固。",
+   "options": [
+    {
+     "result": "right",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "躲到桌下，玻璃桌除外，抓穩桌腳"
+     }
+    },
+    {
+     "text": "站到窗邊，看外面的樓有沒有晃",
+     "result": "harm",
+     "breaks": "玻璃破了，碎片會先打到你。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "離開玻璃窗、吊燈、櫥櫃和冰箱"
+     }
+    },
+    {
+     "text": "去扶住快倒的櫥櫃和冰箱",
+     "result": "harm",
+     "breaks": "又重又高的東西倒下來，人會被壓在下面。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "離開玻璃窗、吊燈、櫥櫃和冰箱"
+     }
+    }
+   ],
+   "basis": "tw_official",
+   "source_urls": [
+    "https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html"
+   ],
+   "reviewed_on": "2026-12-30"
+  },
+  {
+   "id": "quake-02",
+   "scenario": "quake",
+   "kind": "choose",
+   "level": 1,
+   "title": "半夜被搖醒",
+   "setup": "假設半夜你睡在八樓，被劇烈搖晃驚醒，房間很暗。",
+   "options": [
+    {
+     "result": "right",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "留在床上，轉身趴下，用枕頭護住頭頸"
+     }
+    },
+    {
+     "text": "摸黑下床，找手機和眼鏡",
+     "result": "harm",
+     "breaks": "看不見地上的東西，搖晃中也容易跌倒。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "慌亂起身可能更危險"
+     }
+    },
+    {
+     "text": "衝去浴室，躲在牆角",
+     "result": "harm",
+     "breaks": "要在搖晃中走一段路，浴室又窄又滑。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "不要為了躲廁所特地跑過去"
+     }
+    }
+   ],
+   "basis": "tw_official",
+   "source_urls": [
+    "https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html",
+    "https://tfc-taiwan.org.tw/?p=108668"
+   ],
+   "reviewed_on": "2026-12-30"
+  },
+  {
+   "id": "quake-05",
+   "scenario": "quake",
+   "kind": "choose",
+   "level": 1,
+   "title": "牆壁裂了大縫",
+   "setup": "假設地震剛停，你住六樓，家裡沒有人受傷。牆壁裂了一道大縫，水泥一直掉下來。",
+   "options": [
+    {
+     "result": "right",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖完之後",
+      "quote": "房子受損就儘速離開，走樓梯，不搭電梯"
+     }
+    },
+    {
+     "text": "搭電梯下樓，比較快",
+     "result": "harm",
+     "breaks": "餘震或停電時，人會困在電梯裡。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖完之後",
+      "quote": "走樓梯，不搭電梯"
+     }
+    },
+    {
+     "text": "留在家裡，等餘震過了再說",
+     "result": "harm",
+     "breaks": "房子已經受損。餘震可能拖好幾個月，等不完。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖完之後",
+      "quote": "大地震後 3 到 6 個月內都可能常有餘震"
+     }
+    }
+   ],
+   "basis": "tw_official",
+   "source_urls": [
+    "https://scweb.cwa.gov.tw/zh-tw/page/intro/11/"
+   ],
+   "reviewed_on": "2026-12-30"
+  },
+  {
+   "id": "quake-11",
+   "scenario": "quake",
+   "kind": "choose",
+   "level": 2,
+   "title": "辦公室裡開始搖",
+   "setup": "假設你在十樓坐在辦公桌前，燈開始大力搖晃。同事站起來，往電梯走。",
+   "options": [
+    {
+     "result": "right",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "躲到桌下，玻璃桌除外，抓穩桌腳"
+     }
+    },
+    {
+     "text": "跟同事一起搭電梯下樓",
+     "result": "harm",
+     "breaks": "電梯可能停在半路，人就困在裡面。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "絕對不要進電梯"
+     }
+    },
+    {
+     "text": "往地下室跑，那裡最安全",
+     "result": "harm",
+     "breaks": "這是空襲的做法。邊搖邊跑容易跌倒，也沒有護住頭。",
+     "ref": {
+      "chapter": "地震",
+      "section": "和空襲不一樣",
+      "quote": "地震搖晃時就地躲，不往地下室跑"
+     }
+    }
+   ],
+   "basis": "tw_official",
+   "source_urls": [
+    "https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html"
+   ],
+   "reviewed_on": "2026-12-30"
+  },
+  {
+   "id": "quake-12",
+   "scenario": "quake",
+   "kind": "choose",
+   "level": 2,
+   "title": "收到速報，還沒開始搖",
+   "setup": "假設你在五樓教室上課，手機收到地震速報，還沒感覺到搖。旁邊的人說「等搖了再說」。",
+   "options": [
+    {
+     "result": "right",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "躲到桌下，玻璃桌除外，抓穩桌腳"
+     }
+    },
+    {
+     "text": "聽他的，等搖了再躲",
+     "result": "harm",
+     "breaks": "可能只差幾秒，等搖起來就來不及躲好。",
+     "ref": {
+      "chapter": "地震",
+      "section": "地震的第一個動作",
+      "quote": "不用等搖晃，馬上就近趴下、掩護、穩住"
+     }
+    },
+    {
+     "text": "先打電話回家，問有沒有事",
+     "result": "harm",
+     "breaks": "能躲的那幾秒，全用在撥電話。",
+     "ref": {
+      "chapter": "地震",
+      "section": "地震的第一個動作",
+      "quote": "不用等搖晃，馬上就近趴下、掩護、穩住"
+     }
+    }
+   ],
+   "basis": "tw_official",
+   "source_urls": [
+    "https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html"
+   ],
+   "reviewed_on": "2026-12-30"
+  },
+  {
+   "id": "quake-21",
+   "scenario": "quake",
+   "kind": "choose",
+   "level": 2,
+   "title": "賴床時開始搖",
+   "setup": "假設早上你躺在床上滑手機，床開始左右搖。離床有段距離的衣櫃，門晃開了。",
+   "options": [
+    {
+     "result": "right",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "留在床上，轉身趴下，用枕頭護住頭頸"
+     }
+    },
+    {
+     "text": "跳下床，去壓住衣櫃門",
+     "result": "harm",
+     "breaks": "衣櫃倒下來，人剛好站在它前面。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "離開玻璃窗、吊燈、櫥櫃和冰箱"
+     }
+    },
+    {
+     "text": "坐起來，先查震度幾級",
+     "result": "partial",
+     "breaks": "人還在床上，但頭和脖子沒有護住。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "用枕頭護住頭頸"
+     }
+    }
+   ],
+   "basis": "tw_official",
+   "source_urls": [
+    "https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html"
+   ],
+   "reviewed_on": "2026-12-30"
+  },
+  {
+   "id": "quake-22",
+   "scenario": "quake",
+   "kind": "choose",
+   "level": 2,
+   "title": "飯店房間裡地震",
+   "setup": "假設你住在十二樓的飯店，剛躺上床就開始搖。你想到門後貼著逃生路線圖。",
+   "options": [
+    {
+     "result": "right",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "留在床上，轉身趴下，用枕頭護住頭頸"
+     }
+    },
+    {
+     "text": "走到門口，先看清楚路線圖",
+     "result": "harm",
+     "breaks": "搖晃中起身走動容易跌倒。路線圖等搖完再看。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "慌亂起身可能更危險"
+     }
+    },
+    {
+     "text": "躲到窗邊的沙發旁",
+     "result": "harm",
+     "breaks": "窗玻璃可能會破，碎片先打到你。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖晃的時候",
+      "quote": "離開玻璃窗、吊燈、櫥櫃和冰箱"
+     }
+    }
+   ],
+   "basis": "tw_official",
+   "source_urls": [
+    "https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html"
+   ],
+   "reviewed_on": "2026-12-30"
+  },
+  {
+   "id": "quake-31",
+   "scenario": "quake",
+   "kind": "choose",
+   "level": 2,
+   "title": "家人說先收東西",
+   "setup": "假設大地震剛停，家人都沒事。客廳的牆裂開，水泥塊掉了一地。家人說「先收存摺和衣服再走」。",
+   "options": [
+    {
+     "result": "right",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖完之後",
+      "quote": "房子受損就儘速離開，走樓梯，不搭電梯"
+     }
+    },
+    {
+     "text": "先花十分鐘收好行李",
+     "result": "harm",
+     "breaks": "多留十分鐘，餘震來時人還在裡面。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖完之後",
+      "quote": "房子受損就儘速離開"
+     }
+    },
+    {
+     "text": "開燈、點瓦斯爐，看能不能用",
+     "result": "harm",
+     "breaks": "瓦斯如果漏了，火花可能引爆。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖完之後",
+      "quote": "不點火，不開也不關電器"
+     }
+    }
+   ],
+   "basis": "tw_official",
+   "source_urls": [
+    "https://scweb.cwa.gov.tw/zh-tw/page/intro/11/",
+    "https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=1468&article_id=20171"
+   ],
+   "reviewed_on": "2026-12-30"
+  },
+  {
+   "id": "quake-32",
+   "scenario": "quake",
+   "kind": "choose",
+   "level": 2,
+   "title": "電梯的燈還亮著",
+   "setup": "假設你在九樓公司，大地震停了，沒有人受傷。牆面掉了好幾塊水泥，電梯的燈還亮著。",
+   "options": [
+    {
+     "result": "right",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖完之後",
+      "quote": "房子受損就儘速離開，走樓梯，不搭電梯"
+     }
+    },
+    {
+     "text": "趁電梯還有電，趕快搭下去",
+     "result": "harm",
+     "breaks": "燈亮著不代表安全，再搖就可能停在半路。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖完之後",
+      "quote": "走樓梯，不搭電梯"
+     }
+    },
+    {
+     "text": "回座位，等公司通知再走",
+     "result": "harm",
+     "breaks": "時間用在等通知，餘震來時人還在裡面。",
+     "ref": {
+      "chapter": "地震",
+      "section": "搖完之後",
+      "quote": "房子受損就儘速離開"
+     }
+    }
+   ],
+   "basis": "tw_official",
+   "source_urls": [
+    "https://scweb.cwa.gov.tw/zh-tw/page/intro/11/"
+   ],
+   "reviewed_on": "2026-12-30"
+  },
+  {
+   "id": "quake-03",
+   "scenario": "quake",
+   "kind": "discuss",
+   "level": 2,
+   "title": "人在一樓時地震",
+   "setup": "假設你坐在一樓的店裡，出口就在旁邊，外面是空曠的廣場。突然搖得很厲害。",
+   "options": [
+    {
+     "text": "躲到桌下，搖完再出去",
+     "result": "open",
+     "ref": {
+      "chapter": "地震",
+      "section": "地震的官方說法不同",
+      "quote": "寫不要往外跑，就地躲"
+     }
+    },
+    {
+     "text": "馬上往外跑到空曠處",
+     "result": "open",
+     "ref": {
+      "chapter": "地震",
+      "section": "地震的官方說法不同",
+      "quote": "說人在一樓、能很快出去的可以往外跑"
+     }
+    }
+   ],
+   "basis": "tw_official",
+   "source_urls": [
+    "https://scweb.cwa.gov.tw/zh-tw/guidance/faqdetail/110",
+    "https://scweb.cwa.gov.tw/zh-tw/page/intro/11/",
+    "https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html",
+    "https://tfc-taiwan.org.tw/?p=108668"
+   ],
+   "conflicts": [
+    "往外跑還是就地躲"
+   ],
+   "agree": [
+    {
+     "chapter": "地震",
+     "section": "搖晃的時候",
+     "quote": "離開玻璃窗、吊燈、櫥櫃和冰箱"
+    },
+    {
+     "chapter": "地震",
+     "section": "搖晃的時候",
+     "quote": "用雙手護住頭頸"
+    },
+    {
+     "chapter": "地震",
+     "section": "搖晃的時候",
+     "quote": "絕對不要進電梯"
+    }
+   ],
+   "reviewed_on": "2026-12-30"
+  },
+  {
+   "id": "quake-04",
+   "scenario": "quake",
+   "kind": "discuss",
+   "level": 2,
+   "title": "停車後留不留在車內",
+   "setup": "假設你在市區開車遇到地震，已經靠邊停在空曠處，還在搖。附近沒有海。",
+   "options": [
+    {
+     "text": "留在車內，等搖完",
+     "result": "open",
+     "ref": {
+      "chapter": "地震",
+      "section": "地震的官方說法不同",
+      "quote": "寫留在車內"
+     }
+    },
+    {
+     "text": "熄火，下車站在車旁",
+     "result": "open",
+     "ref": {
+      "chapter": "地震",
+      "section": "地震的官方說法不同",
+      "quote": "寫熄火後人在車旁"
+     }
+    }
+   ],
+   "basis": "tw_official",
+   "source_urls": [
+    "https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html",
+    "https://scweb.cwa.gov.tw/zh-tw/page/intro/11/",
+    "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/326/relfile/69028/63407/4fa3d109-a407-4a56-97f4-3550cff42eec.pdf"
+   ],
+   "conflicts": [
+    "停車後留不留在車內"
+   ],
+   "agree": [
+    {
+     "chapter": "地震",
+     "section": "搖晃的時候",
+     "quote": "減速，開警示燈，靠路邊空曠處停"
+    },
+    {
+     "chapter": "地震",
+     "section": "搖晃的時候",
+     "quote": "避開建築、樹和高架橋下"
+    }
+   ],
+   "reviewed_on": "2026-12-30"
   }
  ],
  "skills": [
+  {
+   "id": "quake-indoor",
+   "name": "室內地震",
+   "if": "在室內感到搖晃，旁邊有堅固的桌子",
+   "then": {
+    "chapter": "地震",
+    "section": "搖晃的時候",
+    "quote": "躲到桌下，玻璃桌除外，抓穩桌腳"
+   },
+   "practice": [
+    "quake-01",
+    "quake-11"
+   ],
+   "test": "quake-12"
+  },
   {
    "id": "war-alarm",
    "name": "空襲警報",
@@ -1249,6 +1766,36 @@
    ],
    "test": "war-22",
    "opposite": "war-alarm"
+  },
+  {
+   "id": "quake-bed",
+   "name": "床上地震",
+   "if": "躺在床上時開始搖晃",
+   "then": {
+    "chapter": "地震",
+    "section": "搖晃的時候",
+    "quote": "留在床上，轉身趴下，用枕頭護住頭頸"
+   },
+   "practice": [
+    "quake-02",
+    "quake-21"
+   ],
+   "test": "quake-22"
+  },
+  {
+   "id": "quake-after",
+   "name": "搖完離開",
+   "if": "地震停了，牆壁裂開或水泥掉落",
+   "then": {
+    "chapter": "地震",
+    "section": "搖完之後",
+    "quote": "房子受損就儘速離開，走樓梯，不搭電梯"
+   },
+   "practice": [
+    "quake-05",
+    "quake-31"
+   ],
+   "test": "quake-32"
   },
   {
    "id": "mountain-lost",

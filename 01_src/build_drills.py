@@ -18,7 +18,8 @@ HANDBOOK = ROOT / "02_data" / "snapshot" / "handbook.md"
 SRC = ROOT / "02_data" / "drills.json"
 OUT = ROOT / "site" / "drill" / "bank.json"
 REPORT = ROOT / "02_data" / "drill_check.json"
-CONFLICTS = "來源互相矛盾"
+# 手冊列出官方說法不同的兩張表。這些主題都不能出計分題
+CONFLICTS = (("來源互相矛盾", ""), ("地震", "地震的官方說法不同"))
 # 截圖單獨看會像真警報的句子，題目和畫面都不能用
 BANNED = ("這不是演習", "這不是演練", "飛彈來襲", "飛彈警報", "國家級警報", "災防告警", "請立即避難", "立即疏散")
 LINK = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
@@ -81,7 +82,7 @@ def problems(drill: Drill, sections: dict[tuple[str, str], str], topics: list[st
 def build(md: str, source: DrillFile) -> tuple[dict[str, Any], dict[str, Any]]:
     """回傳（題庫，檢查報告）。"""
     sections = split_sections(md)
-    rows = table_rows(sections.get((CONFLICTS, ""), ""))
+    rows = [r for key in CONFLICTS for r in table_rows(sections.get(key, ""))]
     topics = [plain_title(r[0]) for r in rows]
     table = {plain_title(r[0]): r[1] for r in rows}
     links = {u: label for label, u in reversed(LINK.findall(md))}

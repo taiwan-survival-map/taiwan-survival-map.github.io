@@ -53,9 +53,9 @@ const real = async (page) => {
   assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('#map')).filter), 'none');
 };
 
-test('四個情境都能玩完一輪，每題有回饋、手冊原句和來源', async () => {
+test('五個情境都能玩完一輪，每題有回饋、手冊原句和來源', async () => {
   const { ctx, page, errors } = await open();
-  for (const [i, s] of ['war', 'mountain', 'river', 'coast'].entries()) {
+  for (const [i, s] of ['war', 'quake', 'mountain', 'river', 'coast'].entries()) {
     await start(page);
     const seen = await play(page, s, { pick: i % 3, see: async (name) => {
       if (!name.endsWith('回饋')) return;
@@ -167,7 +167,7 @@ test('沒有撥號、聲音、震動、通知，也沒有像真警報的句子',
     window.AudioContext = class { constructor() { window.hits.push('audio'); } };
     HTMLMediaElement.prototype.play = () => window.hits.push('play');
   });
-  for (const s of ['war', 'mountain', 'river', 'coast']) {
+  for (const s of ['war', 'quake', 'mountain', 'river', 'coast']) {
     await start(page);
     await play(page, s, { town: '臺北市大安區', see: async (name) => {
       assert.equal(await page.locator('#drill a[href^="tel:"], #drill audio, #drill video').count(), 0);

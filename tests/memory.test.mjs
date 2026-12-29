@@ -47,7 +47,7 @@ test('手機日期亂改、存檔壞掉，都不會卡住', () => {
 });
 test('連玩 120 天：每輪的題目不重複，相反的兩座一定連著出，重測題只在隔 21 天以上出現', () => {
   const save = empty(); let now = D0, tests = 0; const kept = [];
-  for (let i = 0; i < 120; i++, now = plus(now, 1)) for (const only of [null, ['war', 'mountain', 'river', 'coast'][i % 4]]) {
+  for (let i = 0; i < 120; i++, now = plus(now, 1)) for (const only of [null, ['war', 'quake', 'mountain', 'river', 'coast'][i % 5]]) {
     const r = makeRound(BANK, save, now, only);
     assert.ok(only ? r.length === 3 : r.length >= 1 && r.length <= 3); assert.equal(new Set(r.map((x) => x.d.id)).size, r.length);
     const names = r.map((x) => x.skill?.id), a = names.indexOf('war-alarm');
@@ -60,16 +60,16 @@ test('連玩 120 天：每輪的題目不重複，相反的兩座一定連著出
     }
     if (i > 100) kept.push(nextVisit(save, now).days);
   }
-  assert.ok(kept.every((d) => d >= 0)); assert.equal(Object.keys(save.skills).length, 8);
+  assert.ok(kept.every((d) => d >= 0)); assert.equal(Object.keys(save.skills).length, BANK.skills.length);
 });
-test('照提醒回來練的人，30 天左右會遇到全部 8 題重測', () => {
+test('照提醒回來練的人，30 天左右會遇到每一座的重測題', () => {
   const save = empty(); let now = D0; const seen = new Set();
   for (let i = 0; i < 60; i++, now = plus(now, 1)) for (let n = 0; n < 2; n++) {
-    const due = Object.values(save.skills).some((p) => p.due <= now) || Object.keys(save.skills).length < 8;
+    const due = Object.values(save.skills).some((p) => p.due <= now) || Object.keys(save.skills).length < BANK.skills.length;
     if (!due) break;
     for (const { skill, d } of makeRound(BANK, save, now)) { if (d.id === skill.test) seen.add(skill.id); save.skills[skill.id] = answer(save.skills[skill.id], skill, d.id, true, now); }
   }
-  assert.equal(seen.size, 8, [...seen].join());
+  assert.equal(seen.size, BANK.skills.length, [...seen].join());
 });
 
 /* ---------- 畫面 ---------- */
@@ -77,7 +77,7 @@ async function start(page) { await page.click('#t-guide'); await page.click('[da
 const RIGHT = Object.fromEntries(BANK.drills.filter((d) => d.kind === 'choose').map((d) => [d.setup, d.options.find((o) => o.result === 'right').text]));
 async function round(page, right = true) {
   await page.click('[data-act=go]');
-  for (let i = 0; i < 3; i++) {
+  while (await page.locator('.setup').count()) { // 一輪可能少於三題
     const good = RIGHT[await page.locator('.setup').innerText()];
     await page.click('[data-act=think]');
     const n = (await page.locator('[data-option]').allInnerTexts()).findIndex((t) => (t === good) === right);

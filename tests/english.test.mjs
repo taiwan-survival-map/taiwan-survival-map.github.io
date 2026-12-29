@@ -78,7 +78,7 @@ test('切到英文後，每個情境、分頁、地點、搜尋和工具都沒�
   await page.click('#t-near'); await page.waitForSelector('.near button');
   for (const s of ['war', 'quake', 'mountain', 'river', 'coast']) {
     await page.click(`#scenarios [data-key=${s}]`);
-    for (const x of ['guide', 'near', 'report', 'mine']) {
+    for (const x of ['guide', 'near', 'report', 'mine', 'drill']) {
       await page.click(`#t-${x}`); await settle(page);
       await page.evaluate(() => document.querySelectorAll('#panel details').forEach((d) => { d.open = true; }));
       await seen(`${s} ${x}`);
@@ -107,7 +107,7 @@ test('中文、英文、再切回中文：每個畫面和原本一字不差，�
   await page.click('#t-near'); await page.waitForSelector('.near button'); await page.waitForTimeout(400);
   const look = async () => {
     const got = {};
-    for (const s of ['war', 'quake', 'mountain']) for (const x of ['guide', 'near', 'report', 'mine']) { await page.click(`#scenarios [data-key=${s}]`); await page.click(`#t-${x}`); await settle(page); got[`${s} ${x}`] = await page.evaluate(() => [document.documentElement.lang, document.title, document.querySelector('#panel').innerHTML, document.querySelector('#scenarios').innerText, document.querySelector('#tabs').innerText, document.querySelector('#layer-box').innerHTML, document.querySelector('#q').placeholder, document.querySelector('#sos').textContent, document.querySelector('.leaflet-control-attribution').textContent].join('\n')); }
+    for (const s of ['war', 'quake', 'mountain']) for (const x of ['guide', 'near', 'report', 'mine', 'drill']) { await page.click(`#scenarios [data-key=${s}]`); await page.click(`#t-${x}`); await settle(page); got[`${s} ${x}`] = await page.evaluate(() => [document.documentElement.lang, document.title, document.querySelector('#panel').innerHTML, document.querySelector('#scenarios').innerText, document.querySelector('#tabs').innerText, document.querySelector('#layer-box').innerHTML, document.querySelector('#q').placeholder, document.querySelector('#sos').textContent, document.querySelector('.leaflet-control-attribution').textContent].join('\n')); }
     return got;
   };
   const was = await look();
@@ -287,7 +287,7 @@ for (const [width, height] of [[320, 568], [360, 640], [390, 844], [844, 390], [
       for (const sel of ['#sos', '#lang [data-lang=zh]', '#lang [data-lang=en]', '#locate', '#layers', '#q']) assert.ok(await hit(sel), `${sel} 被蓋住`);
       const cut = () => page.evaluate(() => [...document.querySelectorAll('#scenarios button, #tabs button, #lang button, #sos, #panel .btn, #panel h2, #panel summary')].filter((e) => e.offsetParent && e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
       await page.click('#scenarios [data-key=quake]');
-      for (const x of ['guide', 'near', 'report', 'mine']) {
+      for (const x of ['guide', 'near', 'report', 'mine', 'drill']) {
         await page.click(`#t-${x}`); await settle(page);
         await page.evaluate(() => document.querySelectorAll('#panel details').forEach((d) => { d.open = true; }));
         assert.deepEqual(await cut(), [], x);
@@ -303,7 +303,7 @@ test('無障礙檢查：英文的四個分頁沒有嚴重問題', async () => {
   for (const colorScheme of ['light', 'dark']) {
     const { ctx, page } = await open({ colorScheme, bypassCSP: true });
     await english(page); await page.addScriptTag({ path: AXE });
-    for (const x of ['guide', 'near', 'report', 'mine']) {
+    for (const x of ['guide', 'near', 'report', 'mine', 'drill']) {
       await page.click(`#t-${x}`); await settle(page);
       const found = await page.evaluate(async () => (await window.axe.run(document, { resultTypes: ['violations'] })).violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 120)}`));
       assert.deepEqual(found, [], `${colorScheme} ${x}`);

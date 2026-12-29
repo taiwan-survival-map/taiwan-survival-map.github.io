@@ -13,7 +13,7 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 #drill-body>*{flex:none}
 #drill h2{margin:0 0 10px;font-size:1.4375rem;line-height:1.3}#drill h2:focus,#drill p:focus,#drill .card:focus{outline:none}#drill h3{margin:18px 0 6px;font-size:1.0625rem}
 #drill p{margin:0 0 10px}#drill ul,#drill ol{margin:0 0 10px;padding-left:1.4em}#drill li{margin-bottom:6px;overflow-wrap:anywhere}
-#drill .lead{font-size:1.0625rem}
+:is(#drill,.drill-tab) .lead{font-size:1.0625rem}
 #drill .btn{min-height:50px;background:light-dark(#fff,#111);border-color:var(--line);color:inherit}
 #drill .btn.main{background:light-dark(#111,#fff);color:light-dark(#fff,#111);font-size:1.0625rem}
 #drill button{touch-action:manipulation}#drill button:active{transform:scale(.98)}
@@ -37,18 +37,20 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 #drill .ifthen p{display:grid;grid-template-columns:3em 1fr;gap:4px;margin:0 0 8px;font-size:1.0625rem}#drill .ifthen p b{font-size:1.25rem;line-height:1.4}#drill .ifthen span{color:#ffc24d;font-weight:700}#drill .ifthen small{color:#c9d3db}
 #drill .why{list-style:none;padding:0}#drill .why p{margin:2px 0 0}#drill .why strong{display:block}
 #drill .note{padding:12px 14px;border-radius:10px;background:light-dark(#fff,#111)}
-#drill details{margin:0 0 10px;border-top:1px solid var(--line)}#drill summary{min-height:48px;padding:12px 0;cursor:pointer}
+:is(#drill,.drill-tab) details{margin:0 0 10px;border-top:1px solid var(--line)}:is(#drill,.drill-tab) summary{min-height:48px;padding:12px 0;cursor:pointer}
 /* 烽火台 */
-#drill .board{display:grid;grid-template-columns:minmax(0,48%) minmax(0,1fr);gap:12px;align-items:center;margin:0 0 14px;padding:12px;border-radius:16px;background:#14202b;color:#fff}
-#drill .island{width:100%;height:auto;overflow:hidden}.island .land{fill:#2f4454;stroke:#50697b;stroke-width:1}
+:is(#drill,.drill-tab) .board{display:grid;grid-template-columns:minmax(0,48%) minmax(0,1fr);gap:12px;align-items:center;margin:0 0 14px;padding:12px;border-radius:16px;background:#14202b;color:#fff}
+:is(#drill,.drill-tab) .island{width:100%;height:auto;overflow:hidden}.island .land{fill:#2f4454;stroke:#50697b;stroke-width:1}
 .island .base{fill:#93a4b1}.island .cold{fill:#5d7180}.island .flame{fill:#ffb21a}.island .glow{fill:#ffb21a;opacity:.2}.island .due .flame{fill:#b9722c}.island .due .glow{opacity:.07}.island .l4 .flame{fill:#ffe07a}
-#drill .board ul{list-style:none;margin:0;padding:0}#drill .board li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;margin:0;padding:5px 0;border-bottom:1px solid #30434f;line-height:1.3}#drill .board li:last-child{border:0}
-#drill .board b{font-weight:400;color:#c9d3db}#drill .board .lit b{font-weight:700;color:#fff}#drill .board small{grid-column:1/-1;color:#b4c1ca}#drill .board .lit small{color:#ffcf70}
-#drill .bars{display:flex;gap:3px}#drill .bars i{width:7px;height:12px;border-radius:2px;background:#30434f}#drill .bars .on{background:#ffb21a}
-#drill .only{margin:0 0 12px}#drill .only span{display:block;margin-bottom:6px;color:var(--soft)}#drill .only div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-#drill .only button{min-height:46px;padding:0 4px;border:1px solid var(--line);border-radius:12px;background:light-dark(#fff,#111)}
-#drill .deck{list-style:none;padding:0}#drill .deck b{display:block}
+:is(#drill,.drill-tab) .board ul{list-style:none;margin:0;padding:0}:is(#drill,.drill-tab) .board li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;margin:0;padding:5px 0;border-bottom:1px solid #30434f;line-height:1.3}:is(#drill,.drill-tab) .board li:last-child{border:0}
+:is(#drill,.drill-tab) .board b{font-weight:400;color:#c9d3db}:is(#drill,.drill-tab) .board .lit b{font-weight:700;color:#fff}:is(#drill,.drill-tab) .board small{grid-column:1/-1;color:#b4c1ca}:is(#drill,.drill-tab) .board .lit small{color:#ffcf70}
+:is(#drill,.drill-tab) .bars{display:flex;gap:3px}:is(#drill,.drill-tab) .bars i{width:7px;height:12px;border-radius:2px;background:#30434f}:is(#drill,.drill-tab) .bars .on{background:#ffb21a}
+:is(#drill,.drill-tab) .only{margin:0 0 12px}:is(#drill,.drill-tab) .only span{display:block;margin-bottom:6px;color:var(--soft)}:is(#drill,.drill-tab) .only div{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+:is(#drill,.drill-tab) .only button{min-height:46px;padding:0 4px;border:1px solid var(--line);border-radius:12px;background:light-dark(#fff,#111)}
+:is(#drill,.drill-tab) .deck{list-style:none;padding:0}:is(#drill,.drill-tab) .deck b{display:block}
 #drill .short .island{max-height:210px}#drill #ask .row{display:grid;grid-template-columns:1fr 1fr}
+/* 主地圖的「演練」分頁：開始鍵固定在面板下緣 */
+.drill-tab .dock{position:sticky;bottom:0;margin:0 -16px;padding:10px 16px;background:var(--bg);display:grid;gap:6px;z-index:2}.drill-tab .dock p{margin:0!important;text-align:center}
 /* 小卡 */
 #drill .card{display:grid;width:100%;min-height:260px;margin:12px 0;padding:24px 20px;border:0;border-radius:20px;background:#14202b;color:#fff;text-align:center}
 #drill .card span{display:grid;align-content:center;gap:14px}#drill .card b{font-size:1.4375rem;line-height:1.45}#drill .card small,#drill .card em{color:#c9d3db;font-style:normal;font-size:.9375rem}

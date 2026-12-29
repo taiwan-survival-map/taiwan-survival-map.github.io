@@ -27,7 +27,7 @@ def test_memory_refs_match_handbook() -> None:
     refs = [s["then"] for s in bank["skills"]] + [c["answer"] for c in bank["cards"]]
     for r in refs:
         assert r["cited"] and build_drills.plain(r["quote"]) in build_drills.plain(sections[(r["chapter"], r["section"])])
-    assert len(bank["skills"]) == 8 and len(bank["cards"]) == 12
+    assert len(bank["skills"]) == 11 and len(bank["cards"]) == 12
     assert report["收起來的烽火台"] == {} and report["下架的小卡"] == {}
     ids = {d["id"] for d in bank["drills"]}
     for s in bank["skills"]:
@@ -48,10 +48,10 @@ def test_memory_refs_every_scored_question_has_one_right_answer_from_the_skill()
 
 
 @pytest.mark.parametrize("change", [
-    lambda t: t["skills"][0].update(practice=["war-01"]),
-    lambda t: t["skills"][0].update(test="war-11"),
-    lambda t: t["skills"][0].update(opposite=None),
-    lambda t: t["skills"][4].update(practice=["river-01", "river-21"]),
+    lambda t: t["skills"][1].update(practice=["war-01"]),
+    lambda t: t["skills"][1].update(test="war-11"),
+    lambda t: t["skills"][1].update(opposite=None),
+    lambda t: t["skills"][7].update(practice=["river-01", "river-21"]),
     lambda t: t["cards"][0].update(question="沒有問號"),
     lambda t: t["cards"][0].update(rare=True),
 ])
@@ -65,7 +65,7 @@ def test_memory_refs_reject_malformed_skills(change: Callable[[dict[str, Any]], 
 def test_memory_stale_question_puts_the_whole_beacon_away() -> None:
     changed = MD.replace("立刻離水，往兩側高處走", "馬上離開水面，往高處走")
     bank, report = build_drills.build(changed, SOURCE)
-    assert set(report["收起來的烽火台"]) == {"river-rise"} and len(bank["skills"]) == 7 and len(bank["cards"]) == 12
+    assert set(report["收起來的烽火台"]) == {"river-rise"} and len(bank["skills"]) == 10 and len(bank["cards"]) == 12
     build_handbook.build(changed)
 
 
@@ -77,4 +77,4 @@ def test_memory_stale_wrong_option_quote_also_counts() -> None:
 
 def test_memory_stale_card_drops_alone() -> None:
     bank, report = build_drills.build(MD.replace("一長聲 90 秒", "一長聲"), SOURCE)
-    assert set(report["下架的小卡"]) == {"card-09"} and len(bank["cards"]) == 11 and len(bank["skills"]) == 8
+    assert set(report["下架的小卡"]) == {"card-09"} and len(bank["cards"]) == 11 and len(bank["skills"]) == 11

@@ -1,7 +1,7 @@
 {
  "說明": "由 01_src/build_drills.py 產生",
  "手冊版本": "33c51d7d370d",
- "題目數": 26,
+ "題目數": 37,
  "上架": [
   "war-01",
   "war-02",
@@ -28,12 +28,26 @@
   "coast-11",
   "coast-12",
   "coast-21",
-  "coast-22"
+  "coast-22",
+  "quake-01",
+  "quake-02",
+  "quake-05",
+  "quake-11",
+  "quake-12",
+  "quake-21",
+  "quake-22",
+  "quake-31",
+  "quake-32",
+  "quake-03",
+  "quake-04"
  ],
  "下架": {},
  "烽火台": [
+  "quake-indoor",
   "war-alarm",
   "war-gas",
+  "quake-bed",
+  "quake-after",
   "mountain-lost",
   "mountain-sick",
   "river-rise",

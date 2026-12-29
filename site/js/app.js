@@ -106,7 +106,7 @@ async function locate() {
     if (lat < 21.5 || lat > 26.6 || lng < 118 || lng > 122.3) return notice(t('你的位置不在台灣範圍內。可以在地圖上點一個地方。'));
     setHere(lat, lng, 'gps', accuracy);
     notice(t('已定位，誤差約 {n} 公尺。', { n: Math.round(accuracy) }));
-    if (tab === 'guide' || tab === 'detail') show('near');
+    if (['guide', 'detail', 'drill'].includes(tab)) show('near');
   } catch (e) { notice(t(POSITION_ERRORS[e.code] || '沒辦法定位。請在地圖上點你的位置。')); } finally { button.removeAttribute('aria-busy'); }
 }
 
@@ -132,7 +132,7 @@ function tapMap(lat, lng) {
     view.go(lat, lng, Math.min(view.zoom() + 4, 16));
     return askPick(t('再點一次，選準確的位置。'));
   }
-  const use = () => { if (['guide', 'detail', 'read'].includes(tab)) show('near'); view.mark(); setHere(lat, lng, 'tap', 0, false); };
+  const use = () => { if (['guide', 'detail', 'read', 'drill'].includes(tab)) show('near'); view.mark(); setHere(lat, lng, 'tap', 0, false); };
   if (here?.source === 'gps') return notice(t('目前用的是手機定位。'), false, [t('改看我點的地方'), use]);
   use();
 }
@@ -256,14 +256,29 @@ function report() {
 
 /* ---------- 演練 ---------- */
 let drillTry = 0;
+let drillFrom = 'guide'; // 從哪個分頁開始的，結束後回到那裡
+async function loadDrill() {
+  // 網址加次數：有些瀏覽器會記住上一次載入失敗
+  try { drill ??= await import(`../drill/drill.js${drillTry ? `?${drillTry}` : ''}`); } catch (e) { drillTry++; throw e; }
+}
+// 「演練」分頁：烽火台和今天該複習的。程式和題目第一次打開才下載
+async function drillPanel() {
+  if (!drill) panel.innerHTML = `<p>${t('正在載入演練。')}</p>`;
+  try {
+    await loadDrill();
+    const board = `<div class="drill-tab" lang="zh-Hant">${await drill.overview({ scenarios: db.handbook.scenarios, version: db.handbook.version })}</div>`;
+    return en() ? `<h2>${t('演練')}</h2><p class="warn">${t('演練題目目前只有中文。')}</p><div class="row"><button class="btn main" type="button" data-do="drill" data-only="">${t('開始演練')}</button></div>${board}` : board;
+  } catch { return `<h2>${t('演練')}</h2><p>${t('演練還沒下載。連上網路再按一次「演練」，之後沒有網路也能練。')}</p>`; }
+}
 async function startDrill(b) {
   b.disabled = true;
   try {
-    // 網址加次數：有些瀏覽器會記住上一次載入失敗
-    drill ??= await import(`../drill/drill.js${drillTry ? `?${drillTry}` : ''}`);
-    await drill.open({ view, data, db, scenarios: db.handbook.scenarios, version: db.handbook.version, onExit: endDrill, openKit, words: en() ? { on: 'DRILL 演練中', quit: t('離開'), real: t('真的出事') } : null });
+    await loadDrill();
+    drillFrom = tab === 'drill' ? 'drill' : 'guide';
+    // 從分頁開始的，烽火台已經看過了，說明頁之後直接出題
+    await drill.open({ begin: tab === 'drill' ? { only: b.dataset.only || null } : null, view, data, db, scenarios: db.handbook.scenarios, version: db.handbook.version, onExit: endDrill, openKit, words: en() ? { on: 'DRILL 演練中', quit: t('離開'), real: t('真的出事') } : null });
     try { history.pushState({ d: (history.state?.d ?? 0) + 1 }, ''); } catch { /* 同 remember */ } // 按返回鍵先結束演練
-  } catch { drillTry++; notice(t('演練沒有載入。連上網路再試一次。')); } finally { b.disabled = false; }
+  } catch { notice(t('演練沒有載入。連上網路再試一次。')); } finally { b.disabled = false; }
 }
 /* ---------- 手機小工具 ---------- */
 let kitTry = 0;
@@ -283,7 +298,7 @@ function endDrill(reason, target) {
   urgent = reason === 'real';
   if (reason === 'real') { snap('full'); show('guide'); $('#panel').focus(); return; }
   if (reason === 'timeout') notice(t('離開超過 5 分鐘，已結束演練。現在是真實地圖。'));
-  if (reason !== 'chapter') { show('guide'); return; }
+  if (reason !== 'chapter') { show(reason === 'quit' ? drillFrom : 'guide'); return; }
   setScenario(target.scenario); snap('full'); show('guide').then(() => {
     const chapter = db.handbook.chapters.find((c) => c.title === target.chapter);
     const box = [...panel.querySelectorAll('details')].find((d) => d.querySelector('summary').textContent === chapter?.title);
@@ -300,7 +315,7 @@ function reportText() {
   return en() ? `${text}\n${english.shareText(data.townAt(here.lat, here.lng), here)}` : text;
 }
 
-const PANELS = { guide, near, report, mine: mine.html, detail: detailPanel, read: readPanel };
+const PANELS = { guide, near, report, mine: mine.html, drill: drillPanel, detail: detailPanel, read: readPanel };
 // 「我的」重畫時只換會變的區塊，不碰輸入欄位，免得正在打的字不見。
 // mode：不給是背景重畫，正在打字的區塊跳過；'parts' 是使用者按了按鈕；'reset' 連欄位一起換。
 async function render(mode) {
@@ -392,6 +407,7 @@ async function onPanelClick(e) {
   else if (b.dataset.do === 'copy') {
     try { await navigator.clipboard.writeText(reportText()); b.textContent = t('已複製'); } catch { notice(t('不能複製，請照著念。')); }
   } else if (tab === 'mine') await mine.onClick(b);
+  else if (tab === 'drill' && drill.press(b)) await render();
 }
 
 /* ---------- 搜尋 ---------- */
@@ -498,7 +514,7 @@ function setScenario(key) {
   view.setLayers(LAYERS_BY_SCENARIO[key]);
   drawLayerBox(); drawLocate(); view.setNear();
   if (tab === 'detail') tab = detail.back;
-  if (tab === 'guide' || tab === 'near') show(tab);
+  if (tab === 'guide' || tab === 'near') show(tab); else if (tab === 'drill') show('guide'); // 選情境就是要看真的做法
 }
 
 const HEIGHTS = { low: () => 74, half: () => Math.min(innerHeight - 172, Math.max(innerHeight * 0.56, 380)), full: () => innerHeight - 172 };
@@ -590,7 +606,7 @@ async function start() {
   $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { if (snapTo === 'low') snap('half'); const name = b.id.slice(2); show(name); if (name === 'near' || name === 'report') locateIfAllowed(); } });
   $('#tabs').addEventListener('keydown', (e) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key], all = [...document.querySelectorAll('#tabs button')];
-    if (step) { const next = all[(all.indexOf(document.activeElement) + step + 4) % 4]; next.focus(); show(next.id.slice(2)); }
+    if (step) { const next = all[(all.indexOf(document.activeElement) + step + all.length) % all.length]; next.focus(); show(next.id.slice(2)); }
   });
   panel.addEventListener('click', onPanelClick);
   // 打開章節就把面板拉高，不用在半個畫面裡捲

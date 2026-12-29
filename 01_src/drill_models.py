@@ -6,8 +6,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
 
-Scenario = Literal["war", "mountain", "river", "coast"]
-DRILL_ID = r"^(war|mountain|river|coast)-\d{2}$"
+Scenario = Literal["war", "quake", "mountain", "river", "coast"]
+DRILL_ID = r"^(war|quake|mountain|river|coast)-\d{2}$"
 
 
 class Strict(BaseModel):
@@ -48,7 +48,7 @@ class Drill(Strict):
     options: list[Option] = Field(min_length=2, max_length=4)
     basis: Literal["tw_official", "intl_official", "editorial"]
     source_urls: list[HttpUrl] = Field(min_length=1)
-    conflicts: list[str] = []  # 「來源互相矛盾」表格的主題名稱
+    conflicts: list[str] = []  # 手冊分歧表格的主題名稱
     agree: list[Ref] = []  # 討論題用：各方沒有分歧的部分
     pair_with: str | None = Field(default=None, pattern=DRILL_ID)  # 答案相反的題目要一起出，少一題就兩題都不出
     map_need: MapNeed | None = None
@@ -84,7 +84,7 @@ class Drill(Strict):
 class Skill(Strict):
     """一座烽火台，就是一個「如果…就…」。同一個動作換三種情境考。"""
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
-    id: str = Field(pattern=r"^(war|mountain|river|coast)-[a-z]+$")
+    id: str = Field(pattern=r"^(war|quake|mountain|river|coast)-[a-z]+$")
     name: str = Field(max_length=6)
     if_: str = Field(alias="if", max_length=30)  # 編寫的觸發條件
     then: Ref  # 動作只能引用手冊

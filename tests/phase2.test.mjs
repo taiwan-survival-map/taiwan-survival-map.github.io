@@ -96,7 +96,7 @@ for (const width of [360, 390, 1280]) {
   test(`大字、${width} 寬：不會左右捲動，按鈕文字沒有被切掉`, async () => {
     const { ctx, page } = await withFamily({ width, height: 780 }, { ...FAMILY, text_size: 'large' });
     await page.click('#locate');
-    for (const t of ['guide', 'near', 'report', 'mine']) {
+    for (const t of ['guide', 'near', 'report', 'mine', 'drill']) {
       await page.click(`#t-${t}`); await page.waitForTimeout(250);
       await page.evaluate(() => document.querySelectorAll('#panel details').forEach((d) => { d.open = true; }));
       const r = await page.evaluate(() => ({
@@ -146,7 +146,7 @@ test('無障礙：每個畫面都沒有 axe 嚴重問題（淺色、深色、大
       found.push(...got.map((v) => ({ 畫面: `${mode}／${name}`, ...v })));
     };
     await page.click('#locate');
-    for (const t of ['guide', 'near', 'report', 'mine']) {
+    for (const t of ['guide', 'near', 'report', 'mine', 'drill']) {
       await page.click(`#t-${t}`); await page.waitForTimeout(300);
       await page.evaluate(() => document.querySelectorAll('#panel details').forEach((d) => { d.open = true; }));
       await check(t);

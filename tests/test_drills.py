@@ -36,7 +36,7 @@ def test_drill_refs_match_handbook() -> None:
                 assert o["text"] == o["ref"]["quote"] and o["ref"]["cited"]
         assert d["sources"] and all(f"]({s['url']})" in MD for s in d["sources"])
     kinds = [(d["scenario"], d["kind"]) for d in bank["drills"]]
-    assert all(kinds.count((s, "choose")) == 6 for s in ("war", "mountain", "river", "coast")) and len(kinds) == 26
+    assert all(kinds.count((s, "choose")) == 6 for s in ("war", "mountain", "river", "coast")) and kinds.count(("quake", "choose")) == 9 and len(kinds) == 37
 
 
 def broken(id: str, change: Callable[[dict[str, Any]], Any]) -> dict[str, Any]:
@@ -56,6 +56,8 @@ def broken(id: str, change: Callable[[dict[str, Any]], Any]) -> dict[str, Any]:
     ("mountain-03", lambda d: d.update(kind="choose")),
     ("mountain-03", lambda d: d.update(conflicts=[])),
     ("war-01", lambda d: d["options"][1].update(text_plain="")),
+    ("quake-01", lambda d: d.update(conflicts=["往外跑還是就地躲"])),
+    ("quake-03", lambda d: d.update(kind="choose")),
 ])
 def test_drill_conflicts_cannot_be_scored(id: str, change: Callable[[dict[str, Any]], Any]) -> None:
     Drill.model_validate(RAW[id])
@@ -68,7 +70,7 @@ def test_drill_stale_quote_drops_only_that_drill() -> None:
     assert MD.count(old) == 1
     changed = MD.replace(old, "馬上離開水面，往高處走")
     bank, report = build_drills.build(changed, SOURCE)
-    assert list(report["下架"]) == ["river-01", "river-11", "river-12"] and len(bank["drills"]) == 23 and not bank["closed"]
+    assert list(report["下架"]) == ["river-01", "river-11", "river-12"] and len(bank["drills"]) == 34 and not bank["closed"]
     build_handbook.build(changed)  # 手冊本身照常建置
     assert bank["handbook"] != build_handbook.version(MD)
 
@@ -92,6 +94,27 @@ def test_drill_unclassified_conflict_closes_everything() -> None:
     assert MD.count(row) == 1
     bank, report = build_drills.build(MD.replace(row, f"| 新的分歧 | 兩個官方說法不同。 |\n{row}"), SOURCE)
     assert bank["closed"] and bank["drills"] == [] and report["沒歸類的分歧主題"] == ["新的分歧"]
+
+
+def test_drill_new_quake_conflict_also_closes_everything() -> None:
+    row = "| 先開門 |"
+    assert MD.count(row) == 1
+    bank, report = build_drills.build(MD.replace(row, f"| 新的地震分歧 | 兩個官方說法不同。 |\n{row}"), SOURCE)
+    assert bank["closed"] and report["沒歸類的分歧主題"] == ["新的地震分歧"]
+
+
+def test_scored_quake_questions_stay_away_from_the_six_disputed_topics() -> None:
+    """官方說法不同的六處：往外跑、開門、關火、騎樓、停車後、海邊。計分題的題目和選項都不能碰，只能在討論題出現。"""
+    topics = {build_drills.plain_title(r[0]) for r in build_handbook.table_rows(build_drills.split_sections(MD)[("地震", "地震的官方說法不同")])}
+    assert len(topics) == 6 and topics <= set(SOURCE.known_conflicts)
+    scored = [d for d in SOURCE.drills if d.scenario == "quake" and d.kind == "choose"]
+    for d in scored:
+        words = d.setup + "".join(o.text or o.ref.quote for o in d.options)
+        assert not re.search("往外跑|跑出去|室外|戶外|開門|打開門|關火|關瓦斯|騎樓|開車|車內|海", words), d.id
+        # 人在一樓時官方說法不同，所以搖晃中的題目都寫明在高樓層，或人在床上
+        assert re.search("[五六七八九十]二?樓|床上", d.setup) or "剛停" in d.setup, d.id
+    talk = [t for d in SOURCE.drills if d.scenario == "quake" and d.kind == "discuss" for t in d.conflicts]
+    assert set(talk) <= topics
 
 
 def test_drill_text_cannot_pass_as_a_real_alert() -> None:

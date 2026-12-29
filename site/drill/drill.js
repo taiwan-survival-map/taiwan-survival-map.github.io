@@ -12,13 +12,16 @@ let api, root, body, stage, bank, scenario, round, at, picks, options, spot, hid
 let save = empty(), keep = null, now, before, rested, card; // keep：null 還沒問、true 記住、false 不記
 export const active = () => !!root;
 
-export async function open(given) {
-  if (root) return;
-  api = given;
+async function load() {
   const res = await fetch('drill/bank.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error(`題目讀取失敗（${res.status}）`);
   bank = await res.json();
   await style();
+}
+export async function open(given) {
+  if (root) return;
+  api = given;
+  await load();
   root = document.createElement('section');
   root.id = 'drill';
   root.setAttribute('aria-label', '演練');
@@ -87,10 +90,12 @@ function draw(html, { map = false } = {}) {
 }
 
 /* ---------- 開始前 ---------- */
+// 題目和手冊版本不同、或還在核對，就不出題
+const blocked = () => (bank.closed || bank.handbook !== api.version || !bank.skills ? `<h2>${bank.closed ? '題目核對中' : '題目要更新'}</h2><p>${bank.closed ? '手冊剛更新，題目還在對照新的寫法。對完之前先不出題，免得練到舊的做法。' : '這支手機裡的題目和手冊版本不同，先不出題，免得練到舊的做法。連上網路，關掉地圖再開一次就會更新。'}</p>` : '');
 function intro() {
-  const wrong = bank.handbook !== api.version || !bank.skills;
-  if (bank.closed || wrong) {
-    return draw(`<h2>${bank.closed ? '題目核對中' : '題目要更新'}</h2><p>${bank.closed ? '手冊剛更新，題目還在對照新的寫法。對完之前先不出題，免得練到舊的做法。' : '這支手機裡的題目和手冊版本不同，先不出題，免得練到舊的做法。連上網路，關掉地圖再開一次就會更新。'}</p>
+  const why = blocked();
+  if (why) {
+    return draw(`${why}
       <div class="row"><button class="btn main" type="button" data-act="quit">回到真實地圖</button></div>`);
   }
   draw(`<h2>這是演練，不是真的</h2>
@@ -104,7 +109,7 @@ function intro() {
 
 /* ---------- 烽火台 ---------- */
 const LAND = 'M134.6,129.1 127.5,153.1 129,153.8 125.2,155.9 119.3,168.4 114.3,172.8 113.5,178.8 104.7,185 101.1,192.7 95.8,208.5 96.3,228.3 92.6,233.5 94.2,237.3 87.8,233.3 85.4,236.1 82.8,228.8 84.7,223.4 79.8,209.2 75.5,204.5 60.7,194.2 59.5,195.4 58,193.4 60.1,194.5 56,188.4 56.3,182.7 51.9,175 50.5,165.3 41.7,157.7 48.2,136.1 50.2,135.5 48.3,131.5 50.6,128.8 47.5,128.5 49.4,126 48.6,119 47.2,119.1 50.6,107.3 81.6,61.1 84.7,53.1 93.5,46.2 97.1,35.9 104.3,24.5 117.5,17.5 126.6,16 130.8,8.7 138.6,5.5 143.9,11.8 146.3,11.1 146.8,14.7 152.9,15.7 153.9,17.6 160.4,17.1 160.8,23.5 165.5,25.1 158.1,30.2 154.2,36.7 155.1,49.4 157.9,53.2 157,57.9 154.9,59.2 156.4,61.3 152.6,64.5 150.8,73.2 144,80.9 144,84.9 141.2,88 143,93.5 140.5,96.8ZM131.5,184.7 134.4,184.4 134.1,187.4ZM134,224.7 138.1,224.9 139.6,230.4 134.3,227.4ZM62.6,206.9 64.3,207.2 62.2,208.5ZM45.1,126.6 43.9,129.6 40.6,130.6 41.2,132.6 40,130.1ZM34.8,-54.2 36,-52.8 37.8,-53.6 35.3,-51.7ZM37.9,-55.5 41,-57.8 40.7,-56.9ZM15.4,122.4 13.3,117.1 11.3,119.1 9.9,119.4 9.8,123.8 6.7,124 9,122.8 9.6,117.6 11.1,118.7 13.9,116.1 16.5,122.7 18.4,120.8 20.9,124.5 17.8,124.1 15.5,127.7 13.3,127.7 13.3,126.7 12.3,126.6 11.4,125 14.7,126.4 15.1,125 12.3,123.9ZM8.4,135.2 9.8,136.8 9.6,138.3 7.9,138ZM3.1,147.6 5.2,148.7 3.5,149.1Z';
-const SPOTS = { 'war-alarm': [134, 24], 'war-gas': [82, 84], 'mountain-lost': [122, 66], 'mountain-sick': [101, 128], 'river-rise': [147, 48], 'river-stuck': [84, 168], 'coast-tsunami': [137, 106], 'coast-rip': [91, 229] };
+const SPOTS = { 'war-alarm': [134, 24], 'war-gas': [82, 84], 'mountain-lost': [122, 66], 'mountain-sick': [101, 128], 'river-rise': [147, 48], 'river-stuck': [84, 168], 'coast-tsunami': [137, 106], 'coast-rip': [91, 229], 'quake-indoor': [60, 142], 'quake-bed': [114, 160], 'quake-after': [111, 95] };
 const FLAME = 'M0,-13C5,-7 7,-4 7,0A7,7 0 0 1 -7,0C-7,-3 -5,-4 -4,-7C-2,-5 -1,-6 0,-13Z';
 function tower(s, fresh) {
   const p = save.skills[s.id], n = level(p), [x, y] = SPOTS[s.id] ?? [20, 20];
@@ -112,32 +117,59 @@ function tower(s, fresh) {
 }
 const island = (fresh = []) => `<svg class="island" viewBox="6 6 152 236" aria-hidden="true"><path class="land" d="${LAND}"/>${bank.skills.map((s) => tower(s, fresh.includes(s.id))).join('')}</svg>`;
 const state = (s) => { const p = save.skills[s.id]; return `${LEVELS[level(p)]}${isDue(p, now) ? '，該添柴火' : ''}`; };
-const board = (fresh, list = bank.skills) => `<div class="board${list === bank.skills ? '' : ' short'}">${island(fresh)}<ul>${list.map((s) => { const n = level(save.skills[s.id]); return `<li class="${n ? 'lit' : ''}${isDue(save.skills[s.id], now) ? ' due' : ''}"><b>${esc(s.name)}</b><span class="bars" aria-hidden="true">${[1, 2, 3, 4].map((k) => `<i class="${k <= n ? 'on' : ''}"></i>`).join('')}</span><small>${state(s)}</small></li>`; }).join('')}</ul></div>`;
+// 清單照情境排，同一個情境的放在一起
+const sorted = () => { const keys = Object.keys(api.scenarios), at = (s) => keys.indexOf(s.id.split('-')[0]); return [...bank.skills].sort((a, b) => at(a) - at(b)); };
+const board = (fresh, list = null) => `<div class="board${list ? ' short' : ''}">${island(fresh)}<ul>${(list ?? sorted()).map((s) => { const n = level(save.skills[s.id]); return `<li class="${n ? 'lit' : ''}${isDue(save.skills[s.id], now) ? ' due' : ''}"><b>${esc(s.name)}</b><span class="bars" aria-hidden="true">${[1, 2, 3, 4].map((k) => `<i class="${k <= n ? 'on' : ''}"></i>`).join('')}</span><small>${state(s)}</small></li>`; }).join('')}</ul></div>`;
 const tired = () => save.day === now && save.rounds >= ROUNDS;
 
 // 今天沒有該練的：說下次哪天回來
 function resting() {
   const v = nextVisit(save, now);
-  return v && Object.keys(save.skills).length === bank.skills.length ? `今天不用練，${v.days === 1 ? '明天' : `${v.days} 天後`}再來。` : '';
+  return v && bank.skills.every((s) => save.skills[s.id]) ? `今天不用練，${v.days === 1 ? '明天' : `${v.days} 天後`}再來。` : '';
 }
 
+// 烽火台首頁。「演練」分頁和演練畫面共用同一份內容，只差按鈕由誰處理
+function menu(inTab) {
+  const count = makeRound(bank, save, now).length, due = bank.skills.filter((s) => isDue(save.skills[s.id], now));
+  const lit = bank.skills.filter((s) => level(save.skills[s.id])).length, more = due.length > 3 ? `等 ${due.length} 座` : '';
+  const start = `<button class="btn main" type="button" ${inTab ? 'data-do="drill" data-only=""' : 'data-act="go"'}>${due.length ? '去添柴火' : '開始一輪'}（${count} 題）</button>`;
+  const only = (k) => (inTab ? `data-do="drill" data-only="${k}"` : `data-scenario="${k}"`);
+  return `<h2>${inTab ? '演練：' : ''}點亮烽火台</h2>
+    <p class="lead">${!lit && !due.length ? '一座代表一個救命動作。答對就點亮，隔幾天換個情境再考。' : `亮了 ${lit} 座，共 ${bank.skills.length} 座。${due.length ? `<b>今天有 ${due.length} 座該添柴火：</b>${due.slice(0, 3).map((s) => esc(s.name)).join('、')}${more}。` : resting()}`}</p>
+    ${inTab ? '<p class="quiet">這裡是練習，一輪最多三題，約兩分鐘。真的出事，看「做法」或打 119。</p>' : ''}
+    ${board()}
+    <div class="only"><span>只練一種</span><div role="group" aria-label="只練一種">${Object.entries(api.scenarios).filter(([k]) => bank.homework[k]).map(([k, v]) => `<button type="button" ${only(k)}>${esc(v.label)}</button>`).join('')}</div></div>
+    ${save.cards.length ? `<details><summary>求生小卡，翻過 ${save.cards.length} 張，共 ${bank.cards.length} 張</summary><ul class="deck">${bank.cards.filter((c) => save.cards.includes(c.id)).map((c) => `<li>${esc(c.question)}<b>${esc(c.answer.quote)}</b></li>`).join('')}</ul></details>` : ''}
+    ${gear(inTab)}
+    ${Object.keys(save.skills).length ? `<details><summary>練習進度${keep ? '存在這支手機' : '沒有存下來'}</summary><p class="quiet">${keep ? '只記每座練到哪裡、下次日期、上次的題號和翻過的小卡。不含位置和你選的答案，也不會送出手機。' : '重新整理或關掉網頁，進度就會不見。'}</p><div class="row">${keep ? '<button class="btn" type="button" data-act="forget">清掉進度</button>' : '<button class="btn" type="button" data-act="keep">記住進度</button>'}</div></details>` : ''}
+    <div class="dock">${tired() ? '<p>今天練夠了，再玩不會加進度。</p>' : ''}${start}</div>`;
+}
 function home() {
   refreshSave();
   stage.show();
-  const count = makeRound(bank, save, now).length;
-  const lit = bank.skills.filter((s) => level(save.skills[s.id])).length, due = bank.skills.filter((s) => isDue(save.skills[s.id], now)).length;
-  draw(`<h2>點亮烽火台</h2>
-    <p class="lead">${!lit && !due ? '一座代表一個救命動作。答對就點亮，隔幾天換個情境再考。' : `亮了 ${lit} 座，共 ${bank.skills.length} 座。${due ? `<b>今天有 ${due} 座該添柴火。</b>` : resting()}`}</p>
-    ${board()}
-    <div class="only"><span id="only">只練一種</span><div role="group" aria-labelledby="only">${Object.entries(api.scenarios).filter(([k]) => bank.homework[k]).map(([k, v]) => `<button type="button" data-scenario="${k}">${esc(v.label)}</button>`).join('')}</div></div>
-    ${save.cards.length ? `<details><summary>求生小卡，翻過 ${save.cards.length} 張，共 ${bank.cards.length} 張</summary><ul class="deck">${bank.cards.filter((c) => save.cards.includes(c.id)).map((c) => `<li>${esc(c.question)}<b>${esc(c.answer.quote)}</b></li>`).join('')}</ul></details>` : ''}
-    ${gear()}
-    ${Object.keys(save.skills).length ? `<details><summary>練習進度${keep ? '存在這支手機' : '沒有存下來'}</summary><p class="quiet">${keep ? '只記每座練到哪裡、下次日期、上次的題號和翻過的小卡。不含位置和你選的答案，也不會送出手機。' : '重新整理或關掉網頁，進度就會不見。'}</p><div class="row">${keep ? '<button class="btn" type="button" data-act="forget">清掉進度</button>' : '<button class="btn" type="button" data-act="keep">記住進度</button>'}</div></details>` : ''}
-    <div class="dock">${tired() ? '<p>今天練夠了，再玩不會加進度。</p>' : ''}<button class="btn main" type="button" data-act="go">${due ? '去添柴火' : '開始一輪'}（${count} 題）</button></div>`);
+  draw(menu(false));
+}
+// 給主地圖的「演練」分頁：不進演練畫面，只看進度
+export async function overview(given) {
+  api = given;
+  if (!bank || blocked()) await load();
+  refreshSave();
+  return blocked() || menu(true);
+}
+// 分頁上的「記住進度」「清掉進度」。回傳要不要重畫
+export function press(b) {
+  if (b.dataset.act === 'keep') { refreshSave(); keep = write(save); return true; }
+  return b.dataset.act === 'forget' && wipe(b);
+}
+// 按兩次才清
+function wipe(b) {
+  if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '再按一次就清掉，不能復原'; return false; }
+  forget(); save = empty(); keep = false;
+  return true;
 }
 // 翻卡和對錯無關，所以人人都拿得到。只換指南針的樣子，工具本身一開始就能用
 const DIALS = [[3, '木盤'], [6, '銅盤'], [12, '烽火盤']];
-const gear = () => { const n = save.cards.length, next = DIALS.find(([k]) => n < k); return `<details><summary>道具：指南針盤面，有 ${DIALS.filter(([k]) => n >= k).length + 1} 種</summary><p>${next ? `再翻 ${next[0] - n} 張小卡，就多一種「${next[1]}」。` : '三種特別的盤面都有了。'}求救信號燈、指南針和雷雨計時平時就能用，在「報位置」和手冊「打雷」那一節。</p><div class="row"><button class="btn" type="button" data-act="compass">用指南針找北方</button></div></details>`; };
+const gear = (inTab) => { const n = save.cards.length, next = DIALS.find(([k]) => n < k); return `<details><summary>道具：指南針盤面，有 ${DIALS.filter(([k]) => n >= k).length + 1} 種</summary><p>${next ? `再翻 ${next[0] - n} 張小卡，就多一種「${next[1]}」。` : '三種特別的盤面都有了。'}求救信號燈、指南針和雷雨計時平時就能用，在「報位置」和手冊「打雷」那一節。</p><div class="row"><button class="btn" type="button" ${inTab ? 'data-kit="compass"' : 'data-act="compass"'}>用指南針找北方</button></div></details>`; };
 function prepare(only) {
   scenario = only;
   refreshSave();
@@ -220,7 +252,7 @@ function choose(i) {
     return draw(`${steps()}<h2>演練第 ${at + 1} 題：沒有標準答案</h2><p>你選的是「${esc(picked.text)}」。</p>
       <h3>各方怎麼說</h3>${d.conflict.map((c) => `<p>${esc(c)}</p>`).join('')}
       <h3>沒有分歧的部分</h3><ul>${d.agree.map((r) => `<li>${esc(r.quote)}</li>`).join('')}</ul>
-      <p><b>現場照 119 執勤員說的做。</b></p>${d.hands_on ? '<p class="note">這要動手練，光看手機學不會。請找急救課實際綁一次。</p>' : ''}${sources(d)}${next}`);
+      <p><b>${d.scenario === 'quake' ? '搖晃時來不及問人，先記住手冊選的寫法。' : '現場照 119 執勤員說的做。'}</b></p>${d.hands_on ? '<p class="note">這要動手練，光看手機學不會。請找急救課實際綁一次。</p>' : ''}${sources(d)}${next}`);
   }
   const rest = options.filter((o) => o !== picked && o.result !== 'right');
   const line = (o) => `<li><strong>${RESULT[o.result]}</strong>${esc(o.text)}<p>${esc(o.breaks)}</p><p class="quiet">手冊「${esc(where(o.ref))}」：「${esc(o.ref.quote)}」${o.ref.cited ? '' : '（手冊整理，沒有單獨來源）'}</p></li>`;
@@ -283,9 +315,9 @@ function onClick(e) {
   if (b.dataset.scenario) prepare(b.dataset.scenario);
   else if (b.dataset.lat) begin([Number(b.dataset.lat), Number(b.dataset.lng)]);
   else if (b.dataset.option) choose(Number(b.dataset.option));
-  else ({ quit: () => exit('quit'), real: () => exit('real'), safe: home, again: home, go: () => prepare(null), nomap: () => begin(), think: reveal,
+  else ({ quit: () => exit('quit'), real: () => exit('real'), safe: () => (api.begin ? prepare(api.begin.only) : home()), again: home, go: () => prepare(null), nomap: () => begin(), think: reveal,
     next: () => { at++; if (at < round.length) question(); else finish(); }, flip, result: end, compass: () => api.openKit('compass', { cards: save.cards.length, practice: true }),
     keep: () => setKeep(true), nokeep: () => setKeep(false),
-    forget: () => { if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '再按一次就清掉，不能復原'; return; } forget(); save = empty(); keep = false; home(); },
+    forget: () => { if (wipe(b)) home(); },
     chapter: () => exit('chapter', JSON.parse(body.dataset.target)) })[b.dataset.act]?.();
 }
