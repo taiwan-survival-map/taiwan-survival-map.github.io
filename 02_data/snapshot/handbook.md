@@ -565,7 +565,8 @@
 ### 出門前
 
 - 留紙條寫明離開時間和目的地，也告訴一位外地親友（[美國 Ready.gov](https://www.ready.gov/node/152)）。
-- 房屋受損，而且政府有指示時，關掉水、電和瓦斯（[美國 Ready.gov](https://www.ready.gov/node/152)）。
+- **沒有漏氣、準備撤離時：** 房屋受損，而且政府有指示，才關掉水、電和瓦斯（[美國 Ready.gov](https://www.ready.gov/node/152)）。
+- **聞到瓦斯味或聽到漏氣聲：** 不用等指示。不點火，不開也不關任何電器，馬上關瓦斯開關，輕輕推開門窗，離開到戶外再打 119（[消防署](https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=1468&article_id=20171)、[臺南市消防局](https://119.tainan.gov.tw/News_Content.aspx?n=25533&s=8693793)）。不要開抽風機或電風扇（[消防署](https://www.nfa.gov.tw/pro/index.php?code=list&flag=detail&ids=113&article_id=546)）。
 - 車子平時保持半箱油以上，停電時加油站可能無法加油（[美國 Ready.gov](https://www.ready.gov/node/152)）。
 - 問鄰居需不需要一起走，先看長者、行動不便的人和幼兒。
 
