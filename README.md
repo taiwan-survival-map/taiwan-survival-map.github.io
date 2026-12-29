@@ -1,0 +1,58 @@
+# 台灣求生地圖
+
+網址：https://taiwan-survival-map.github.io/
+
+登山、戲水出事或遇到空襲時，用手機看第一個動作、最近的避難點，和要念給 119 的位置。開過一次後，沒有網路也能開。
+
+```mermaid
+flowchart LR
+  A[官方開放資料] --> B[fetch_data.py] --> C[snapshot.py 清理和檢查座標] --> D[build_data.py]
+  H[手冊 Markdown] --> I[build_handbook.py]
+  D --> S[site 靜態網站]
+  I --> S
+  S --> P[手機瀏覽器，離線快取]
+```
+
+## 快速啟動
+- **Windows：** 雙擊 `start.bat`（需要 Python）。
+- **Docker：** `docker compose up -d`，開 http://localhost:8123 。
+
+手機的定位和離線功能只在 https 或 localhost 有作用，用區域網路 IP 開會少這兩項。
+
+## 重新產生資料
+```
+pip install -r requirements.txt
+python 01_src/fetch_data.py          # 下載官方最新的收容處所和可通訊點，失敗就沿用舊資料
+python 01_src/build_data.py          # 公開版。加 --all 會放進臺東、金門，只能自己用
+python 01_src/import_handbook.py 匯出檔.md  # 手冊改版時才需要
+python 01_src/build_handbook.py
+python 01_src/build_sw.py            # 一定要最後執行，離線版本號才會更新
+```
+
+## 測試
+```
+npm install && npx playwright-core install chromium
+python -m pytest -q tests && npm run test:e2e
+```
+
+## 資料來源
+| 資料 | 來源 | 授權 | 日期 |
+| --- | --- | --- | --- |
+| 避難收容處所 | [內政部消防署](https://data.gov.tw/dataset/73242) | 政府資料開放授權條款-第1版 | 2025-12-16 |
+| 防空避難設施 | [內政部警政署](https://adr.npa.gov.tw/)，由 [kiang/npa.gov.tw](https://github.com/kiang/npa.gov.tw) 整理 | 20 個縣市在開放平臺有同類資料集；整理程式為 MIT | 2025-06-19 |
+| 山區可通訊點 | [農業部林業及自然保育署](https://data.gov.tw/dataset/106640) | 政府資料開放授權條款-第1版 | 2026-12-02 |
+| 行政區界 | [內政部國土測繪中心](https://data.gov.tw/dataset/7441)，經 [taiwan-atlas](https://github.com/dkaoster/taiwan-atlas) 簡化 | 政府資料開放授權條款-第1版；taiwan-atlas 為 MIT | 2021-09-20 |
+| 線上底圖 | [國土測繪圖資服務雲](https://maps.nlsc.gov.tw/) EMAP5_OPENDATA，免申請 | 政府資料開放授權條款-第1版 | 即時 |
+
+臺東縣和金門縣的防空避難點還沒查到授權，放在 `02_data/held/`，`.gitignore` 擋著不進 repo，有測試檢查。
+
+座標檢查結果和不顯示的原因在 `02_data/data_quality.json`。
+
+## 隱私
+會合點、電話和備註只存在使用者的瀏覽器，沒有後端，也沒有流量統計。網頁裡的隱私說明在 `site/js/privacy.js`，外部服務有增減時要一起改，有測試檢查。
+
+備份檔用密碼加密（AES-GCM、PBKDF2-SHA256 60 萬次），忘記密碼就打不開。設定功能的規格在 `03_docs/spec_settings.md`。
+
+## 版本
+- 2026-12-29 v0.2：搬到獨立網址；加密備份、三位聯絡人一鍵撥打、隱私說明、分項清除；修正存檔壞掉和開兩個分頁時會弄丟約定。
+- 2026-12-29 v0.1：第一版。

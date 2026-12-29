@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://wmts.nlsc.gov.tw; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>台灣求生地圖</title>
+<meta name="claude:search" content="台灣求生地圖：手機優先的互動地圖。選戰時、山區、溪谷或海岸，看第一個動作、附近的防空避難設施和收容處所，並產生可以念給 119 的座標。會合點只存在自己的手機。白底，橘色是防空避難點，藍色是收容處所。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="沒有網路也能開的台灣求生地圖：避難點、手冊做法、報位置和家人會合點。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101311" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1 class="sr">台灣求生地圖</h1>
+<div id="map" role="application" aria-label="地圖"></div>
+
+<header>
+  <form id="search" role="search">
+    <label class="sr" for="q">搜尋地名、收容處所或座標</label>
+    <input id="q" type="search" autocomplete="off" placeholder="搜尋鄉鎮、收容處所或座標">
+  </form>
+  <div id="results" hidden></div>
+  <nav id="scenarios" aria-label="情境"></nav>
+  <p id="notice" role="status" hidden></p>
+</header>
+
+<div id="tools">
+  <button id="locate" type="button" aria-label="定位到我的位置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+  <button id="layers" type="button" aria-label="選擇地圖上的點位" aria-expanded="false" aria-controls="layer-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></button>
+  <fieldset id="layer-box" hidden><legend>地圖上的點位</legend></fieldset>
+</div>
+
+<main id="sheet" data-snap="half">
+  <button id="grip" type="button" aria-label="展開或收合面板"><i></i></button>
+  <div id="tabs" role="tablist" aria-label="面板內容">
+    <button role="tab" id="t-guide" aria-controls="panel">做法</button>
+    <button role="tab" id="t-near" aria-controls="panel">附近</button>
+    <button role="tab" id="t-report" aria-controls="panel">報位置</button>
+    <button role="tab" id="t-mine" aria-controls="panel">我的</button>
+  </div>
+  <section id="panel" role="tabpanel" tabindex="0"><p>正在載入手冊和點位。</p></section>
+</main>
+
+<script src="vendor/leaflet.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

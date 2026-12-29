@@ -1,0 +1,81 @@
+"""把原始檔整理成 02_data/snapshot；個人姓名、電話、備註在這一步就丟掉，不進 repo。"""
+from __future__ import annotations
+
+import csv
+import json
+from collections import Counter
+from pathlib import Path
+from typing import Any, Sequence
+
+from pydantic import BaseModel
+
+from geo import Boundaries
+from build_data import HELD, UNCONFIRMED
+from normalize import parse_airraid, parse_shelters, parse_signals
+
+ROOT = Path(__file__).resolve().parents[1]
+SNAP = ROOT / "02_data" / "snapshot"
+TOPO = ROOT / "site" / "data" / "towns-10t.json"
+CACHE = SNAP / "geocode_cache.csv"
+
+
+def write_csv(path: Path, rows: Sequence[BaseModel]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(type(rows[0]).model_fields), lineterminator="\n")
+        w.writeheader()
+        w.writerows(r.model_dump(mode="json") for r in rows)
+
+
+def load_cache() -> dict[str, tuple[float, float]]:
+    if not CACHE.exists():
+        return {}
+    with CACHE.open(encoding="utf-8", newline="") as f:
+        return {r["address"]: (float(r["lat"]), float(r["lng"])) for r in csv.DictReader(f)}
+
+
+def _update_info(key: str, value: dict[str, Any]) -> None:
+    path = SNAP / "sources.json"
+    info: dict[str, Any] = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    info[key] = value
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def save_shelters(text: str, as_of: str, minimum: int = 5000) -> int:
+    rows, dropped = parse_shelters(text, Boundaries(TOPO))
+    if len(rows) < minimum:
+        raise ValueError(f"收容處所只有 {len(rows)} 筆，少於 {minimum}，不覆蓋舊資料")
+    write_csv(SNAP / "shelters.csv", rows)
+    _update_info("shelter", {"as_of": as_of, "raw": len(rows) + sum(dropped.values()), "dropped": dict(dropped)})
+    return len(rows)
+
+
+def save_airraid(files: dict[str, list[bytes]], as_of: str, minimum: int = 70000) -> int:
+    bounds, cache = Boundaries(TOPO), load_cache()
+    missing = set(bounds.counties) - set(files)
+    if missing:
+        raise ValueError(f"缺少縣市：{'、'.join(sorted(missing))}，不覆蓋舊資料")
+    dropped: Counter[str] = Counter()
+    result: dict[str, list[Any]] = {}
+    for county, kmls in files.items():
+        for kml in kmls:
+            rows, d = parse_airraid(kml, county, bounds, cache)
+            result.setdefault(county, []).extend(rows)
+            dropped += d
+    count = sum(map(len, result.values()))
+    if count < minimum:
+        raise ValueError(f"防空避難設施只有 {count} 筆，少於 {minimum}，不覆蓋舊資料")
+    for county, rows in result.items():
+        write_csv((HELD if county in UNCONFIRMED else SNAP / "airraid") / f"{county}.csv", rows)
+    _update_info("airraid", {"as_of": as_of, "raw": count + sum(dropped.values()), "dropped": dict(dropped)})
+    return count
+
+
+def save_signals(kml: bytes, as_of: str, minimum: int = 1000) -> int:
+    rows = parse_signals(kml)
+    if len(rows) < minimum:
+        raise ValueError(f"可通訊點只有 {len(rows)} 筆，少於 {minimum}，不覆蓋舊資料")
+    write_csv(SNAP / "signals.csv", rows)
+    _update_info("signal", {"as_of": as_of, "raw": len(rows)})
+    return len(rows)

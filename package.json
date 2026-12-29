@@ -1,0 +1,1 @@
+{"name":"survival-map","private":true,"type":"module","scripts":{"test:e2e":"node --test tests/*.test.mjs"},"devDependencies":{"playwright-core":"1.63.0"}}

@@ -1,0 +1,7 @@
+# 一鍵啟動：docker compose up -d，然後開 http://localhost:8123
+services:
+  web:
+    image: nginx:1.29-alpine
+    ports: ["8123:80"]
+    volumes: ["./site:/usr/share/nginx/html:ro"]
+    restart: unless-stopped

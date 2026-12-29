@@ -1,0 +1,9 @@
+node_modules
+node_modules/
+__pycache__/
+.pytest_cache/
+.env
+# 授權還沒查到的縣市（臺東、金門），不可以公開
+02_data/held/
+site/data/airraid/10014.json
+site/data/airraid/09020.json

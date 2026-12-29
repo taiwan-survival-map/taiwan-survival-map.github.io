@@ -1,0 +1,13 @@
+{
+ "說明": "由 tests/settings.test.mjs 產生，內容都是假資料",
+ "比對欄位": [
+  "places",
+  "phone",
+  "contacts",
+  "note"
+ ],
+ "會合點": 3,
+ "聯絡人": 2,
+ "一致": true,
+ "備份檔位元組": 899
+}
