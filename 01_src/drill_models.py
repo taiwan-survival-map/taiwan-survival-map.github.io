@@ -1,0 +1,96 @@
+"""演練題目的資料格式。正確答案只能引用手冊；官方說法不一致的題目，格式上就不允許計分。"""
+from __future__ import annotations
+
+from datetime import date
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
+
+Scenario = Literal["war", "mountain", "river", "coast"]
+DRILL_ID = r"^(war|mountain|river|coast)-\d{2}$"
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Ref(Strict):
+    """指到手冊的一句話，不另外寫答案。"""
+    chapter: str
+    section: str
+    quote: str = Field(min_length=4)  # 必須在該節逐字找得到
+
+
+class Option(Strict):
+    text: str | None = Field(default=None, max_length=30)  # 只有錯誤選項和討論選項可以自己寫
+    ref: Ref  # 對的選項直接顯示這句；錯的用它說明原因
+    result: Literal["right", "partial", "harm", "open"]
+    breaks: str = Field(default="", max_length=60)  # 哪一步會出事
+    # 用到真實點位的選項，附近沒有點時換成這兩句
+    text_plain: str = Field(default="", max_length=30)
+    breaks_plain: str = Field(default="", max_length=60)
+
+
+class MapNeed(Strict):
+    """用到真實點位時，附近要有才放進選項。"""
+    kind: Literal["airraid"]
+    min_m: int = Field(gt=0)
+    max_m: int = Field(gt=0)
+
+
+class Drill(Strict):
+    id: str = Field(pattern=DRILL_ID)
+    scenario: Scenario
+    kind: Literal["choose", "discuss"]
+    level: Literal[1, 2, 3]
+    title: str = Field(max_length=20)
+    setup: str = Field(pattern=r"^假設", max_length=80)
+    options: list[Option] = Field(min_length=2, max_length=4)
+    basis: Literal["tw_official", "intl_official", "editorial"]
+    source_urls: list[HttpUrl] = Field(min_length=1)
+    conflicts: list[str] = []  # 「來源互相矛盾」表格的主題名稱
+    agree: list[Ref] = []  # 討論題用：各方沒有分歧的部分
+    pair_with: str | None = Field(default=None, pattern=DRILL_ID)  # 答案相反的題目要一起出，少一題就兩題都不出
+    map_need: MapNeed | None = None
+    reviewed_on: date
+
+    @model_validator(mode="after")
+    def check(self) -> Drill:
+        if not self.id.startswith(f"{self.scenario}-"):
+            raise ValueError("編號和情境不一致")
+        results = [o.result for o in self.options]
+        filled = [o for o in self.options if "{" in f"{o.text or ''}{o.breaks}"]
+        if bool(filled) != bool(self.map_need) or any(not (o.text_plain and o.breaks_plain) for o in filled):
+            raise ValueError("用到真實點位的選項，要另外寫好附近沒有點時的說法")
+        if self.kind == "discuss":
+            if set(results) != {"open"} or any(o.text is None for o in self.options):
+                raise ValueError("討論題不能有對錯，選項文字要自己寫")
+            if not self.conflicts:
+                raise ValueError("討論題要指到手冊的分歧主題")
+            return self
+        if self.conflicts or self.basis == "editorial":
+            raise ValueError("官方說法不一致，或只是編寫時的判斷，不能計分")
+        if results.count("right") != 1 or "open" in results:
+            raise ValueError("計分題要剛好一個正確選項")
+        for o in self.options:
+            if (o.result == "right") != (o.text is None):
+                raise ValueError("正確選項不能自己寫，錯誤選項要自己寫")
+            if o.result != "right" and not o.breaks:
+                raise ValueError("錯誤選項要說明哪一步會出事")
+        return self
+
+
+class DrillFile(Strict):
+    known_conflicts: list[str]  # 已經看過、歸類好的分歧主題。手冊多出新的主題，演練就先關閉
+    homework: dict[Scenario, str]  # 平時功課，編寫時的建議，不是官方原文
+    drills: list[Drill] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def check(self) -> DrillFile:
+        ids = [d.id for d in self.drills]
+        if len(ids) != len(set(ids)):
+            raise ValueError("題目編號重複")
+        for d in self.drills:
+            if d.pair_with and next((x.pair_with for x in self.drills if x.id == d.pair_with), None) != d.id:
+                raise ValueError(f"{d.id} 的配對題沒有互相指到")
+        return self

@@ -1,7 +1,8 @@
 // 離線用。此檔由 01_src/build_sw.py 產生，不要直接改 site/sw.js。
-const SHELL = 'survival-shell-7584b005d51c';
+const SHELL = 'survival-shell-d00da8e12e73';
 const COUNTY = 'survival-county';
 const TILES = 'survival-tiles';
+const DRILL = 'survival-drill';
 const TILE_LIMIT = 400;
 const FILES = ["./", "data/airraid-index.json", "data/handbook.json", "data/shelters.json", "data/signals.json", "data/sources.json", "data/towns-10t.json", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "js/app.js", "js/backup.js", "js/card.js", "js/data.js", "js/map.js", "js/mine.js", "js/privacy.js", "js/store.js", "js/util.js", "manifest.webmanifest", "style.css", "vendor/leaflet.css", "vendor/leaflet.js", "vendor/topojson-client.min.js"];
 
@@ -40,11 +41,26 @@ async function county(req) {
   }
 }
 
+// 演練檔案用到才存。有網路就拿新的，免得手冊更正了還練舊題目
+async function drill(req) {
+  const cache = await caches.open(DRILL), key = new URL(req.url).pathname;
+  const hit = await cache.match(key);
+  try {
+    const res = await fetch(req, hit ? { signal: AbortSignal.timeout(4000) } : {});
+    if (res.ok) await cache.put(key, res.clone());
+    return res.ok || !hit ? res : hit;
+  } catch (err) {
+    if (hit) return hit;
+    throw err;
+  }
+}
+
 self.addEventListener('fetch', (e) => {
   const { request } = e, url = new URL(request.url);
   if (request.method !== 'GET') return;
   if (url.hostname === 'wmts.nlsc.gov.tw') return e.respondWith(tile(request));
   if (url.origin !== location.origin) return;
   if (url.pathname.includes('/data/airraid/')) return e.respondWith(county(request));
+  if (/\/drill\/[^/]+$/.test(url.pathname)) return e.respondWith(drill(request));
   e.respondWith(caches.open(SHELL).then(async (c) => (await c.match(request.mode === 'navigate' ? './' : request, { ignoreSearch: true })) || fetch(request)));
 });

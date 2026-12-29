@@ -1,0 +1,13 @@
+{
+ "說明": "由 tests/drill.test.mjs 產生",
+ "儲存變化": 0,
+ "要求定位次數": 0,
+ "網路請求種類": [
+  "/drill/drill.js",
+  "/drill/bank.json",
+  "/drill/drill.css",
+  "/data/airraid/縣市.json",
+  "線上底圖"
+ ],
+ "帶座標的請求": 0
+}

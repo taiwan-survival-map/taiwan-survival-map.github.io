@@ -2,6 +2,7 @@
 const SHELL = 'survival-shell-__VERSION__';
 const COUNTY = 'survival-county';
 const TILES = 'survival-tiles';
+const DRILL = 'survival-drill';
 const TILE_LIMIT = 400;
 const FILES = __FILES__;
 
@@ -40,11 +41,26 @@ async function county(req) {
   }
 }
 
+// 演練檔案用到才存。有網路就拿新的，免得手冊更正了還練舊題目
+async function drill(req) {
+  const cache = await caches.open(DRILL), key = new URL(req.url).pathname;
+  const hit = await cache.match(key);
+  try {
+    const res = await fetch(req, hit ? { signal: AbortSignal.timeout(4000) } : {});
+    if (res.ok) await cache.put(key, res.clone());
+    return res.ok || !hit ? res : hit;
+  } catch (err) {
+    if (hit) return hit;
+    throw err;
+  }
+}
+
 self.addEventListener('fetch', (e) => {
   const { request } = e, url = new URL(request.url);
   if (request.method !== 'GET') return;
   if (url.hostname === 'wmts.nlsc.gov.tw') return e.respondWith(tile(request));
   if (url.origin !== location.origin) return;
   if (url.pathname.includes('/data/airraid/')) return e.respondWith(county(request));
+  if (/\/drill\/[^/]+$/.test(url.pathname)) return e.respondWith(drill(request));
   e.respondWith(caches.open(SHELL).then(async (c) => (await c.match(request.mode === 'navigate' ? './' : request, { ignoreSearch: true })) || fetch(request)));
 });

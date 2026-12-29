@@ -1,0 +1,32 @@
+/* 演練畫面。整頁灰底，最上層固定蓋「演練」字樣，截圖截到哪裡都看得到。 */
+body.drilling>header,body.drilling>#tools,body.drilling>#sheet{display:none!important}
+body.drilling #map{filter:grayscale(1)}
+#drill{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:light-dark(#d9dbd8,#2a2d2a);color:light-dark(#111,#f4f5f3);--soft:light-dark(#3f4540,#c6ccc7);--line:light-dark(#8d938e,#6b726c)}
+#drill::after{content:"";position:fixed;inset:0;z-index:3000;pointer-events:none;print-color-adjust:exact;-webkit-print-color-adjust:exact;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='116'%3E%3Ctext x='58' y='58' text-anchor='middle' dominant-baseline='central' transform='rotate(-28 58 58)' font-family='PingFang TC,Noto Sans TC,Microsoft JhengHei,sans-serif' font-size='38' font-weight='700' fill='%23b42318' fill-opacity='.2'%3E演練%3C/text%3E%3C/svg%3E") 0 0/116px 116px}
+#drill-bar{flex:none;display:flex;align-items:center;gap:8px;padding:calc(var(--top) + 8px) 12px 8px;background:light-dark(#111,#000);color:#fff}
+#drill-bar b{flex:1;font-size:1.125rem}
+#drill-bar button{min-height:46px;padding:0 14px;border:1px solid #fff;border-radius:10px;background:none;color:#fff}
+#drill-bar .sos{background:#b42318;border-color:#fff;font-weight:700}
+#drill-body{flex:1;overflow:auto;overscroll-behavior:contain;width:100%;max-width:680px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+#drill h2{margin:0 0 10px;font-size:1.3125rem;line-height:1.35}#drill h2:focus{outline:none}#drill h3{margin:20px 0 6px;font-size:1.0625rem}
+#drill p{margin:0 0 10px}#drill ul,#drill ol{margin:0 0 10px;padding-left:1.4em}#drill li{margin-bottom:6px;overflow-wrap:anywhere}
+#drill .btn{background:light-dark(#fff,#111);border-color:var(--line);color:inherit}
+#drill .btn.main{background:light-dark(#111,#fff);color:light-dark(#fff,#111)}
+#drill .setup{font-size:1.125rem;font-weight:700}
+#drill .choices{display:grid;gap:10px;margin:14px 0}
+#drill .choices button{min-height:56px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:light-dark(#fff,#111);text-align:left;overflow-wrap:anywhere}
+#drill .choices.four{grid-template-columns:1fr 1fr}#drill .choices.four button{text-align:center}
+#drill .answer{list-style:none;padding:0}
+#drill .answer li{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-left-width:6px;border-radius:10px;background:light-dark(#fff,#111)}
+#drill .answer .picked{border-color:light-dark(#111,#fff)}
+#drill .answer strong{display:block}#drill .answer p{margin:4px 0 0}
+#drill label span{display:block;font-size:.875rem;color:var(--soft)}
+#drill input{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:light-dark(#fff,#111)}
+#drill a{color:light-dark(#084b82,#8fccff)}
+/* 要看地圖的步驟：上面留給地圖，下面是題目 */
+#drill.map{background:none;pointer-events:none}
+#drill.map>*{pointer-events:auto}
+#drill.map #drill-body{flex:none;height:var(--sheet);max-width:none;margin:auto 0 0;background:light-dark(#d9dbd8,#2a2d2a)}
+.drill-pin{display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#111;color:#fff;font-weight:700;box-shadow:0 1px 4px #0006}
+@media (min-width:900px){#drill.map #drill-body{height:auto;flex:1;width:400px;margin:0}}

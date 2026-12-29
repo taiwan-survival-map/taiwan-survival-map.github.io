@@ -1,0 +1,108 @@
+"""演練題目：引文對得上手冊、官方分歧不計分、手冊改了會自動下架。"""
+from __future__ import annotations
+
+import copy
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any, Callable
+
+import pytest
+from pydantic import ValidationError
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "01_src"))
+import build_drills  # noqa: E402
+import build_handbook  # noqa: E402
+from drill_models import Drill, DrillFile  # noqa: E402
+
+MD = (ROOT / "02_data" / "snapshot" / "handbook.md").read_text(encoding="utf-8")
+SOURCE = build_drills.load()
+RAW: dict[str, dict[str, Any]] = {d["id"]: d for d in json.loads(build_drills.SRC.read_text(encoding="utf-8"))["drills"]}
+
+
+def test_drill_refs_match_handbook() -> None:
+    bank, report = build_drills.build(MD, SOURCE)
+    assert report["下架"] == {} and report["沒歸類的分歧主題"] == []
+    assert json.loads(build_drills.OUT.read_text(encoding="utf-8")) == bank, "題庫不是最新的，重跑 build_drills.py"
+    assert json.loads(build_drills.REPORT.read_text(encoding="utf-8")) == report
+    assert bank["handbook"] == json.loads((ROOT / "site/data/handbook.json").read_text(encoding="utf-8"))["version"]
+    text = build_drills.plain(MD)
+    for d in bank["drills"]:
+        for o in d["options"]:
+            assert build_drills.plain(o["ref"]["quote"]) in text
+            if o["result"] == "right":  # 正確答案就是手冊原句，而且有附來源
+                assert o["text"] == o["ref"]["quote"] and o["ref"]["cited"]
+        assert d["sources"] and all(f"]({s['url']})" in MD for s in d["sources"])
+    kinds = [(d["scenario"], d["kind"]) for d in bank["drills"]]
+    assert all(kinds.count((s, "choose")) == 2 for s in ("war", "mountain", "river", "coast")) and len(kinds) == 10
+
+
+def broken(id: str, change: Callable[[dict[str, Any]], Any]) -> dict[str, Any]:
+    d = copy.deepcopy(RAW[id])
+    change(d)
+    return d
+
+
+@pytest.mark.parametrize("id,change", [
+    ("river-01", lambda d: d.update(conflicts=["蛇咬包紮"])),
+    ("river-01", lambda d: d.update(basis="editorial")),
+    ("river-01", lambda d: d["options"][0].update(text="自己寫的答案")),
+    ("river-01", lambda d: d["options"][1].update(breaks="")),
+    ("river-01", lambda d: d["options"][1].update(result="right", text=None)),
+    ("river-01", lambda d: d.update(setup="溪水變濁了")),
+    ("mountain-03", lambda d: d["options"][0].update(result="right", text=None)),
+    ("mountain-03", lambda d: d.update(kind="choose")),
+    ("mountain-03", lambda d: d.update(conflicts=[])),
+    ("war-01", lambda d: d["options"][1].update(text_plain="")),
+])
+def test_drill_conflicts_cannot_be_scored(id: str, change: Callable[[dict[str, Any]], Any]) -> None:
+    Drill.model_validate(RAW[id])
+    with pytest.raises(ValidationError):
+        Drill.model_validate(broken(id, change))
+
+
+def test_drill_stale_quote_drops_only_that_drill() -> None:
+    old = "立刻離水，往兩側高處走"
+    assert MD.count(old) == 1
+    changed = MD.replace(old, "馬上離開水面，往高處走")
+    bank, report = build_drills.build(changed, SOURCE)
+    assert list(report["下架"]) == ["river-01"] and len(bank["drills"]) == 9 and not bank["closed"]
+    build_handbook.build(changed)  # 手冊本身照常建置
+    assert bank["handbook"] != build_handbook.version(MD)
+
+
+def test_drill_stale_pair_goes_together() -> None:
+    """空襲往地下躲、毒氣不能往地下躲。只剩一題會教錯，所以兩題一起下架。"""
+    _, report = build_drills.build(MD.replace("毒氣可能比空氣重", "部分毒氣比空氣重"), SOURCE)
+    assert set(report["下架"]) == {"war-01", "war-02"}
+
+
+def test_drill_stale_when_source_link_or_citation_is_removed() -> None:
+    url = "https://wrb1.tainan.gov.tw/News_Content.aspx?n=5272&s=22285"
+    _, report = build_drills.build(MD.replace(f"（[臺南市水利局]({url})）", ""), SOURCE)
+    assert set(report["下架"]) == {"river-01", "river-02"}
+    assert any("沒有附來源" in x for x in report["下架"]["river-01"])
+
+
+def test_drill_unclassified_conflict_closes_everything() -> None:
+    row = "| 蛇咬包紮 |"
+    assert MD.count(row) == 1
+    bank, report = build_drills.build(MD.replace(row, f"| 新的分歧 | 兩個官方說法不同。 |\n{row}"), SOURCE)
+    assert bank["closed"] and bank["drills"] == [] and report["沒歸類的分歧主題"] == ["新的分歧"]
+
+
+def test_drill_text_cannot_pass_as_a_real_alert() -> None:
+    files = [build_drills.SRC, *(ROOT / "site" / "drill").iterdir()]
+    for f in files:
+        text = f.read_text(encoding="utf-8")
+        assert not [b for b in build_drills.BANNED if b in text], f
+        assert not re.search(r"tel:|new Audio|<audio|vibrate|Notification|speechSynthesis|geolocation|localStorage|sessionStorage", text), f
+
+
+def test_drill_ids_and_pairs_are_checked() -> None:
+    raw = json.loads(build_drills.SRC.read_text(encoding="utf-8"))
+    raw["drills"][0]["pair_with"] = None
+    with pytest.raises(ValidationError):
+        DrillFile.model_validate(raw)
