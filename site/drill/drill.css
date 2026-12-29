@@ -9,19 +9,57 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 #drill-bar b{flex:1;font-size:1.125rem}
 #drill-bar button{min-height:46px;padding:0 14px;border:1px solid #fff;border-radius:10px;background:none;color:#fff}
 #drill-bar .sos{background:#b42318;border-color:#fff;font-weight:700}
-#drill-body{flex:1;overflow:auto;overscroll-behavior:contain;width:100%;max-width:680px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px))}
-#drill h2{margin:0 0 10px;font-size:1.3125rem;line-height:1.35}#drill h2:focus{outline:none}#drill h3{margin:20px 0 6px;font-size:1.0625rem}
+#drill-body{flex:1;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;width:100%;max-width:680px;margin:0 auto;padding:16px 16px 0}
+#drill-body>*{flex:none}
+#drill h2{margin:0 0 10px;font-size:1.4375rem;line-height:1.3}#drill h2:focus,#drill p:focus,#drill .card:focus{outline:none}#drill h3{margin:18px 0 6px;font-size:1.0625rem}
 #drill p{margin:0 0 10px}#drill ul,#drill ol{margin:0 0 10px;padding-left:1.4em}#drill li{margin-bottom:6px;overflow-wrap:anywhere}
-#drill .btn{background:light-dark(#fff,#111);border-color:var(--line);color:inherit}
-#drill .btn.main{background:light-dark(#111,#fff);color:light-dark(#fff,#111)}
-#drill .setup{font-size:1.125rem;font-weight:700}
-#drill .choices{display:grid;gap:10px;margin:14px 0}
-#drill .choices button{min-height:56px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:light-dark(#fff,#111);text-align:left;overflow-wrap:anywhere}
-#drill .choices.four{grid-template-columns:1fr 1fr}#drill .choices.four button{text-align:center}
-#drill .answer{list-style:none;padding:0}
-#drill .answer li{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-left-width:6px;border-radius:10px;background:light-dark(#fff,#111)}
-#drill .answer .picked{border-color:light-dark(#111,#fff)}
-#drill .answer strong{display:block}#drill .answer p{margin:4px 0 0}
+#drill .lead{font-size:1.0625rem}
+#drill .btn{min-height:50px;background:light-dark(#fff,#111);border-color:var(--line);color:inherit}
+#drill .btn.main{background:light-dark(#111,#fff);color:light-dark(#fff,#111);font-size:1.0625rem}
+#drill button{touch-action:manipulation}#drill button:active{transform:scale(.98)}
+#drill .link{min-height:44px;padding:0;border:0;background:none;color:light-dark(#084b82,#8fccff);text-decoration:underline;text-align:left}
+#drill .rules{list-style:none;padding:0;display:grid;gap:8px}#drill .rules li{margin:0;padding:12px 14px;border-radius:12px;background:light-dark(#fff,#111)}
+/* 主要按鈕固定在拇指按得到的下緣 */
+#drill .dock{position:sticky;bottom:0;margin:auto -16px 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:light-dark(#d9dbd8,#2a2d2a);display:grid;gap:8px;z-index:1}
+#drill .dock p{margin:0;text-align:center}#drill .dock .btn{width:100%}
+#drill .dock.two{grid-template-columns:1fr 1fr}#drill .dock.two p{grid-column:1/-1}#drill .dock.two .btn{padding:0 8px}
+#drill .steps{display:flex;gap:6px;margin:0 0 12px}#drill .steps i{flex:1;height:6px;border-radius:3px;background:var(--line);opacity:.5}#drill .steps .done{background:currentColor;opacity:1}#drill .steps .now{background:#d97a00;opacity:1}
+#drill h2.tag{font-size:.9375rem;font-weight:400;color:var(--soft);margin-bottom:6px}
+#drill .setup{font-size:1.4375rem;line-height:1.5;font-weight:700}
+#drill .choices{display:grid;gap:10px;margin:10px 0 16px}
+#drill .choices button{min-height:60px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:light-dark(#fff,#111);font-size:1.0625rem;text-align:left;overflow-wrap:anywhere}
+#drill .pick{margin-top:auto;padding-bottom:env(safe-area-inset-bottom,0px)}#drill .pick>p:first-child{margin:0;font-weight:700}
+/* 回饋 */
+#drill .verdict{display:flex;align-items:center;gap:12px}#drill .verdict i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#17663a;color:#fff;font-style:normal;font-size:1.5rem}
+#drill .verdict.harm i{background:#b42318}#drill .verdict.partial i{background:#8a5200}
+#drill .picked{padding:12px 14px;border-left:6px solid #b42318;border-radius:10px;background:light-dark(#fff,#111)}#drill .picked.partial{border-left-color:#c07a12}#drill .picked small{display:block;color:var(--soft)}#drill .picked p{margin:4px 0 0}
+#drill .ifthen{margin:10px 0 12px;padding:14px 16px;border-radius:14px;background:#14202b;color:#fff}
+#drill .ifthen p{display:grid;grid-template-columns:3em 1fr;gap:4px;margin:0 0 8px;font-size:1.0625rem}#drill .ifthen p b{font-size:1.25rem;line-height:1.4}#drill .ifthen span{color:#ffc24d;font-weight:700}#drill .ifthen small{color:#c9d3db}
+#drill .why{list-style:none;padding:0}#drill .why p{margin:2px 0 0}#drill .why strong{display:block}
+#drill .note{padding:12px 14px;border-radius:10px;background:light-dark(#fff,#111)}
+#drill details{margin:0 0 10px;border-top:1px solid var(--line)}#drill summary{min-height:48px;padding:12px 0;cursor:pointer}
+/* 烽火台 */
+#drill .board{display:grid;grid-template-columns:minmax(0,48%) minmax(0,1fr);gap:12px;align-items:center;margin:0 0 14px;padding:12px;border-radius:16px;background:#14202b;color:#fff}
+#drill .island{width:100%;height:auto;overflow:visible}.island .land{fill:#2f4454;stroke:#50697b;stroke-width:1}
+.island .base{fill:#93a4b1}.island .cold{fill:#5d7180}.island .flame{fill:#ffb21a}.island .glow{fill:#ffb21a;opacity:.2}.island .due .flame{fill:#b9722c}.island .due .glow{opacity:.07}.island .l4 .flame{fill:#ffe07a}
+#drill .board ul{list-style:none;margin:0;padding:0}#drill .board li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;margin:0;padding:5px 0;border-bottom:1px solid #30434f;line-height:1.3}#drill .board li:last-child{border:0}
+#drill .board b{font-weight:400;color:#c9d3db}#drill .board .lit b{font-weight:700;color:#fff}#drill .board small{grid-column:1/-1;color:#b4c1ca}#drill .board .lit small{color:#ffcf70}
+#drill .bars{display:flex;gap:3px}#drill .bars i{width:7px;height:12px;border-radius:2px;background:#30434f}#drill .bars .on{background:#ffb21a}
+#drill .only{margin:0 0 12px}#drill .only span{display:block;margin-bottom:6px;color:var(--soft)}#drill .only div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#drill .only button{min-height:46px;padding:0 4px;border:1px solid var(--line);border-radius:12px;background:light-dark(#fff,#111)}
+#drill .deck{list-style:none;padding:0}#drill .deck b{display:block}
+#drill .short .island{max-height:210px}#drill #ask .row{display:grid;grid-template-columns:1fr 1fr}
+/* 小卡 */
+#drill .card{display:grid;width:100%;min-height:260px;margin:12px 0;padding:24px 20px;border:0;border-radius:20px;background:#14202b;color:#fff;text-align:center}
+#drill .card span{display:grid;align-content:center;gap:14px}#drill .card b{font-size:1.4375rem;line-height:1.45}#drill .card small,#drill .card em{color:#c9d3db;font-style:normal;font-size:.9375rem}
+#drill .card.open{background:#ffd98a;color:#14202b}#drill .card.open small,#drill .card.open em{color:#4a3a12}
+@media (prefers-reduced-motion:no-preference){
+.fresh .flame,.fresh .glow{animation:drill-light .9s .25s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:50% 100%}
+#drill .card.open{animation:drill-flip .4s ease-out}
+#drill .verdict i{animation:drill-pop .3s ease-out}
+#drill .pick{animation:drill-rise .25s ease-out}
+@keyframes drill-light{from{transform:scale(0)}}@keyframes drill-flip{from{transform:perspective(700px) rotateY(90deg)}}@keyframes drill-pop{from{transform:scale(.4)}}@keyframes drill-rise{from{transform:translateY(14px);opacity:0}}
+}
 #drill label span{display:block;font-size:.875rem;color:var(--soft)}
 #drill input{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:light-dark(#fff,#111)}
 #drill a{color:light-dark(#084b82,#8fccff)}

@@ -4,6 +4,7 @@
  "要求定位次數": 0,
  "網路請求種類": [
   "/drill/drill.js",
+  "/drill/progress.js",
   "/drill/bank.json",
   "/drill/drill.css",
   "/data/airraid/縣市.json",

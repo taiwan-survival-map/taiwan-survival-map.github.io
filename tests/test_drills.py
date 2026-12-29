@@ -36,7 +36,7 @@ def test_drill_refs_match_handbook() -> None:
                 assert o["text"] == o["ref"]["quote"] and o["ref"]["cited"]
         assert d["sources"] and all(f"]({s['url']})" in MD for s in d["sources"])
     kinds = [(d["scenario"], d["kind"]) for d in bank["drills"]]
-    assert all(kinds.count((s, "choose")) == 2 for s in ("war", "mountain", "river", "coast")) and len(kinds) == 10
+    assert all(kinds.count((s, "choose")) == 6 for s in ("war", "mountain", "river", "coast")) and len(kinds) == 26
 
 
 def broken(id: str, change: Callable[[dict[str, Any]], Any]) -> dict[str, Any]:
@@ -68,7 +68,7 @@ def test_drill_stale_quote_drops_only_that_drill() -> None:
     assert MD.count(old) == 1
     changed = MD.replace(old, "馬上離開水面，往高處走")
     bank, report = build_drills.build(changed, SOURCE)
-    assert list(report["下架"]) == ["river-01"] and len(bank["drills"]) == 9 and not bank["closed"]
+    assert list(report["下架"]) == ["river-01", "river-11", "river-12"] and len(bank["drills"]) == 23 and not bank["closed"]
     build_handbook.build(changed)  # 手冊本身照常建置
     assert bank["handbook"] != build_handbook.version(MD)
 
@@ -76,13 +76,14 @@ def test_drill_stale_quote_drops_only_that_drill() -> None:
 def test_drill_stale_pair_goes_together() -> None:
     """空襲往地下躲、毒氣不能往地下躲。只剩一題會教錯，所以兩題一起下架。"""
     _, report = build_drills.build(MD.replace("毒氣可能比空氣重", "部分毒氣比空氣重"), SOURCE)
-    assert set(report["下架"]) == {"war-01", "war-02"}
+    assert {"war-01", "war-02"} <= set(report["下架"])
+    assert set(report["收起來的烽火台"]) == {"war-alarm", "war-gas"}
 
 
 def test_drill_stale_when_source_link_or_citation_is_removed() -> None:
     url = "https://wrb1.tainan.gov.tw/News_Content.aspx?n=5272&s=22285"
     _, report = build_drills.build(MD.replace(f"（[臺南市水利局]({url})）", ""), SOURCE)
-    assert set(report["下架"]) == {"river-01", "river-02"}
+    assert {"river-01", "river-02"} <= set(report["下架"]) and all(i.startswith("river") for i in report["下架"])
     assert any("沒有附來源" in x for x in report["下架"]["river-01"])
 
 
@@ -98,7 +99,8 @@ def test_drill_text_cannot_pass_as_a_real_alert() -> None:
     for f in files:
         text = f.read_text(encoding="utf-8")
         assert not [b for b in build_drills.BANNED if b in text], f
-        assert not re.search(r"tel:|new Audio|<audio|vibrate|Notification|speechSynthesis|geolocation|localStorage|sessionStorage", text), f
+        assert not re.search(r"tel:|new Audio|<audio|vibrate|Notification|speechSynthesis|geolocation|sessionStorage", text), f
+        assert f.name == "progress.js" or "localStorage" not in text, f  # 只有進度檔可以碰手機的儲存空間
 
 
 def test_drill_ids_and_pairs_are_checked() -> None:

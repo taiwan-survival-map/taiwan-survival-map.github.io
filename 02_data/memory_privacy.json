@@ -1,0 +1,20 @@
+{
+ "說明": "由 tests/memory.test.mjs 產生",
+ "存的欄位": [
+  "schema_version",
+  "skills",
+  "cards",
+  "day",
+  "rounds"
+ ],
+ "每座的欄位": [
+  "step",
+  "due",
+  "last",
+  "last_variant",
+  "kept"
+ ],
+ "送出進度的請求": 0,
+ "只清約定後還在": true,
+ "全部清除後還在": false
+}

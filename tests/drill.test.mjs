@@ -1,4 +1,4 @@
-// 演練模式第 1 期。會把結果寫到 02_data。
+// 演練模式：玩法、離開、防止誤認。進度在 memory.test.mjs。會把結果寫到 02_data。
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import test, { after, before } from 'node:test';
@@ -18,24 +18,31 @@ async function start(page) {
   await page.click('[data-do=drill]');
   await page.waitForSelector('#drill h2');
 }
+// 重新整理，進度歸零，才會從每座的第一題開始
+const fresh = async (page) => { await page.reload(); await page.waitForSelector('html[data-ready]'); };
 const head = (page) => page.locator('#drill h2').innerText();
 // 從頭玩一輪，每到一個畫面就呼叫 see(名稱)
 async function play(page, scenario, { town, pick = 0, see = async () => {} } = {}) {
   await see('說明'); await page.click('[data-act=safe]');
-  await see('選情境'); await page.click(`[data-scenario=${scenario}]`);
-  if (scenario === 'war') {
-    await page.waitForSelector('#drill-q'); await see('選地點');
+  await see('烽火台'); await page.click(`[data-scenario=${scenario}]`);
+  await page.waitForFunction(() => document.querySelector('#drill-q') || /^演練第/.test(document.querySelector('#drill h2')?.textContent));
+  if (await page.locator('#drill-q').count()) {
+    await see('選地點');
     if (town) { await page.fill('#drill-q', town); await page.locator('#drill-towns button').first().click(); } else await page.click('[data-act=nomap]');
   }
   const seen = [];
   for (let n = 1; n <= 3; n++) {
     await page.waitForFunction((k) => document.querySelector('#drill h2')?.textContent.startsWith(`演練第 ${k} 題，`), n);
     seen.push(await page.locator('#drill .setup').innerText());
+    assert.equal(await page.locator('[data-option]').count(), 0); // 先想，再看選項
+    await see(`第 ${n} 題先想`);
+    await page.click('[data-act=think]');
     await see(`第 ${n} 題`);
     await page.locator('[data-option]').nth(pick).click();
     await see(`第 ${n} 題回饋`);
     await page.click('[data-act=next]');
   }
+  if (await page.locator('[data-act=flip]').count()) { await see('小卡'); await page.click('[data-act=flip]'); await see('小卡翻開'); await page.click('[data-act=result]'); }
   assert.match(await head(page), /演練結束/); await see('結束');
   return seen;
 }
@@ -52,7 +59,7 @@ test('四個情境都能玩完一輪，每題有回饋、手冊原句和來源',
     await start(page);
     const seen = await play(page, s, { pick: i % 3, see: async (name) => {
       if (!name.endsWith('回饋')) return;
-      const text = await page.locator('#drill-body').innerText();
+      const text = await page.locator('#drill-body').evaluate((e) => e.textContent);
       assert.match(text, /沒有標準答案|手冊「.+」/); assert.match(text, /官方來源/);
       assert.ok(await page.locator('#drill-body a[href^=https]').count() >= 1);
     } });
@@ -98,7 +105,7 @@ test('每個畫面按一下「真的出事」，就看到真實的第一個動�
   await start(page); await play(page, 'war', { town: '臺北市大安區', see: async (n) => { screens.push(n); } });
   await page.click('#drill-body [data-act=quit]');
   for (const stop of screens) {
-    await start(page);
+    await fresh(page); await start(page);
     await play(page, 'war', { town: '臺北市大安區', see: async (n) => {
       if (n !== stop) return;
       await page.click('#drill-bar [data-act=real]');
@@ -109,7 +116,7 @@ test('每個畫面按一下「真的出事」，就看到真實的第一個動�
       throw new Error('stop');
     } }).catch((e) => { if (e.message !== 'stop') throw e; });
   }
-  assert.equal(screens.length, 10);
+  assert.equal(screens.length, 15);
   await ctx.close();
 });
 
@@ -167,7 +174,7 @@ test('沒有撥號、聲音、震動、通知，也沒有像真警報的句子',
       assert.equal(await page.locator('a[href^="tel:"]:visible').count(), 0);
       const text = await page.locator('#drill').innerText();
       assert.deepEqual(BANNED.filter((b) => text.includes(b)), [], name);
-      if (/題$/.test(name)) assert.match(await page.locator('#drill .setup').innerText(), /^假設/);
+      if (/題(先想)?$/.test(name)) assert.match(await page.locator('#drill .setup').innerText(), /^假設/);
     } });
     await page.click('#drill-body [data-act=quit]');
   }
@@ -175,7 +182,7 @@ test('沒有撥號、聲音、震動、通知，也沒有像真警報的句子',
   await ctx.close();
 });
 
-test('不留紀錄、不定位，選的地點不會送出去；家人會合點不會出現在演練地圖', async () => {
+test('沒答應就不留紀錄、不定位，選的地點不會送出去；家人會合點不會出現在演練地圖', async () => {
   const { ctx, page, requests } = await open({ tiles: true });
   await page.evaluate(() => localStorage.setItem('survival-map.v2', JSON.stringify({ schema_version: 2, scenario: 'coast', places: [{ lat: 25.03, lng: 121.54, name: '家' }, null, null], phone: '0912555001', contacts: [], note: '' })));
   await page.reload(); await page.waitForSelector('html[data-ready]');
@@ -191,17 +198,17 @@ test('不留紀錄、不定位，選的地點不會送出去；家人會合點�
   assert.equal(await page.evaluate(() => window.located), 0);
   const sent = requests.slice(from).filter((r) => !r.url.startsWith('data:'));
   const kinds = sent.map((r) => (r.url.startsWith('https://wmts.nlsc.gov.tw/') ? '線上底圖' : new URL(r.url).pathname.replace(/\d{5}/, '縣市')));
-  assert.deepEqual([...new Set(kinds)].filter((k) => !['線上底圖', '/drill/drill.js', '/drill/drill.css', '/drill/bank.json', '/data/airraid/縣市.json'].includes(k)), []);
+  assert.deepEqual([...new Set(kinds)].filter((k) => !['線上底圖', '/drill/drill.js', '/drill/progress.js', '/drill/drill.css', '/drill/bank.json', '/data/airraid/縣市.json'].includes(k)), []);
   assert.ok(sent.every((r) => r.method === 'GET' && !r.body && !new URL(r.url).search && !/\d{2,3}\.\d{3,}/.test(r.url)));
   await save('drill_privacy.json', { 儲存變化: 0, 要求定位次數: 0, 網路請求種類: [...new Set(kinds)], 帶座標的請求: 0 });
   await ctx.close();
 });
 
 const first = async (page, at) => {
-  await start(page); await page.click('[data-act=safe]'); await page.click('[data-scenario=war]'); await page.waitForSelector('#drill-q');
+  await fresh(page); await start(page); await page.click('[data-act=safe]'); await page.click('[data-scenario=war]'); await page.waitForSelector('#drill-q');
   await page.evaluate((s) => s, 0);
   if (typeof at === 'string') { await page.fill('#drill-q', at); await page.locator('#drill-towns button').first().click(); } else await page.mouse.click(...at);
-  await page.waitForSelector('[data-option]');
+  await page.click('[data-act=think]'); await page.waitForSelector('[data-option]');
   return page.locator('#drill-body').innerText();
 };
 test('附近有、沒有、還沒下載避難點，第一題都能正常出', async () => {
@@ -212,7 +219,7 @@ test('附近有、沒有、還沒下載避難點，第一題都能正常出', as
   const m = Number(has.match(/直線 ([\d.]+) (公尺|公里)/)[1]) * (has.includes('公里') ? 1000 : 1);
   assert.ok(m >= 390 && m <= 1500, `${m}`);
   await page.locator('[data-option]').filter({ hasText: 'A 點' }).click();
-  assert.match(await page.locator('.picked').innerText(), /✕ 會出事（你選的）[\s\S]*約 \d+ 分鐘/);
+  assert.match(await page.locator('#drill-body').innerText(), /會出事[\s\S]*你選的[\s\S]*約 \d+ 分鐘/);
   await page.click('#drill-bar [data-act=quit]');
   const none = await first(page, '蘭嶼鄉');
   assert.match(none, /走去平時記下的避難點/); assert.match(none, /不看地圖/); assert.ok(!/[{}]/.test(none));

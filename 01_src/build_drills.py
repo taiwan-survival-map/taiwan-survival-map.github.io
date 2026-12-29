@@ -100,13 +100,31 @@ def build(md: str, source: DrillFile) -> tuple[dict[str, Any], dict[str, Any]]:
         return {"id": d.id, "scenario": d.scenario, "kind": d.kind, "level": d.level, "title": d.title, "setup": d.setup, "options": options,
                 "sources": [{"label": links[str(u)], "url": str(u)} for u in d.source_urls],
                 **({"conflict": [LINK.sub(r"\1", table[t]) for t in d.conflicts], "agree": [ref(r) for r in d.agree]} if d.kind == "discuss" else {}),
-                **({"pair": d.pair_with} if d.pair_with else {}), **({"map": d.map_need.model_dump()} if d.map_need else {})}
+                **({"pair": d.pair_with} if d.pair_with else {}), **({"map": d.map_need.model_dump()} if d.map_need else {}), **({"hands_on": True} if d.hands_on else {})}
 
-    live = [] if new else [d for d in source.drills if d.id not in dropped]
-    bank = {"handbook": version(md), "closed": bool(new) or not live, "homework": source.homework, "drills": [pack(d) for d in live]}
+    # 三題缺一題，就練不到「換情境」，整座先不出。動作相反的兩座一起收
+    weak = {s.id: [f"缺 {i}" for i in (*s.practice, s.test) if i in dropped] for s in source.skills}
+    weak = {k: v for k, v in weak.items() if v}
+    for s in source.skills:
+        if s.opposite in weak and s.id not in weak:
+            weak[s.id] = [f"相反動作的 {s.opposite} 收起來了"]
+    cards = {c.id: [p] for c in source.cards if (p := card_problem(c.answer, sections))}
+    skills = [] if new else [s for s in source.skills if s.id not in weak]
+    keep = {i for s in skills for i in (*s.practice, s.test)}
+    live = [] if new else [d for d in source.drills if d.id in keep or (d.kind == "discuss" and d.id not in dropped)]
+    bank = {"handbook": version(md), "format": 2, "closed": bool(new) or not skills, "homework": source.homework, "drills": [pack(d) for d in live],
+            "skills": [{"id": s.id, "name": s.name, "if": s.if_, "then": ref(s.then), "practice": s.practice, "test": s.test, **({"opposite": s.opposite} if s.opposite else {})} for s in skills],
+            "cards": [{"id": c.id, "question": c.question, "answer": ref(c.answer)} for c in source.cards if not new and c.id not in cards]}
     report = {"說明": "由 01_src/build_drills.py 產生", "手冊版本": version(md), "題目數": len(source.drills), "上架": [d.id for d in live],
-              "下架": dropped, "沒歸類的分歧主題": new}
+              "下架": dropped, "烽火台": [s.id for s in skills], "收起來的烽火台": weak, "小卡": len(bank["cards"]), "下架的小卡": cards, "沒歸類的分歧主題": new}
     return bank, report
+
+
+def card_problem(r: Ref, sections: dict[tuple[str, str], str]) -> str:
+    text = sections.get((r.chapter, r.section))
+    if text is None or plain(r.quote) not in plain(text):
+        return f"手冊找不到這句：{r.quote}"
+    return "" if cited(text, r.quote) else f"這句沒有附來源：{r.quote}"
 
 
 def plain_title(cell: str) -> str:
@@ -126,4 +144,4 @@ if __name__ == "__main__":
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(bank, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"演練 {len(report['上架'])} 題上架，{len(report['下架'])} 題下架" + ("，有沒歸類的分歧主題，演練先關閉" if report["沒歸類的分歧主題"] else ""))
+    print(f"演練 {len(report['上架'])} 題上架，{len(report['下架'])} 題下架，{len(report['烽火台'])} 座烽火台，{report['小卡']} 張小卡" + ("，有沒歸類的分歧主題，演練先關閉" if report["沒歸類的分歧主題"] else ""))

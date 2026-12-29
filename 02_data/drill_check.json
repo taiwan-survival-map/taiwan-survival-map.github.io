@@ -1,7 +1,7 @@
 {
  "說明": "由 01_src/build_drills.py 產生",
  "手冊版本": "75a194e7ac1d",
- "題目數": 10,
+ "題目數": 26,
  "上架": [
   "war-01",
   "war-02",
@@ -12,8 +12,37 @@
   "river-01",
   "river-02",
   "coast-01",
-  "coast-02"
+  "coast-02",
+  "war-11",
+  "war-12",
+  "war-21",
+  "war-22",
+  "mountain-11",
+  "mountain-12",
+  "mountain-21",
+  "mountain-22",
+  "river-11",
+  "river-12",
+  "river-21",
+  "river-22",
+  "coast-11",
+  "coast-12",
+  "coast-21",
+  "coast-22"
  ],
  "下架": {},
+ "烽火台": [
+  "war-alarm",
+  "war-gas",
+  "mountain-lost",
+  "mountain-sick",
+  "river-rise",
+  "river-stuck",
+  "coast-tsunami",
+  "coast-rip"
+ ],
+ "收起來的烽火台": {},
+ "小卡": 12,
+ "下架的小卡": {},
  "沒歸類的分歧主題": []
 }
