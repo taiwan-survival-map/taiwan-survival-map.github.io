@@ -5,6 +5,7 @@ import csv
 import html
 import io
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 from collections import Counter
 from typing import Iterable, Iterator
@@ -204,10 +205,23 @@ def strip_town(address: str, town: str) -> str:
     return rest or address
 
 
+def _second_header(name: str | None) -> str:
+    """官方檔的欄名有大小寫、全形、空白的差別，先統一成「座標x」「座標y」這種寫法。"""
+    text = re.sub(r"[\s\"\ufeff]", "", unicodedata.normalize("NFKC", name or "")).lower()
+    if m := re.fullmatch(r".*?(?:座標|坐標)[^xy]*([xy])[^xy]*|([xy])[^xy]*(?:座標|坐標).*", text):
+        return f"座標{m.group(1) or m.group(2)}"
+    return text
+
+
 def parse_second_list(text: str, county: str, bounds: Boundaries, note: str) -> list[AirRaid]:
     """「北市警政APP_防空避難設備位置」：名稱欄是類別，場所名稱才是名字。座標不對的不用。"""
     rows: list[AirRaid] = []
-    for r in csv.DictReader(io.StringIO(text.lstrip("\ufeff"))):
+    reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")))
+    raw = list(reader.fieldnames or [])
+    reader.fieldnames = [_second_header(h) for h in raw]
+    if lost := {"行政區", "名稱", "地址", "地下層數位址", "容納人數", "座標x", "座標y", "場所名稱"} - set(reader.fieldnames):
+        raise ValueError(f"缺欄位 {sorted(lost)}，官方檔的欄位是 {raw[:20]}")
+    for r in reader:
         kind, place, town = r["名稱"].strip(), r["場所名稱"].strip(), r["行政區"].strip()
         address = clean_address(r["地址"])
         try:

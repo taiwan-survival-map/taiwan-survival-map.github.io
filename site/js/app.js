@@ -100,7 +100,7 @@ function guide() {
   return `<div class="head"><h2>${s.label}：第一個動作</h2><button class="btn" type="button" data-size="${large ? 'standard' : 'large'}">${large ? '字縮小' : '字放大'}</button></div>
     ${urgent ? '<div class="row"><a class="btn sos" href="tel:119">打 119</a><button class="btn" type="button" data-do="report">報位置</button></div>' : ''}
     <ul class="first">${s.first.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul>
-    <p class="warn">每條後面的括號是來源，2026 年 12 月 29 日對照過原句。沒有括號的是整理或補充，沒有單獨來源。沒有通讀全部原文，現場以 119 執勤員的指示為準。</p>
+    <p class="warn">每條後面的括號是來源，2026 年 12 月 29 日對照過原句，有 8 條當天讀不到原頁。沒有括號的是整理或補充，沒有單獨來源。沒有通讀全部原文，現場以 119 執勤員的指示為準。</p>
     <div class="row"><button class="btn" type="button" data-do="drill">演練：平時練習第一個動作</button></div>
     <h3>完整做法</h3>${pick(s.chapters)}<h3>查證與限制</h3>${pick(hb.reference)}`;
 }
