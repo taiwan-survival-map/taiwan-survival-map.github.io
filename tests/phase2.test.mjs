@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import test, { after, before } from 'node:test';
 import { gzipSync } from 'node:zlib';
 import { launch } from './browser.mjs';
+import { support } from '../site/js/support.js';
 import { SITE, open as openIn, section, serve } from './site.mjs';
 
 const AXE = await readFile(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
@@ -109,6 +110,30 @@ for (const width of [360, 390, 1280]) {
     await ctx.close();
   });
 }
+
+test('贊助：在「我的」最後、預設收合，按下去開新分頁，不帶任何約定內容', async () => {
+  const { ctx, page, requests, errors } = await withFamily({ width: 360, height: 740 });
+  const link = support();
+  await page.click('#t-mine'); await page.waitForSelector('[data-sec=sources]');
+  const secs = await page.locator('#panel details').evaluateAll((all) => all.map((d) => [d.dataset.sec, d.open]));
+  if (!link) { assert.ok(!secs.some(([s]) => s === 'support')); await ctx.close(); return; }
+  assert.deepEqual(secs.at(-1), ['support', false]);
+  await section(page, 'support');
+  const a = page.locator('#support');
+  assert.equal(await a.getAttribute('href'), link.link);
+  const box = await a.boundingBox();
+  assert.ok(box.height >= 44 && box.x >= 0 && box.x + box.width <= 360);
+  await ctx.route((u) => u.host === new URL(link.link).host, (r) => r.fulfill({ contentType: 'text/html', body: 'ok' }));
+  const [tab] = await Promise.all([ctx.waitForEvent('page'), a.click()]);
+  await tab.waitForLoadState();
+  assert.equal(tab.url(), link.link); assert.equal(await tab.evaluate(() => window.opener), null);
+  const sent = requests.filter((r) => r.url.startsWith('https://') && new URL(r.url).host === new URL(link.link).host);
+  assert.deepEqual(sent.map((r) => r.url), [link.link]);
+  await section(page, 'privacy');
+  assert.match(await page.locator('[data-sec=privacy]').innerText(), new RegExp(`有四種情況[\\s\\S]*開啟${link.name}的付款頁`));
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
 
 test('無障礙：每個畫面都沒有 axe 嚴重問題（淺色、深色、大字）', async () => {
   const found = [], screens = [];

@@ -221,11 +221,11 @@ def test_privacy_page_lists_every_external_host() -> None:
     """隱私說明、CSP 和程式實際用到的外部主機要一致，之後加服務才不會忘了寫。"""
     site = ROOT / "site"
     privacy = (site / "js" / "privacy.js").read_text(encoding="utf-8")
-    listed = {k: set(re.findall(r"'([a-z0-9.-]+)'", v)) for k, v in re.findall(r"(auto|tap|link): \[(.*?)\]", privacy)}
+    listed = {k: set(re.findall(r"'([a-z0-9.-]+)'", v)) for k, v in re.findall(r"(auto|tap|link|pay): \[(.*?)\]", privacy)}
     code = "".join(p.read_text(encoding="utf-8") for p in [*sorted((site / "js").glob("*.js")), site / "sw.js"] if p.name != "privacy.js")
     code = re.sub(r'"[^"]*LICENSE[^"]*"', "", code)
     used = set(re.findall(r"https?://([a-z0-9.-]+)", code)) | set(re.findall(r"hostname === '([a-z0-9.-]+)'", code))
-    assert used == listed["auto"] | listed["tap"] | listed["link"]
+    assert used - listed["pay"] == listed["auto"] | listed["tap"] | listed["link"]
     csp = re.search(r'Content-Security-Policy" content="([^"]+)"', (site / "index.html").read_text(encoding="utf-8")).group(1)
     assert set(re.findall(r"https?://([a-z0-9.-]+)", csp)) == listed["auto"]
     for name in ("GitHub", "國土測繪中心", "Google"):

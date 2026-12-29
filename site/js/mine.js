@@ -4,6 +4,7 @@ import * as card from './card.js';
 import * as data from './data.js';
 import { PRIVACY } from './privacy.js';
 import * as store from './store.js';
+import { support, supportHtml } from './support.js';
 import { esc } from './util.js';
 
 const { db } = data;
@@ -54,7 +55,7 @@ export async function html() {
   try { safe = await navigator.storage.persisted(); } catch { /* 舊瀏覽器沒有這項功能 */ }
   const s = store.get(); // 等待之後才讀，不然會用到舊的內容
   const contacts = Array.from({ length: store.CONTACTS }, (_, i) => s.contacts[i] ?? { name: '', phone: '' });
-  const shown = Math.max(1, s.contacts.length);
+  const shown = Math.max(1, s.contacts.length), pay = support();
   return `<h2>我的</h2>${hints()}<div data-part="broken">${brokenBox()}</div>
     ${section('family', '家人約定', `<p class="quiet">只存在這支手機，不會上傳。</p>
     <div data-part="places">${s.places.map(placeRow).join('')}<p class="quiet hint">按「設定」，再到地圖上點位置。名稱可以直接改。</p></div>
@@ -71,7 +72,8 @@ export async function html() {
     ${section('privacy', '隱私與清除', `${PRIVACY}<h3>清除</h3>
     <div class="row"><button class="btn" type="button" data-wipe="family">只清約定</button><button class="btn" type="button" data-wipe="offline">只清離線資料</button><button class="btn" type="button" data-wipe="all">全部清除</button></div>
     <p class="quiet">全部清除後，下次要有網路才開得起來。沒有網路時不要按。</p>`)}
-    ${section('sources', '資料來源和缺漏', sources())}`;
+    ${section('sources', '資料來源和缺漏', sources())}
+    ${pay ? section('support', '支持這張地圖', supportHtml(pay)) : ''}`;
 }
 
 /* ---------- 備份 ---------- */
