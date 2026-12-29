@@ -133,6 +133,8 @@ test('兩個分頁各改一個欄位，兩邊都留下，另一頁會跟著更�
   await other.goto(site.url); await other.waitForSelector('html[data-ready]');
   await page.click('#t-mine'); await other.click('#t-mine');
   await page.fill('#f-phone', SECRET.phone); await other.fill('#f-note', '另一頁');
+  // 另一個分頁寫的內容要一點時間才讀得到；真的弄丟的話，這裡會等到逾時而失敗
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('survival-map.v2')).note === '另一頁');
   const s = await stored(page);
   assert.equal(s.phone, SECRET.phone); assert.equal(s.note, '另一頁');
   await other.locator('#f-note').blur();
