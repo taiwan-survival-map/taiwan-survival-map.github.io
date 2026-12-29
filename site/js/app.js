@@ -429,7 +429,11 @@ function choose(i) {
     $('#q').value = '';
     if (h.type === 'read') return openRead(h.chapter, h.section);
     const c = firstChapter(h.title);
-    return openRead(c[0], c[1]);
+    return Promise.resolve(openRead(c[0], c[1])).then(() => {
+      // 那一列常在表格下半部，捲過去並標出來，不用自己找
+      const row = [...panel.querySelectorAll('td')].find((td) => td.textContent === h.title)?.parentElement;
+      row?.classList.add('found'); row?.scrollIntoView({ block: 'center' });
+    });
   }
   $('#q').value = h.title;
   if (h.air) {

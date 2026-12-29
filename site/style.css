@@ -73,6 +73,7 @@ details[open]>summary::after{transform:rotate(-135deg)}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:0.9375rem;margin-bottom:12px}
 th,td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 td:first-child{min-width:7em}
+.found td{background:var(--fill);font-weight:700}.found td:first-child{box-shadow:inset 4px 0 #b42318;padding-left:12px}
 
 .near{list-style:none;padding:0!important}
 .near li{margin:0!important}

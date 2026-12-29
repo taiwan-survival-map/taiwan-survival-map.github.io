@@ -249,3 +249,19 @@ test('手冊有的說法、地名和座標：按送出就打開；只在內文�
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('搜尋打開「第一個動作」時，那一列直接捲到眼前並標出來', async () => {
+  for (const size of [{}, { viewport: { width: 320, height: 568 } }]) {
+    const { ctx, page, errors } = await open(size);
+    const whens = await page.evaluate(async () => { const { db } = await import('/js/data.js'); return [...new Set(Object.values(db.handbook.scenarios).flatMap((s) => s.first.map(([w]) => w)))]; });
+    assert.ok(whens.length > 10);
+    for (const w of whens) {
+      await page.fill('#q', w); await page.press('#q', 'Enter'); await page.waitForSelector('#panel .found');
+      const got = await page.evaluate(() => { const rows = document.querySelectorAll('#panel .found'), r = rows[0].getBoundingClientRect(), p = document.querySelector('#panel').getBoundingClientRect(); return [rows.length, rows[0].cells[0].textContent, r.top >= p.top && r.bottom <= innerHeight]; });
+      assert.deepEqual(got, [1, w, true], w);
+      await page.click('#panel [data-do=back]'); assert.equal(await page.locator('#panel .found').count(), 0);
+    }
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  }
+});
