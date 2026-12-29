@@ -36,7 +36,7 @@ AIRRAID_URLS: dict[str, str] = {
 SECOND_URLS: dict[str, tuple[str, str]] = {
     "臺北市": (
         "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=39ca53a1-c861-40bc-b329-fc9b28c10e01",
-        "依市警局 2026 年 8 月清冊，12 月清冊沒有列，原因還沒查到",
+        "依市警局 2026 年 8 月清冊，12 月清冊沒有列，原因還沒查到。平時先去確認。容納人數是 8 月清冊的數字，算法可能不同，同一棟常是 12 月清冊的兩倍",
     ),
 }
 # 還沒看過真檔的縣市：每次只印欄位名稱和能不能用，不會換掉資料。看過以後才移到上面。

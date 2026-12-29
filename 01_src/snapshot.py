@@ -78,7 +78,8 @@ def compare_second_list(county: str, text: str, note: str, minimum: int = 5000, 
     now = add_missing(load(AirRaid, SNAP / "airraid" / f"{county}.csv"), SUPPLEMENT / f"{county}.csv")
     path = ROOT / "02_data" / "verify" / f"第二份清冊有現行沒有_{county}.csv"
     write_csv(path, rows)
-    extra = add_missing(now, path)[len(now):]
+    # 人工看過、確定是同一棟而不補的，不用每個月再列一次
+    extra = add_missing(now, path, ROOT / "02_data" / "verify" / f"第二份清冊_同一棟不補_{county}.csv")[len(now):]
     path.unlink()
     if extra:
         write_csv(path, sorted(extra, key=lambda r: -r.capacity))

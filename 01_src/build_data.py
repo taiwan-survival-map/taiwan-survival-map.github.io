@@ -192,7 +192,7 @@ def main(public: bool = True) -> None:
         checked=max((v["checked"] for k, v in log.items() if k in fresh), default=""),
         alert="".join(f"{k}：{log[k]['alert']}" for k in sorted(fresh) if log.get(k, {}).get("alert")),
         note="".join(f"{k}改用警察局的新檔（{c['as_of']}）。" for k, c in sorted(fresh.items()))
-        + (f"臺北市有 {by_county['臺北市']['依第二份清冊補回']} 處依市警局 2026 年 8 月清冊補回，包括捷運站，因為 12 月清冊沒有列。" if by_county["臺北市"]["依第二份清冊補回"] else "")
+        + (f"臺北市有 {by_county['臺北市']['依第二份清冊補回']} 處依市警局 2026 年 8 月清冊補回，包括捷運站、臺大醫院和台北地下街，因為 12 月清冊沒有列。這些點的容納人數是 8 月清冊的數字，同一棟常是 12 月清冊的兩倍。" if by_county["臺北市"]["依第二份清冊補回"] else "")
         + (f"另有 {sum(c['現行清冊沒列的舊點'] for c in by_county.values())} 處只在 2025 年 6 月的舊資料裡，地圖用空心圓表示，去之前先確認。" if any(c["現行清冊沒列的舊點"] for c in by_county.values()) else "")
         + "其他縣市是 2025 年 6 月的資料。"
         + "多半是民宅或大樓的地下室，平時可能上鎖。出發前請到警政署網站或警政服務 APP 確認最新位置。"

@@ -22,6 +22,7 @@ import fetch_data  # noqa: E402
 from build_data import CODES, UNCONFIRMED  # noqa: E402
 from geo import Boundaries  # noqa: E402
 import snapshot  # noqa: E402
+from review_second_list import same_building, split  # noqa: E402
 from models import AirRaid
 from normalize import PERSON, csv_marks, parse_marks, parse_second_list, is_military, parse_shelters, parse_signals, public_name, strip_town, to_floor  # noqa: E402
 
@@ -239,7 +240,7 @@ def test_taipei_metro_stations_are_not_lost() -> None:
     assert build_data.add_missing(full, path) == full  # 不會重複加
     rest = [r for r in official if not ("捷運" in r.name and "站" in r.name)]
     added = build_data.add_missing(rest, path)[len(rest):]
-    assert sum(r.name.startswith("捷運") for r in added) == 42
+    assert sum(bool(re.match("捷運.*站$", r.name)) for r in added) == 42
     shown = {r[2]: r for r in load("airraid/63000.json")}
     assert {"捷運台北車站", "捷運龍山寺站", "西門捷運站", "捷運南港站"} <= shown.keys()
     assert "8 月清冊" in shown["捷運台北車站"][7] and len(shown["西門捷運站"]) == 7
@@ -343,3 +344,25 @@ def test_update_failures_and_swings_are_visible(tmp_path: Path, monkeypatch: pyt
     assert "沒有成功" in snapshot.log_update("嘉義市", "2027-02-02", 2101, 2101, "ConnectError") and fetch_data.check() == 1
     snapshot.log_update("嘉義市", "2027-03-02", 2101, 2100)
     assert fetch_data.check() == 0
+
+
+def test_august_places_are_shown_and_same_building_is_not_doubled() -> None:
+    """2026-12-29 整份比對後補回的大型公共地點，每次更新都要還在；同一棟換門牌的不重複放。"""
+    rows = load("airraid/63000.json")
+    names = {r[2]: r for r in rows}
+    for name in ("府前廣場地下停車場", "南港車站_高鐵", "大安森林公園地下停車場", "臺大醫院", "台北地下街", "松山車站", "國家圖書館"):
+        assert "8 月清冊" in names[name][7] and "平時先去確認" in names[name][7], name
+    verify = ROOT / "02_data" / "verify"
+    skipped = build_data.load(AirRaid, verify / "第二份清冊_同一棟不補_臺北市.csv")
+    added = {r.address for r in build_data.load(AirRaid, build_data.SUPPLEMENT / "臺北市.csv")}
+    assert skipped and not {r.address for r in skipped} & added
+
+
+def test_same_building_rule_is_strict() -> None:
+    now = spot(address="臺北市內湖區星雲街152號", floor="B3", capacity=3136)
+    same = spot(address="臺北市內湖區星雲街158號", floor="B3", capacity=6433, lat=25.0303)
+    assert same_building(same, now)
+    assert not same_building(same.model_copy(update={"capacity": 6500}), now)  # 人數對不上
+    assert not same_building(same.model_copy(update={"floor": "B1"}), now)  # 樓層不同
+    assert not same_building(same.model_copy(update={"lat": 25.0320}), now)  # 太遠
+    assert split([same], [now]) == ([], [(same, now)]) and split([same], []) == ([same], [])
