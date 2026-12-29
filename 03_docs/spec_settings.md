@@ -151,7 +151,7 @@ GitHub 記錄 IP 的依據是 [GitHub Pages 說明](https://docs.github.com/en/p
 
 ## 驗收標準（必須能自動驗證）
 
-第 0、1 期。2026-12-29 在模擬手機的瀏覽器全部通過，實體手機還沒測。
+第 0、1 期。2026-12-29 在模擬手機的瀏覽器全部通過，並已上線。實體手機還沒測。
 
 - [x] 匯出、清除、匯入後，所有欄位相同；結果寫到 02\_data/backup\_roundtrip.json：`npm run test:e2e`
 - [x] 密碼錯，或檔案被改過一個位元組，匯入會失敗，原本的設定不變：`npm run test:e2e`
