@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import shutil
 from collections import Counter
 from pathlib import Path
@@ -17,6 +18,7 @@ from models import AirRaid, Quality, Shelter, Signal, SourceMeta
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAP = ROOT / "02_data" / "snapshot"
+SUPPLEMENT = ROOT / "02_data" / "supplement"
 HELD = ROOT / "02_data" / "held" / "airraid"  # 授權未確認的縣市放這裡，.gitignore 擋著不進 repo
 OUT = ROOT / "site" / "data"
 OGDL = "政府資料開放授權條款-第1版"
@@ -33,6 +35,27 @@ CODES: dict[str, str] = {
 def read_rows(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
+
+
+def add_supplement(county: str, rows: list[AirRaid]) -> list[AirRaid]:
+    """縣市新檔漏列、但同一機關另一份清冊仍列管的避難點，補回來並註明依據。新檔已有同一站就不重複加。
+
+    臺北市警局 2026-12 的清冊少了 35 座捷運站，2026-08 的「北市警政APP_防空避難設備位置」還列著。
+    """
+    path = SUPPLEMENT / f"{county}.csv"
+    if not path.exists():
+        return rows
+
+    def listed(e: AirRaid) -> bool:
+        core = e.name.removeprefix("捷運").removesuffix("站")
+        for r in rows:
+            if "捷運" not in r.name or "站" not in r.name or not (r.lat and r.lng and e.lat and e.lng):
+                continue
+            if f"{core}站" in r.name or f"{core}捷運站" in r.name or math.hypot((r.lat - e.lat) * 111_000, (r.lng - e.lng) * 100_800) < 200:
+                return True
+        return False
+
+    return rows + [e for e in load(AirRaid, path) if not listed(e)]
 
 
 def load(model: type[Any], path: Path) -> list[Any]:
@@ -74,22 +97,25 @@ def main(public: bool = True) -> None:
     index: list[dict[str, Any]] = []
     totals: Counter[str] = Counter()
     by_county: dict[str, Any] = {}
+    added = 0
     for county in sorted(CODES):
         path = (HELD if county in UNCONFIRMED else SNAP / "airraid") / f"{county}.csv"
         if county in UNCONFIRMED and (public or not path.exists()):
             index.append({"county": county, "code": CODES[county], "n": 0, "kb": 0, "bbox": None})
             continue
-        rows: list[AirRaid] = load(AirRaid, path)
+        official: list[AirRaid] = load(AirRaid, path)
+        rows = add_supplement(county, official)
+        added += len(rows) - len(official)
         ok = [r for r in rows if r.quality != Quality.BAD]
         size = dump(OUT / "airraid" / f"{CODES[county]}.json", [
-            [r.lat, r.lng, r.name, r.address.removeprefix(county), r.floor, r.capacity, int(r.quality)] for r in ok
+            [r.lat, r.lng, r.name, r.address.removeprefix(county), r.floor, r.capacity, int(r.quality), *([r.note] if r.note else [])] for r in ok
         ])
         lats, lngs = [r.lat for r in ok], [r.lng for r in ok]
         index.append({"county": county, "code": CODES[county], "n": len(ok), "kb": round(size / 1024), "bbox": [min(lats), min(lngs), max(lats), max(lngs)]})
         by_county[county] = {"顯示": len(ok), "不顯示": len(rows) - len(ok), "座標由地址換算": sum(r.quality == Quality.APPROX for r in ok)}
         totals.update({"shown": len(ok), "bad": len(rows) - len(ok)})
     fresh: dict[str, Any] = info["airraid"].get("counties", {})
-    raw = info["airraid"]["raw"] + sum(c["raw"] - c["base"] for c in fresh.values())
+    raw = info["airraid"]["raw"] + sum(c["raw"] - c["base"] for c in fresh.values()) + added
     metas["airraid"] = SourceMeta(
         title="防空疏散避難設施", agency="內政部警政署與各縣市警察局", url="https://adr.npa.gov.tw/",
         license=f"{OGDL}（20 個縣市在開放平臺有同類資料集；臺東、金門未查到）",

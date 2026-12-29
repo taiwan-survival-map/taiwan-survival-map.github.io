@@ -31,7 +31,7 @@ function describe(kind, r) {
   if (kind === 'airraid') {
     // 「一般住宅」這種類別不能拿來找地方，改用地址當標題
     const plain = !r[2] || GENERIC.test(r[2]);
-    return { name: plain && r[3] ? r[3] : r[2] || '防空避難處所', where: plain ? r[2] : r[3], more: [r[4] && `地下 ${r[4]}`, r[5] ? `可容納 ${r[5].toLocaleString()} 人` : ''], rough: r[6] === 1 };
+    return { name: plain && r[3] ? r[3] : r[2] || '防空避難處所', where: plain ? r[2] : r[3], more: [r[4] && `地下 ${r[4]}`, r[5] ? `可容納 ${r[5].toLocaleString()} 人` : '', r[7] || ''], rough: r[6] === 1 };
   }
   if (kind === 'shelter') return { name: r[2], where: r[3] + r[4], more: [r[7] & 1 ? '室內' : '', r[7] & 2 ? '室外' : '', r[7] & 4 ? '適合行動不便者' : '', r[5] ? `可收容 ${r[5].toLocaleString()} 人` : ''], rough: r[8] === 1, hazards: r[6] };
   if (kind === 'signal') return { name: r[2], where: [r[4], r[3]].filter(Boolean).join(' '), more: [r[5] ? `可通${r[5]}` : '沒有標示電信業者', r[6] && `位在${r[6]}`], rough: false };

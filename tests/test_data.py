@@ -15,11 +15,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "01_src"))
 
+import build_data  # noqa: E402
 import build_handbook  # noqa: E402
 import fetch_data  # noqa: E402
 from build_data import CODES, UNCONFIRMED  # noqa: E402
 from geo import Boundaries  # noqa: E402
 import snapshot  # noqa: E402
+from models import AirRaid
 from normalize import PERSON, csv_marks, parse_marks, is_military, parse_shelters, parse_signals, public_name, to_floor  # noqa: E402
 
 DATA = ROOT / "site" / "data"
@@ -226,3 +228,15 @@ def test_privacy_page_lists_every_external_host() -> None:
     assert set(re.findall(r"https?://([a-z0-9.-]+)", csp)) == listed["auto"]
     for name in ("GitHub", "國土測繪中心", "Google"):
         assert name in privacy
+
+
+def test_taipei_metro_stations_are_not_lost() -> None:
+    """2026-12-29 換臺北市新檔時掉了 35 座捷運站。這些是最大的地下避難點，每次更新都要還在，並註明依據。"""
+    official = build_data.load(AirRaid, ROOT / "02_data" / "snapshot" / "airraid" / "臺北市.csv")
+    full = build_data.add_supplement("臺北市", official)
+    assert build_data.add_supplement("臺北市", full) == full  # 不會重複加
+    rest = [r for r in official if not ("捷運" in r.name and "站" in r.name)]
+    assert len(build_data.add_supplement("臺北市", rest)) == len(rest) + 42
+    shown = {r[2]: r for r in load("airraid/63000.json")}
+    assert {"捷運台北車站", "捷運龍山寺站", "西門捷運站", "捷運南港站"} <= shown.keys()
+    assert "8 月清冊" in shown["捷運台北車站"][7] and len(shown["西門捷運站"]) == 7

@@ -50,6 +50,7 @@ class AirRaid(BaseModel):
     lng: float | None = None
     quality: Quality = Quality.OK
     reason: str = ""
+    note: str = ""  # 和該縣市現行清冊不一致時，寫明依據
 
 
 class Signal(BaseModel):
