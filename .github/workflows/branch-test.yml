@@ -1,0 +1,21 @@
+# 只在測試分支用，不併入 main：跑和上線相同的測試，不部署
+name: 分支測試
+on:
+  push: { branches: [claude/support-link-ci] }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install -r requirements.txt && npm install --no-audit --no-fund && npx playwright-core install --with-deps chromium
+      - run: python 01_src/build_data.py && python 01_src/build_handbook.py && python 01_src/build_drills.py && python 01_src/build_sw.py
+      - run: sudo apt-get install -y -q fonts-noto-cjk && node tmp_ci/shot.mjs
+      - run: python -m pytest -q tests && npm run test:e2e
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: shots, path: shots }
