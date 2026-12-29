@@ -17,8 +17,8 @@ const stored = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('su
 const agreement = ({ places, phone, contacts, note }) => ({ places, phone, contacts, note });
 
 async function fill(page) {
-  for (const [i, x] of [[0, 200], [1, 150], [2, 260]]) {
-    await page.mouse.click(x, 260);
+  for (const [i, x] of [[0, 330], [1, 310], [2, 290]]) {
+    await page.mouse.click(x, 200);
     await page.click('#t-mine');
     await page.click(`[data-set="${i}"]`);
     await page.waitForSelector(`#p-${i}`);

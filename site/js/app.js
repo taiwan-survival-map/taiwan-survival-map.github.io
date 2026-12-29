@@ -1,6 +1,7 @@
 // 畫面：情境、四個面板、搜尋、定位。所有外來文字都先跳脫再放進畫面。
 import * as card from './card.js';
 import * as data from './data.js';
+import { findGuide } from './find.js';
 import * as view from './map.js';
 import * as mine from './mine.js';
 import * as store from './store.js';
@@ -14,6 +15,10 @@ let here = null; // { lat, lng, accuracy, source, time }
 let tab = 'guide';
 let renderId = 0;
 let drill = null; // 演練程式，按了才載入
+let reading = null; // 從搜尋打開的手冊段落 { chapter, section, back }
+let opened = false; // 「做法」裡有打開的章節
+let picking = null; // 正在選第幾個會合點
+let frameNext = false; // 剛定位，等最近的點算出來再調整畫面
 let urgent = false; // 從演練按「真的出事」回來
 
 /* ---------- 共用 ---------- */
@@ -21,11 +26,18 @@ const townName = (lat, lng) => { const t = data.townAt(lat, lng); return t ? t.c
 const el = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
 const mapLink = (lat, lng) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=walking`;
 let noticeTimer;
-function notice(text, keep = false) {
+// action：[按鈕文字, 按下去做什麼]，有按鈕的提示留久一點
+function notice(text, keep = false, ...actions) {
   const n = $('#notice');
   clearTimeout(noticeTimer);
-  n.textContent = text; n.hidden = !text;
-  if (text && !keep) noticeTimer = setTimeout(() => { n.hidden = true; }, 6000);
+  n.replaceChildren(text); n.hidden = !text;
+  for (const [label, run] of actions) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    b.addEventListener('click', () => { notice(''); run(); });
+    n.append(b);
+  }
+  if (text && !keep) noticeTimer = setTimeout(() => { n.hidden = true; }, actions.length ? 12000 : 6000);
 }
 
 const GENERIC = /^(一般住宅|私人住宅|私人住宅大樓|住宅|住宅大樓|民宅公寓|公寓|公寓大廈|大樓|華廈|社區大樓|一般建築|公有|公有建築物?|供公眾使用(建築物)?|公司|工廠|工廠行號|學校)$/;
@@ -42,7 +54,8 @@ function describe(kind, r) {
 
 let detail = null; // { kind, r, back }
 function openPoint(kind, r) {
-  detail = { kind, r, back: tab === 'detail' ? detail.back : tab };
+  if (picking !== null && kind !== 'meet') return pickedPlace(r[0], r[1], describe(kind, r).name);
+  detail = { kind, r, back: tab === 'detail' ? detail.back : tab === 'read' ? 'guide' : tab };
   view.mark(r[0], r[1]);
   if (snapTo === 'low') snap('half');
   show('detail');
@@ -65,7 +78,9 @@ function detailPanel() {
 function setHere(lat, lng, source, accuracy = 0, go = true) {
   here = { lat, lng, source, accuracy, time: new Date() };
   view.setHere(lat, lng, accuracy);
+  frameNext = source !== 'tap';
   if (go) view.go(lat, lng, source === 'gps' ? 15 : undefined);
+  drawLocate();
   if (tab === 'near' || tab === 'report' || tab === 'mine') render();
 }
 
@@ -90,6 +105,45 @@ async function locate() {
 
 const askPlace = (why) => `<h2>先告訴地圖你在哪裡</h2><p>${why}</p><div class="row"><button class="btn main" type="button" data-do="locate">用手機定位</button></div><p class="quiet">也可以直接在地圖上點一個地方，或搜尋地名。位置不會存下來，也不會傳給這個網站。看線上底圖時，國土測繪中心會知道你在看哪一帶。</p>`;
 
+// 允許過定位的人，打開「附近」「報位置」就直接定位，少按一次
+async function locateIfAllowed() {
+  if (here) return;
+  try { if ((await navigator.permissions.query({ name: 'geolocation' })).state === 'granted') locate(); } catch { /* 舊瀏覽器不能查，照樣可以自己按 */ }
+}
+const NEAREST = { war: '找最近避難點', mountain: '找最近通訊點', river: '找最近收容所', coast: '找最近收容所' };
+function drawLocate() {
+  $('#locate span').textContent = here?.source === 'gps' ? '' : NEAREST[store.get().scenario];
+}
+// 已經定位過，點到地圖時先問，不直接換掉：要念給 119 的座標不能因為誤觸就變
+function tapMap(lat, lng) {
+  if (drill?.active()) return drill.tap(lat, lng);
+  $('#results').hidden = true;
+  if (picking !== null) {
+    if (view.zoom() >= 15) return pickedPlace(lat, lng);
+    // 看全台灣的時候點一下，誤差有好幾公里，先放大再選
+    view.go(lat, lng, Math.min(view.zoom() + 4, 16));
+    return askPick('再點一次，選準確的位置。');
+  }
+  const use = () => { if (['guide', 'detail', 'read'].includes(tab)) show('near'); view.mark(); setHere(lat, lng, 'tap', 0, false); };
+  if (here?.source === 'gps') return notice('目前用的是手機定位。', false, ['改看我點的地方', use]);
+  use();
+}
+/* 會合點：直接在地圖上點 */
+function pickPlace(slot) {
+  picking = slot;
+  if (snapTo === 'full') snap('half');
+  askPick(`在地圖上點會合點 ${slot + 1} 的位置。`);
+}
+function askPick(text) {
+  const now = here && ['用現在的位置', () => pickedPlace(here.lat, here.lng)];
+  notice(text, true, ...(now ? [now] : []), ['取消', () => { picking = null; }]);
+}
+function pickedPlace(lat, lng, name = mine.placeName(lat, lng)) {
+  const slot = picking;
+  picking = null; notice('');
+  mine.addPlace(lat, lng, name, slot);
+}
+
 /* ---------- 面板 ---------- */
 const chapterHtml = (c) => `<details><summary>${esc(c.title)}</summary>${c.html}${c.sections.map((s) => `<h3>${esc(s.title)}</h3>${s.html}`).join('')}</details>`;
 
@@ -105,14 +159,34 @@ function guide() {
     <h3>完整做法</h3>${pick(s.chapters)}<h3>查證與限制</h3>${pick(hb.reference)}`;
 }
 
+// 搜尋到的手冊段落單獨一頁，按返回回到原本的地方
+function readPanel() {
+  const c = db.handbook.chapters.find((x) => x.id === reading.chapter), part = c.sections[reading.section];
+  const rest = c.sections.map((s, i) => [s.title, i]).filter(([, i]) => i !== reading.section);
+  const debate = db.handbook.chapters.find((x) => x.title === '來源互相矛盾');
+  const see = debate && debate !== c && (part ?? c).html.includes(debate.title) ? `<div class="row"><button class="btn" type="button" data-read="${debate.id}" data-section="-1">看「${esc(debate.title)}」</button></div>` : '';
+  return `<div class="head"><h2>${esc(part ? part.title : c.title)}</h2><button class="btn" type="button" data-do="back">返回</button></div>
+    ${part ? `<p class="quiet">手冊：${esc(c.title)}</p>` : ''}${(part ?? c).html}${see}
+    ${rest.length ? `<h3>${esc(c.title)}的其他段落</h3><div class="row">${rest.map(([t, i]) => `<button class="btn" type="button" data-read="${c.id}" data-section="${i}">${esc(t)}</button>`).join('')}</div>` : ''}
+    <p class="quiet">現場以 119 執勤員的指示為準。</p>`;
+}
+function openRead(chapter, section) {
+  reading = { chapter, section, back: tab === 'read' ? reading.back : tab === 'detail' ? 'near' : tab };
+  snap('full');
+  return show('read');
+}
+
+const FAR = '<p class="quiet">距離是直線，不是步行路程。山區不要為了抄近路離開步道。</p>';
+const arrow = (deg) => `<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${Math.round(deg)}deg)"><path d="M12 3l6 17-6-4-6 4z"/></svg>`;
 async function near() {
   if (!here) return askPlace('有了位置，才能算出最近的避難點和方向。');
   const lists = [];
   const { lat, lng } = here;
-  const add = (title, kind, rows, empty) => lists.push(`<h3>${title}</h3>${rows.length ? `<ul class="near">${rows.map(({ d, r }) => {
-    const x = describe(kind, r);
-    return `<li><button type="button" data-kind="${kind}" data-lat="${r[0]}" data-lng="${r[1]}"><i class="dot ${kind}${x.unlisted ? ' unsure' : ''}"></i><b>${esc(x.name)}</b><span>${direction(lat, lng, r[0], r[1]).name}方<br>${formatDistance(d)}</span><small>${esc(x.where)}${x.rough ? '（位置概略）' : ''}${x.note && !x.unlisted ? '（依 8 月清冊）' : ''}</small></button></li>`;
-  }).join('')}</ul>` : `<p class="quiet">${empty}</p>`}`);
+  let numbered = null; // 第一份清單編號，地圖上標同樣的號碼
+  const add = (title, kind, rows, empty, main = false) => { if (main) numbered = { kind, rows: rows.map((x) => x.r) }; lists.push(`<h3>${title}</h3>${rows.length ? `<ul class="near">${rows.map(({ d, r }, i) => {
+    const x = describe(kind, r), way = direction(lat, lng, r[0], r[1]);
+    return `<li><button type="button" data-kind="${kind}" data-lat="${r[0]}" data-lng="${r[1]}">${main ? `<i class="num ${kind}">${i + 1}</i>` : `<i class="dot ${kind}${x.unlisted ? ' unsure' : ''}"></i>`}<b>${esc(x.name)}</b><span>${formatDistance(d)}<br>${arrow(way.deg)}${way.name}方</span><small>${esc(x.where)}${x.rough ? '（位置概略）' : ''}${x.note && !x.unlisted ? '（依 8 月清冊）' : ''}</small></button></li>`;
+  }).join('')}</ul>` : `<p class="quiet">${empty}</p>`}`); };
   const air = async () => {
     const pad = 0.05, codes = data.countiesNear(lat - pad, lng - pad, lat + pad, lng + pad);
     const got = await Promise.allSettled(codes.map((c) => data.loadCounty(c.code)));
@@ -122,7 +196,9 @@ async function near() {
     const unsure = nearest(all.filter((r) => r[8] === 1), lat, lng, 2, 1000);
     const missing = got.some((g) => g.status === 'rejected');
     add('防空避難設施', 'airraid', rows, held ? `${held.county}的資料授權還沒確認，請到<a href="https://adr.npa.gov.tw/" target="_blank" rel="noopener">警政署防空避難專區</a>查。`
-      : missing ? '這一帶的資料還沒下載。連上網後，到「我的」下載這個縣市。' : '20 公里內沒有資料。照手冊找涵洞、地下道或橋墩。');
+      : missing ? '這一帶的資料還沒下載。連上網後，到「我的」下載這個縣市。' : '20 公里內沒有資料。照手冊找涵洞、地下道或橋墩。', true);
+    const code = db.index.find((c) => c.county === town?.county && c.bbox)?.code;
+    if (rows.length && code && data.canKeepOffline() && !(await data.keptCounties()).has(code)) lists.push(`<div class="keep"><span>沒有網路時，這裡會是空的。</span><button class="btn" type="button" data-keep="${code}">存下${esc(town.county)}</button></div>`);
     if (rows.length) {
       const c = db.index.find((x) => x.county === town?.county && x.bbox);
       if (c) lists.push(`<p class="quiet">${esc(data.origin('airraid', lat, lng))}。${c.fresh ? '' : '這一帶的資料比較舊，去之前先到警政服務 APP 確認。'}</p>${c.alert ? `<p class="warn">${esc(c.alert)}</p>` : ''}`);
@@ -131,22 +207,27 @@ async function near() {
     if (unsure.length) lists.push('<p class="warn">上面這幾處只在 2025 年 6 月的舊資料裡，可能已經撤除。去之前先確認，不要當成第一選擇。</p>');
     if (missing && rows.length) lists.push('<p class="quiet">隔壁縣市的資料還沒下載，可能有更近的。</p>');
   };
-  const shelters = () => add('避難收容處所', 'shelter', nearest(db.shelters, lat, lng, 5, 50000), '50 公里內沒有收容處所。');
-  const signals = () => add('山區可通訊點', 'signal', nearest(db.signals, lat, lng, 5, 30000), db.signals.length ? '30 公里內沒有標示的可通訊點。' : '這一版還沒有可通訊點。出發前請先到<a href="https://data.gov.tw/dataset/106640" target="_blank" rel="noopener">林業保育署的開放資料</a>下載。');
+  const shelters = () => add('避難收容處所', 'shelter', nearest(db.shelters, lat, lng, 5, 50000), '50 公里內沒有收容處所。', ['river', 'coast'].includes(store.get().scenario));
+  const signals = () => add('山區可通訊點', 'signal', nearest(db.signals, lat, lng, 5, 30000), db.signals.length ? '30 公里內沒有標示的可通訊點。' : '這一版還沒有可通訊點。出發前請先到<a href="https://data.gov.tw/dataset/106640" target="_blank" rel="noopener">林業保育署的開放資料</a>下載。', store.get().scenario === 'mountain');
   const order = { war: [air, shelters], mountain: [signals, shelters], river: [shelters, signals], coast: [shelters] }[store.get().scenario];
+  const id = renderId;
   for (const f of order) await f();
-  return `<h2>${esc(townName(lat, lng) || '選的位置')}附近</h2><p class="quiet">距離是直線，不是步行路程。山區不要為了抄近路離開步道。</p>${lists.join('')}`;
+  if (id === renderId && numbered) {
+    view.setNear(numbered.kind, numbered.rows);
+    if (frameNext && here?.lat === lat) { frameNext = false; view.frame([lat, lng], numbered.rows.slice(0, 3)); }
+  }
+  return `<h2>${esc(townName(lat, lng) || '選的位置')}附近</h2>${store.get().scenario === 'mountain' ? FAR : ''}${lists.join('')}${store.get().scenario === 'mountain' ? '' : FAR}`;
 }
 
 function report() {
   const calls = '<div class="row"><a class="btn sos" href="tel:119">打 119</a><a class="btn" href="tel:118">海上 118</a><a class="btn" href="tel:112">112</a></div><p class="quiet">先打 119，海邊和海上也可以打 118。119 打不通再打 112，按 9 轉消防、按 0 轉警察。完全沒有基地台訊號時，112 也打不出去。</p>';
   if (!here) return askPlace('定位後會列出可以念給 119 的座標。') + calls;
-  const t = toTWD97(here.lat, here.lng), town = townName(here.lat, here.lng);
+  const t = toTWD97(here.lat, here.lng), town = townName(here.lat, here.lng), old = Date.now() - here.time > 6e5;
   return `<h2>念給 119 聽</h2>
     <p class="big">北緯 ${here.lat.toFixed(5)}<br>東經 ${here.lng.toFixed(5)}</p>
-    <p>${esc(town)}${here.source === 'gps' ? `，誤差約 ${Math.round(here.accuracy)} 公尺` : '，這是你在地圖上選的位置，不是手機定位'}</p>
-    <p>TWD97（${t.zone} 分帶）<br>X ${t.x}　Y ${t.y}</p>
-    <p class="quiet">${here.time.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })} 取得。走動之後要重新定位。</p>
+    ${here.source === 'gps' ? '' : '<p class="warn"><b>這是你在地圖上選的位置，不是手機定位。</b></p>'}
+    <p>${esc(town)}${here.source === 'gps' ? `，誤差約 ${Math.round(here.accuracy)} 公尺` : ''}<br>TWD97（${t.zone} 分帶）X ${t.x}　Y ${t.y}</p>
+    <p class="${old ? 'warn' : 'quiet'}">${here.time.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })} 取得。${old ? '已經超過 10 分鐘，請重新定位。' : '走動之後要重新定位。'}</p>
     <div class="row"><button class="btn main" type="button" data-do="copy">複製</button><button class="btn" type="button" data-do="locate">重新定位</button></div>${calls}
     <h3>接著說</h3><ul><li>步道名稱、里程，或路標上的文字</li><li>人數、傷勢，和有沒有失溫</li><li>手機剩多少電，下次什麼時候開機</li></ul>`;
 }
@@ -181,7 +262,7 @@ function reportText() {
   return `我在 ${townName(here.lat, here.lng)}，北緯 ${here.lat.toFixed(5)}、東經 ${here.lng.toFixed(5)}，TWD97（${t.zone} 分帶）X ${t.x} Y ${t.y}${here.accuracy ? `，誤差約 ${Math.round(here.accuracy)} 公尺` : ''}，${here.time.toLocaleString('zh-TW', { hour12: false })} 取得。`;
 }
 
-const PANELS = { guide, near, report, mine: mine.html, detail: detailPanel };
+const PANELS = { guide, near, report, mine: mine.html, detail: detailPanel, read: readPanel };
 // 「我的」重畫時只換會變的區塊，不碰輸入欄位，免得正在打的字不見。
 // mode：不給是背景重畫，正在打字的區塊跳過；'parts' 是使用者按了按鈕；'reset' 連欄位一起換。
 async function render(mode) {
@@ -203,10 +284,34 @@ async function render(mode) {
   open.forEach((k) => { panel.querySelector(`[data-sec="${k}"]`).open = true; });
   mine.drawBackup();
 }
+/* ---------- 手機的返回鍵 ---------- */
+// 深度 0 是「做法」首頁，1 是其他分頁或打開的章節，2 是點開的地點或手冊段落
+const depth = (name) => (name === 'detail' ? (detail.back === 'guide' ? 1 : 2) : name === 'read' ? (reading.back === 'guide' ? 1 : 2) : name === 'guide' ? Number(opened) : 1);
+function remember() {
+  try {
+    const want = depth(tab), have = history.state?.d ?? 0;
+    if (want > have) history.pushState({ d: want }, ''); else if (want < have) history.go(want - have);
+  } catch { /* 嵌在別的網頁裡可能不能改紀錄，返回鍵就照瀏覽器原本的做法 */ }
+}
+function onBack(e) {
+  const d = e.state?.d ?? 0;
+  if (drill?.active() || d >= depth(tab)) return;
+  if (tab === 'detail') { view.mark(); show(d ? detail.back : 'guide'); } else if (tab === 'read') { snap('half'); show(d ? reading.back : 'guide'); } else { if (tab === 'guide') snap('half'); show('guide'); }
+}
+function goBack() {
+  const back = tab === 'read' ? reading.back : detail.back;
+  view.mark();
+  if (tab === 'read') snap('half');
+  show(back);
+}
+
 function show(name) {
+  if (picking !== null && name !== 'mine') { picking = null; notice(''); }
   if (tab === 'mine' && name !== 'mine') mine.leave();
   if (name !== 'guide') urgent = false;
+  opened = false;
   tab = name;
+  remember();
   document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.id === `t-${name}`)));
   panel.setAttribute('aria-labelledby', `t-${name}`);
   panel.scrollTop = 0;
@@ -232,7 +337,9 @@ async function onPanelClick(e) {
   } else if (b.dataset.do === 'locate') locate();
   else if (b.dataset.do === 'drill') startDrill(b);
   else if (b.dataset.do === 'report') show('report');
-  else if (b.dataset.do === 'back') { view.mark(); show(detail.back); }
+  else if (b.dataset.do === 'back') goBack();
+  else if (b.dataset.read) openRead(b.dataset.read, Number(b.dataset.section));
+  else if (b.dataset.keep && tab === 'near') await mine.onClick(b);
   else if (b.dataset.do === 'meet') { mine.addPlace(detail.r[0], detail.r[1], describe(detail.kind, detail.r).name); b.disabled = true; }
   else if (b.dataset.do === 'copy') {
     try { await navigator.clipboard.writeText(reportText()); b.textContent = '已複製'; } catch { notice('不能複製，請照著念。'); }
@@ -241,24 +348,48 @@ async function onPanelClick(e) {
 
 /* ---------- 搜尋 ---------- */
 let hits = [];
+// 「第一個動作」取自手冊的表格，點了就打開那張表
+function firstChapter(when) {
+  for (const c of db.handbook.chapters) {
+    if (c.html.includes(`<td>${when}</td>`)) return [c.id, -1];
+    const i = c.sections.findIndex((x) => x.html.includes(`<td>${when}</td>`));
+    if (i >= 0) return [c.id, i];
+  }
+  return ['c1', -1];
+}
 function search(text) {
   const box = $('#results'), q = norm(text.trim());
   box.hidden = !q;
   if (!q) return;
   const xy = parseLatLng(text);
-  hits = xy ? [{ title: '這個座標', sub: townName(...xy), lat: xy[0], lng: xy[1] }] : [];
-  for (const t of db.towns) if ((t.county + t.name).includes(q)) hits.push({ title: t.county + t.name, sub: '鄉鎮市區', lat: t.center[0], lng: t.center[1], zoom: 13 });
-  hits = hits.slice(0, 6);
-  for (const r of db.shelters) { if (hits.length >= 20) break; if (norm(r[2] + r[3] + r[4]).includes(q)) hits.push({ title: r[2], sub: `收容處所，${r[3]}${r[4]}`, lat: r[0], lng: r[1], zoom: 16, row: r }); }
+  const coord = xy ? [{ title: '這個座標', sub: townName(...xy), lat: xy[0], lng: xy[1] }] : [];
+  const towns = db.towns.filter((t) => (t.county + t.name).includes(q)).slice(0, 6).map((t) => ({ title: t.county + t.name, sub: '鄉鎮市區', lat: t.center[0], lng: t.center[1], zoom: 13 }));
+  const how = xy ? [] : findGuide(db.handbook, text, towns.length ? 2 : 4);
+  // 防空避難點只找已經載入的縣市，名字開頭符合的排前面
+  const air = q.length < 2 ? [] : [...db.air.values()].flat().filter((r) => !GENERIC.test(r[2]) && norm(r[2]).includes(q)).sort((a, b) => norm(a[2]).indexOf(q) - norm(b[2]).indexOf(q) || b[5] - a[5]).slice(0, 6);
+  hits = [...coord, ...towns, ...how, ...air.map((r) => ({ title: r[2], sub: `防空避難，${r[3]}`, lat: r[0], lng: r[1], zoom: 16, air: r }))];
+  for (const r of db.shelters) { if (hits.length >= 24) break; if (norm(r[2] + r[3] + r[4]).includes(q)) hits.push({ title: r[2], sub: `收容處所，${r[3]}${r[4]}`, lat: r[0], lng: r[1], zoom: 16, row: r }); }
   const lost = q.length > 1 ? db.noloc.filter((r) => norm(r[0] + r[1] + r[2]).includes(q)).slice(0, 5) : [];
-  box.innerHTML = hits.map((h, i) => `<button type="button" data-hit="${i}">${esc(h.title)}<small>${esc(h.sub)}</small></button>`).join('')
+  box.innerHTML = hits.map((h, i) => `<button type="button" data-hit="${i}" class="${h.type === 'first' ? 'act' : ''}">${esc(h.title)}<small>${esc(h.sub)}</small></button>`).join('')
     + lost.map((r) => `<p>${esc(r[0])}<br><small>收容處所，${esc(r[1] + r[2])}。官方座標有誤，請用地址找。</small></p>`).join('')
-    || '<p>找不到。防空避難點不能用名稱搜尋，請先搜尋鄉鎮，再看「附近」。</p>';
+    || `<p>找不到。${db.air.size ? '避難點只找得到附近縣市的。' : '要找避難點的名稱，先定位或搜尋鄉鎮，再搜尋一次。'}緊急時打 119。</p>`;
 }
 function choose(i) {
   const h = hits[i];
   if (!h) return;
-  $('#results').hidden = true; $('#q').value = h.title; $('#q').blur();
+  $('#results').hidden = true; $('#q').blur();
+  if (h.type) {
+    $('#q').value = '';
+    if (h.type === 'read') return openRead(h.chapter, h.section);
+    const c = firstChapter(h.title);
+    return openRead(c[0], c[1]);
+  }
+  $('#q').value = h.title;
+  if (h.air) {
+    if (!view.layers().airraid) setLayer('airraid', true);
+    view.go(h.lat, h.lng, h.zoom);
+    return openPoint('airraid', h.air);
+  }
   setHere(h.lat, h.lng, 'search', 0, false);
   view.go(h.lat, h.lng, h.zoom ?? 15);
   if (h.row) { if (!view.layers().shelter) setLayer('shelter', true); openPoint('shelter', h.row); }
@@ -274,12 +405,12 @@ function setScenario(key) {
   store.set({ scenario: key });
   document.querySelectorAll('#scenarios button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.key === key)));
   view.setLayers(LAYERS_BY_SCENARIO[key]);
-  drawLayerBox();
+  drawLayerBox(); drawLocate(); view.setNear();
   if (tab === 'detail') tab = detail.back;
   if (tab === 'guide' || tab === 'near') show(tab);
 }
 
-const HEIGHTS = { low: () => 74, half: () => innerHeight * 0.52, full: () => innerHeight - 172 };
+const HEIGHTS = { low: () => 74, half: () => Math.min(innerHeight - 172, Math.max(innerHeight * 0.56, 380)), full: () => innerHeight - 172 };
 let snapTo = 'half';
 function snap(name) {
   snapTo = name;
@@ -320,21 +451,30 @@ async function start() {
   }
   if (!db.handbook.scenarios[s.scenario]) store.set({ scenario: 'war' });
   $('#scenarios').innerHTML = Object.entries(db.handbook.scenarios).map(([k, v]) => `<button type="button" data-key="${k}">${v.label}</button>`).join('');
-  view.init($('#map'), { onPick: openPoint, onNotice: (t) => { if (t) notice(t); }, onTap: (lat, lng) => { if (drill?.active()) return drill.tap(lat, lng); $('#results').hidden = true; if (tab === 'guide' || tab === 'detail') tab = 'near'; view.mark(); setHere(lat, lng, 'tap', 0, false); show(tab); } });
-  mine.init({ notice, townName, getHere: () => here, showPlaces: () => view.setMine(store.get().places), redraw: (mode) => (tab === 'mine' ? render(mode) : undefined) });
+  view.init($('#map'), { onPick: openPoint, onNotice: (t) => { if (t) notice(t); }, onTap: tapMap });
+  mine.init({ notice, townName, getHere: () => here, pickPlace, showPlaces: () => view.setMine(store.get().places), redraw: (mode) => (tab === 'mine' ? render(mode) : undefined) });
   card.init();
   view.setMine(store.get().places);
+  try { if (history.state?.d) history.replaceState(null, ''); } catch { /* 同上 */ }
   setScenario(store.get().scenario);
   show('guide');
   snap('half');
   dragSheet();
   $('#scenarios').addEventListener('click', (e) => { const k = e.target.closest('button')?.dataset.key; if (k) setScenario(k); });
-  $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { if (snapTo === 'low') snap('half'); show(b.id.slice(2)); } });
+  $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { if (snapTo === 'low') snap('half'); const name = b.id.slice(2); show(name); if (name === 'near' || name === 'report') locateIfAllowed(); } });
   $('#tabs').addEventListener('keydown', (e) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key], all = [...document.querySelectorAll('#tabs button')];
     if (step) { const next = all[(all.indexOf(document.activeElement) + step + 4) % 4]; next.focus(); show(next.id.slice(2)); }
   });
   panel.addEventListener('click', onPanelClick);
+  // 打開章節就把面板拉高，不用在半個畫面裡捲
+  panel.addEventListener('toggle', (e) => {
+    if (tab !== 'guide' || !e.target.matches('details')) return;
+    opened = !!panel.querySelector('details[open]');
+    if (e.target.open && snapTo !== 'full') { snap('full'); e.target.scrollIntoView(); }
+    remember();
+  }, true);
+  addEventListener('popstate', onBack);
   panel.addEventListener('input', (e) => { if (tab === 'mine') mine.onInput(e.target); });
   panel.addEventListener('change', (e) => { if (tab === 'mine') mine.onChange(e.target); });
   addEventListener('storage', (e) => {
