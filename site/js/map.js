@@ -144,7 +144,7 @@ export function stage() {
       if (!spot) return;
       pin(spot.lat, spot.lng, '', '假設你在這裡');
       pin(spot.to[0], spot.to[1], 'A', 'A 點');
-      map.fitBounds([[spot.lat, spot.lng], [spot.to[0], spot.to[1]]], { padding: [40, 40], maxZoom: 17, animate: false });
+      map.fitBounds([[spot.lat, spot.lng], [spot.to[0], spot.to[1]]], { paddingTopLeft: [40, 110], paddingBottomRight: [40, 40], maxZoom: 17, animate: false });
     },
     end() { own.remove(); real.forEach((x) => x.addTo(map)); map.setView(center, zoom, { animate: false }); setLayers(saved); },
   };

@@ -1,9 +1,10 @@
 /* 演練畫面。整頁灰底，最上層固定蓋「演練」字樣，截圖截到哪裡都看得到。 */
 body.drilling>header,body.drilling>#tools,body.drilling>#sheet{display:none!important}
 body.drilling #map{filter:grayscale(1)}
+body.drilling .leaflet-top.leaflet-right{top:calc(var(--top) + 64px)}
 #drill{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:light-dark(#d9dbd8,#2a2d2a);color:light-dark(#111,#f4f5f3);--soft:light-dark(#3f4540,#c6ccc7);--line:light-dark(#8d938e,#6b726c)}
 #drill::after{content:"";position:fixed;inset:0;z-index:3000;pointer-events:none;print-color-adjust:exact;-webkit-print-color-adjust:exact;
-background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='116'%3E%3Ctext x='58' y='58' text-anchor='middle' dominant-baseline='central' transform='rotate(-28 58 58)' font-family='PingFang TC,Noto Sans TC,Microsoft JhengHei,sans-serif' font-size='38' font-weight='700' fill='%23b42318' fill-opacity='.2'%3E演練%3C/text%3E%3C/svg%3E") 0 0/116px 116px}
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='116' height='116'%3E%3Ctext x='58' y='58' text-anchor='middle' dominant-baseline='central' transform='rotate(-28 58 58)' font-family='PingFang TC,Noto Sans TC,Microsoft JhengHei,sans-serif' font-size='38' font-weight='700' fill='%23e0463a' fill-opacity='.27'%3E演練%3C/text%3E%3C/svg%3E") 0 0/116px 116px}
 #drill-bar{flex:none;display:flex;align-items:center;gap:8px;padding:calc(var(--top) + 8px) 12px 8px;background:light-dark(#111,#000);color:#fff}
 #drill-bar b{flex:1;font-size:1.125rem}
 #drill-bar button{min-height:46px;padding:0 14px;border:1px solid #fff;border-radius:10px;background:none;color:#fff}

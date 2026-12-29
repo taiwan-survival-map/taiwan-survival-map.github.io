@@ -26,6 +26,7 @@ python 01_src/fetch_data.py          # 下載官方最新的收容處所、可�
 python 01_src/build_data.py          # 公開版。加 --all 會放進臺東、金門，只能自己用
 python 01_src/import_handbook.py 匯出檔.md  # 手冊改版時才需要
 python 01_src/build_handbook.py
+python 01_src/build_drills.py        # 演練題目對照手冊，對不上的自動下架，結果在 02_data/drill_check.json
 python 01_src/build_sw.py            # 一定要最後執行，離線版本號才會更新
 ```
 
@@ -53,7 +54,11 @@ python -m pytest -q tests && npm run test:e2e
 
 備份檔用密碼加密（AES-GCM、PBKDF2-SHA256 60 萬次），忘記密碼就打不開。設定功能的規格在 `03_docs/spec_settings.md`。
 
+## 演練
+題目在 `02_data/drills.json`，格式在 `01_src/drill_models.py`，規格在 `03_docs/spec_drill.md`。正確答案只能引用手冊原句；手冊「來源互相矛盾」多一個主題時，演練會先關閉，看過後把主題加進 `known_conflicts` 才會再開。
+
 ## 版本
+- 還沒上線：演練模式第 1 期，8 題計分、2 題討論。
 - 2026-12-29 v0.4：手冊逐條對照官方原句（`python 01_src/ledger.py`，結果在 `02_data/verify/手冊逐條核對.csv`）；每筆避難點看得到來源和日期；更新失敗或筆數大幅變動會顯示；舊檔有、新清冊沒有的大型地點用空心圓標示；收容處所地址不再重複行政區。
 - 2026-12-29 v0.3.1：嘉義市的防空避難點改接官方新檔。
 - 2026-12-29 v0.3：紙本家庭卡、字體大小、無障礙檢查；臺北市和彰化縣的防空避難點改接警察局的新檔，當天已換。
