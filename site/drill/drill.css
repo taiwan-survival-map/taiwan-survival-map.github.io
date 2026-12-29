@@ -40,7 +40,7 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 #drill details{margin:0 0 10px;border-top:1px solid var(--line)}#drill summary{min-height:48px;padding:12px 0;cursor:pointer}
 /* 烽火台 */
 #drill .board{display:grid;grid-template-columns:minmax(0,48%) minmax(0,1fr);gap:12px;align-items:center;margin:0 0 14px;padding:12px;border-radius:16px;background:#14202b;color:#fff}
-#drill .island{width:100%;height:auto;overflow:visible}.island .land{fill:#2f4454;stroke:#50697b;stroke-width:1}
+#drill .island{width:100%;height:auto;overflow:hidden}.island .land{fill:#2f4454;stroke:#50697b;stroke-width:1}
 .island .base{fill:#93a4b1}.island .cold{fill:#5d7180}.island .flame{fill:#ffb21a}.island .glow{fill:#ffb21a;opacity:.2}.island .due .flame{fill:#b9722c}.island .due .glow{opacity:.07}.island .l4 .flame{fill:#ffe07a}
 #drill .board ul{list-style:none;margin:0;padding:0}#drill .board li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;margin:0;padding:5px 0;border-bottom:1px solid #30434f;line-height:1.3}#drill .board li:last-child{border:0}
 #drill .board b{font-weight:400;color:#c9d3db}#drill .board .lit b{font-weight:700;color:#fff}#drill .board small{grid-column:1/-1;color:#b4c1ca}#drill .board .lit small{color:#ffcf70}
@@ -58,7 +58,7 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 #drill .card.open{animation:drill-flip .4s ease-out}
 #drill .verdict i{animation:drill-pop .3s ease-out}
 #drill .pick{animation:drill-rise .25s ease-out}
-@keyframes drill-light{from{transform:scale(0)}}@keyframes drill-flip{from{transform:perspective(700px) rotateY(90deg)}}@keyframes drill-pop{from{transform:scale(.4)}}@keyframes drill-rise{from{transform:translateY(14px);opacity:0}}
+@keyframes drill-light{from{transform:scale(0)}}@keyframes drill-flip{from{transform:perspective(700px) rotateY(90deg)}}@keyframes drill-pop{from{transform:scale(.4)}}@keyframes drill-rise{from{opacity:0}}
 }
 #drill label span{display:block;font-size:.875rem;color:var(--soft)}
 #drill input{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:light-dark(#fff,#111)}

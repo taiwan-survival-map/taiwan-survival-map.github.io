@@ -15,6 +15,7 @@ let here = null; // { lat, lng, accuracy, source, time }
 let tab = 'guide';
 let renderId = 0;
 let drill = null; // 演練程式，按了才載入
+let kit = null; // 信號燈、指南針、雷雨計時，按了才載入
 let reading = null; // 從搜尋打開的手冊段落 { chapter, section, back }
 let opened = false; // 「做法」裡有打開的章節
 let picking = null; // 正在選第幾個會合點
@@ -145,7 +146,9 @@ function pickedPlace(lat, lng, name = mine.placeName(lat, lng)) {
 }
 
 /* ---------- 面板 ---------- */
-const chapterHtml = (c) => `<details><summary>${esc(c.title)}</summary>${c.html}${c.sections.map((s) => `<h3>${esc(s.title)}</h3>${s.html}`).join('')}</details>`;
+// 手冊「打雷」那一節附計時
+const extra = (s) => (s?.title === '打雷' ? '<div class="row"><button class="btn" type="button" data-kit="thunder">雷雨計時：等滿 30 分鐘</button></div>' : '');
+const chapterHtml = (c) => `<details><summary>${esc(c.title)}</summary>${c.html}${c.sections.map((s) => `<h3>${esc(s.title)}</h3>${s.html}${extra(s)}`).join('')}</details>`;
 
 function guide() {
   const hb = db.handbook, s = hb.scenarios[store.get().scenario];
@@ -166,7 +169,7 @@ function readPanel() {
   const debate = db.handbook.chapters.find((x) => x.title === '來源互相矛盾');
   const see = debate && debate !== c && (part ?? c).html.includes(debate.title) ? `<div class="row"><button class="btn" type="button" data-read="${debate.id}" data-section="-1">看「${esc(debate.title)}」</button></div>` : '';
   return `<div class="head"><h2>${esc(part ? part.title : c.title)}</h2><button class="btn" type="button" data-do="back">返回</button></div>
-    ${part ? `<p class="quiet">手冊：${esc(c.title)}</p>` : ''}${(part ?? c).html}${see}
+    ${part ? `<p class="quiet">手冊：${esc(c.title)}</p>` : ''}${(part ?? c).html}${extra(part)}${see}
     ${rest.length ? `<h3>${esc(c.title)}的其他段落</h3><div class="row">${rest.map(([t, i]) => `<button class="btn" type="button" data-read="${c.id}" data-section="${i}">${esc(t)}</button>`).join('')}</div>` : ''}
     <p class="quiet">現場以 119 執勤員的指示為準。</p>`;
 }
@@ -219,9 +222,10 @@ async function near() {
   return `<h2>${esc(townName(lat, lng) || '選的位置')}附近</h2>${store.get().scenario === 'mountain' ? FAR : ''}${lists.join('')}${store.get().scenario === 'mountain' ? '' : FAR}`;
 }
 
+const KIT = '<h3>求救和認方向</h3><div class="row"><button class="btn" type="button" data-kit="lamp">求救信號燈</button><button class="btn" type="button" data-kit="compass">指南針</button></div>';
 function report() {
   const calls = '<div class="row"><a class="btn sos" href="tel:119">打 119</a><a class="btn" href="tel:118">海上 118</a><a class="btn" href="tel:112">112</a></div><p class="quiet">先打 119，海邊和海上也可以打 118。119 打不通再打 112，按 9 轉消防、按 0 轉警察。完全沒有基地台訊號時，112 也打不出去。</p>';
-  if (!here) return askPlace('定位後會列出可以念給 119 的座標。') + calls;
+  if (!here) return askPlace('定位後會列出可以念給 119 的座標。') + calls + KIT;
   const t = toTWD97(here.lat, here.lng), town = townName(here.lat, here.lng), old = Date.now() - here.time > 6e5;
   return `<h2>念給 119 聽</h2>
     <p class="big">北緯 ${here.lat.toFixed(5)}<br>東經 ${here.lng.toFixed(5)}</p>
@@ -229,7 +233,7 @@ function report() {
     <p>${esc(town)}${here.source === 'gps' ? `，誤差約 ${Math.round(here.accuracy)} 公尺` : ''}<br>TWD97（${t.zone} 分帶）X ${t.x}　Y ${t.y}</p>
     <p class="${old ? 'warn' : 'quiet'}">${here.time.toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })} 取得。${old ? '已經超過 10 分鐘，請重新定位。' : '走動之後要重新定位。'}</p>
     <div class="row"><button class="btn main" type="button" data-do="copy">複製</button><button class="btn" type="button" data-do="locate">重新定位</button></div>${calls}
-    <h3>接著說</h3><ul><li>步道名稱、里程，或路標上的文字</li><li>人數、傷勢，和有沒有失溫</li><li>手機剩多少電，下次什麼時候開機</li></ul>`;
+    <h3>接著說</h3><ul><li>步道名稱、里程，或路標上的文字</li><li>人數、傷勢，和有沒有失溫</li><li>手機剩多少電，下次什麼時候開機</li></ul>${KIT}`;
 }
 
 /* ---------- 演練 ---------- */
@@ -239,10 +243,23 @@ async function startDrill(b) {
   try {
     // 網址加次數：有些瀏覽器會記住上一次載入失敗
     drill ??= await import(`../drill/drill.js${drillTry ? `?${drillTry}` : ''}`);
-    await drill.open({ view, data, db, scenarios: db.handbook.scenarios, version: db.handbook.version, onExit: endDrill });
+    await drill.open({ view, data, db, scenarios: db.handbook.scenarios, version: db.handbook.version, onExit: endDrill, openKit });
     try { history.pushState({ d: (history.state?.d ?? 0) + 1 }, ''); } catch { /* 同 remember */ } // 按返回鍵先結束演練
   } catch { drillTry++; notice('演練沒有載入。連上網路再試一次。'); } finally { b.disabled = false; }
 }
+/* ---------- 手機小工具 ---------- */
+let kitTry = 0;
+async function openKit(name, options = {}) {
+  if (kit?.active()) return;
+  try {
+    kit ??= await import(`../kit/kit.js${kitTry ? `?${kitTry}` : ''}`);
+    let pushed = false;
+    await kit.open(name, { cards: practiced(), ...options, onClose: (byBack) => { if (pushed && !byBack) stepBack(1); } });
+    try { history.pushState({ d: (history.state?.d ?? 0) + 1 }, ''); pushed = true; } catch { /* 同 remember */ }
+  } catch { kitTry++; notice('工具沒有載入。連上網路再試一次。'); }
+}
+// 翻過幾張小卡，只決定指南針有哪些盤面
+function practiced() { try { return JSON.parse(localStorage.getItem('survival-drill.v1'))?.cards?.length ?? 0; } catch { return 0; } }
 function endDrill(reason, target) {
   view.setMine(store.get().places);
   urgent = reason === 'real';
@@ -290,16 +307,18 @@ async function render(mode) {
 const depth = (name) => (name === 'detail' ? (detail.back === 'guide' ? 1 : 2) : name === 'read' ? (reading.back === 'guide' ? 1 : 2) : name === 'guide' ? Number(opened) : 1);
 // 退回是非同步的。還沒退完就再退一次，會直接離開網站，所以等退完再對一次深度
 let going = 0;
+function stepBack(n) { going = setTimeout(() => { going = 0; }, 1000); history.go(-n); }
 function remember() {
-  if (going) return;
+  if (going || drill?.active()) return;
   try {
     const want = depth(tab), have = history.state?.d ?? 0;
-    if (want > have) history.pushState({ d: want }, ''); else if (want < have) { going = setTimeout(() => { going = 0; }, 1000); history.go(want - have); }
+    if (want > have) history.pushState({ d: want }, ''); else if (want < have) stepBack(have - want);
   } catch { /* 嵌在別的網頁裡可能不能改紀錄，返回鍵就照瀏覽器原本的做法 */ }
 }
 function onBack(e) {
   if (going) { clearTimeout(going); going = 0; return remember(); }
   const d = e.state?.d ?? 0;
+  if (kit?.active()) return kit.close(true);
   if (drill?.active()) return drill.exit('quit');
   if (d >= depth(tab)) return;
   if (tab === 'detail') { view.mark(); show(d ? detail.back : 'guide'); } else if (tab === 'read') { snap('half'); show(d ? reading.back : 'guide'); } else { if (tab === 'guide') snap('half'); show('guide'); }
@@ -343,6 +362,7 @@ async function onPanelClick(e) {
   } else if (b.dataset.do === 'locate') locate();
   else if (b.dataset.do === 'drill') startDrill(b);
   else if (b.dataset.do === 'report') show('report');
+  else if (b.dataset.kit) openKit(b.dataset.kit);
   else if (b.dataset.do === 'back') goBack();
   else if (b.dataset.read) openRead(b.dataset.read, Number(b.dataset.section));
   else if (b.dataset.keep && tab === 'near') await mine.onClick(b);

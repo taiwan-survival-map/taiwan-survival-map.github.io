@@ -129,9 +129,13 @@ function home() {
     ${board()}
     <div class="only"><span id="only">只練一種</span><div role="group" aria-labelledby="only">${Object.entries(api.scenarios).map(([k, v]) => `<button type="button" data-scenario="${k}">${esc(v.label)}</button>`).join('')}</div></div>
     ${save.cards.length ? `<details><summary>求生小卡，翻過 ${save.cards.length} 張，共 ${bank.cards.length} 張</summary><ul class="deck">${bank.cards.filter((c) => save.cards.includes(c.id)).map((c) => `<li>${esc(c.question)}<b>${esc(c.answer.quote)}</b></li>`).join('')}</ul></details>` : ''}
+    ${gear()}
     ${Object.keys(save.skills).length ? `<details><summary>練習進度${keep ? '存在這支手機' : '沒有存下來'}</summary><p class="quiet">${keep ? '只記每座練到哪裡、下次日期、上次的題號和翻過的小卡。不含位置和你選的答案，也不會送出手機。' : '重新整理或關掉網頁，進度就會不見。'}</p><div class="row">${keep ? '<button class="btn" type="button" data-act="forget">清掉進度</button>' : '<button class="btn" type="button" data-act="keep">記住進度</button>'}</div></details>` : ''}
     <div class="dock">${tired() ? '<p>今天練夠了，再玩不會加進度。</p>' : ''}<button class="btn main" type="button" data-act="go">${due ? '去添柴火' : '開始一輪'}（${count} 題）</button></div>`);
 }
+// 翻卡和對錯無關，所以人人都拿得到。只換指南針的樣子，工具本身一開始就能用
+const DIALS = [[3, '木盤'], [6, '銅盤'], [12, '烽火盤']];
+const gear = () => { const n = save.cards.length, next = DIALS.find(([k]) => n < k); return `<details><summary>道具：指南針盤面，有 ${DIALS.filter(([k]) => n >= k).length + 1} 種</summary><p>${next ? `再翻 ${next[0] - n} 張小卡，就多一種「${next[1]}」。` : '三種特別的盤面都有了。'}求救信號燈、指南針和雷雨計時平時就能用，在「報位置」和手冊「打雷」那一節。</p><div class="row"><button class="btn" type="button" data-act="compass">用指南針找北方</button></div></details>`; };
 function prepare(only) {
   scenario = only;
   refreshSave();
@@ -251,9 +255,10 @@ function end() {
   const worst = scored.find((p) => p.picked.result === 'harm') || scored.find((p) => p.picked.result === 'partial');
   const learn = worst || scored[0], ref = learn.skill.then, up = bank.skills.filter((s) => level(save.skills[s.id]) > before[s.id]);
   const visit = nextVisit(save, now), done = tired();
+  const won = card && DIALS.find(([k]) => k === save.cards.length);
   const back = visit && visit.days > 0 ? `${visit.days === 1 ? '明天' : `${visit.days} 天後`}有 ${visit.n} 座要添柴火。` : '';
   draw(`<h2>演練結束：計分的 ${scored.length} 題對了 ${right} 題</h2>
-    <p class="lead">${rested ? '今天已經練夠了，這一輪沒有加進度。' : up.length ? `<b>${up.map((s) => esc(s.name)).join('、')}</b>變亮了。` : '烽火台沒有變化，答錯的明天再考一次。'}${back}</p>
+    <p class="lead">${rested ? '今天已經練夠了，這一輪沒有加進度。' : up.length ? `<b>${up.map((s) => esc(s.name)).join('、')}</b>變亮了。` : '烽火台沒有變化，答錯的明天再考一次。'}${back}${won ? `<br><b>指南針多了「${won[1]}」。</b>` : ''}</p>
     ${board(up.map((s) => s.id), scored.map((p) => p.skill))}
     <div id="ask">${keep === null && !rested && canStore() ? '<p><b>要記住進度嗎？</b>記住了，下次才知道該練哪一座。只存在這支手機，不含位置和你選的答案。</p><div class="row"><button class="btn" type="button" data-act="keep">記住</button><button class="btn" type="button" data-act="nokeep">不要</button></div>' : ''}</div>
     ${worst ? `<h3>最危險的一步</h3><div class="picked ${worst.picked.result}"><b>${esc(worst.picked.text)}</b><p>${esc(worst.picked.breaks)}</p></div>${ifThen(worst.skill)}` : ''}
@@ -277,7 +282,7 @@ function onClick(e) {
   else if (b.dataset.lat) begin([Number(b.dataset.lat), Number(b.dataset.lng)]);
   else if (b.dataset.option) choose(Number(b.dataset.option));
   else ({ quit: () => exit('quit'), real: () => exit('real'), safe: home, again: home, go: () => prepare(null), nomap: () => begin(), think: reveal,
-    next: () => { at++; if (at < round.length) question(); else finish(); }, flip, result: end,
+    next: () => { at++; if (at < round.length) question(); else finish(); }, flip, result: end, compass: () => api.openKit('compass', { cards: save.cards.length, practice: true }),
     keep: () => setKeep(true), nokeep: () => setKeep(false),
     forget: () => { if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = '再按一次就清掉，不能復原'; return; } forget(); save = empty(); keep = false; home(); },
     chapter: () => exit('chapter', JSON.parse(body.dataset.target)) })[b.dataset.act]?.();
