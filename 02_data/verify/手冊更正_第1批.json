@@ -1,0 +1,84 @@
+{
+ "更新": "2026-12-29",
+ "批次": 1,
+ "項目": [
+  {
+   "章": "淨水",
+   "主題": "漂白水消毒飲用水",
+   "舊寫法": "無香味漂白水：濃度 5% 到 9% 的每公升 2 滴，攪勻等 30 分鐘。",
+   "新寫法": "不能煮沸時才用；先看瓶身有效成分和濃度；加香料、護色、清潔劑的不用；另列：稀釋 100 倍的環境消毒水不能喝。",
+   "判定": "部分支持",
+   "來源": [
+    "https://www.cdc.gov/water-emergency/about/index.html",
+    "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water",
+    "https://enews.moenv.gov.tw/moenv-news/zh-tw/News/14042"
+   ],
+   "說明": "劑量相符；缺少產品限制。台灣官方只叫民眾煮沸，沒查到飲用水滴數。"
+  },
+  {
+   "章": "戰時",
+   "主題": "化學物質",
+   "舊寫法": "濕布遮口鼻，往上風處離開。到安全處脫外衣、沖水。",
+   "新寫法": "加上：有毒氣時不要躲地下室；出不去就關門窗空調，待在較高樓層。",
+   "判定": "部分支持",
+   "來源": [
+    "https://prepare.mnd.gov.tw/casualty-care-procedures",
+    "https://opcw.org/resources/assistance-and-protection/what-do-chemical-emergency",
+    "https://cdc.gov/chemical-emergencies/response/shelter-in-place.html"
+   ],
+   "說明": "手冊別處叫人往地下室，沒寫毒氣時相反。"
+  },
+  {
+   "章": "戰時",
+   "主題": "空襲防護姿勢",
+   "舊寫法": "趴低，身體縮小，嘴巴微張，護住後腦與後頸，背對爆炸。",
+   "新寫法": "保留，並列：內政部寫趴下；全民國防應變手冊寫跪姿、胸口離地約 15 公分。",
+   "判定": "來源矛盾",
+   "來源": [
+    "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/281/relfile/66800/508196/0dee74c2-6574-4549-90c3-1e57d58cea99.pdf",
+    "https://landoffice.chcg.gov.tw/files/全民國防應變手冊-壓縮_121_1141022.pdf"
+   ],
+   "說明": "胸口離地那段寫的是運輸站內乘客。"
+  },
+  {
+   "章": "山區",
+   "主題": "毒蛇咬傷",
+   "舊寫法": "拿掉飾品，不切不吸不冰敷，送醫。",
+   "新寫法": "加上傷處放得比心臟低、不綁緊；包紮三種官方說法並列。",
+   "判定": "來源矛盾",
+   "來源": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/DsOWi7xENcOvz-fprmlIXw?typeid=9",
+    "https://mohw.gov.tw/cp-16-23592-1.html",
+    "https://wd.vghtpe.gov.tw/CT/Fpage.action?muid=14452&fid=13253",
+    "https://stua05.nuu.edu.tw/var/file/66/1066/img/214/335385211.pdf"
+   ],
+   "說明": "各方都不支持止血帶。"
+  },
+  {
+   "章": "溪谷",
+   "主題": "溺水後 CPR",
+   "舊寫法": "立刻 CPR，按壓一定要加吹氣，不要等 AED。",
+   "新寫法": "加上打 119 開擴音；受過訓練的人可先吹 2 口；和衛福部教材的差異並列，119 指示優先。",
+   "判定": "來源矛盾",
+   "來源": [
+    "https://newsroom.heart.org/news/updated-guidance-reaffirms-cpr-with-breaths-essential-for-cardiac-arrest-following-drowning",
+    "https://www.redcross.org/content/dam/redcross/training-services/no-index/WRFA_PocketGuide.pdf",
+    "https://dep.mohw.gov.tw/doma/dl-13882-22bd0839-e9ad-45b6-8665-1bdd2344446a.html"
+   ],
+   "說明": "衛福部民眾版沒有另寫溺水。"
+  },
+  {
+   "章": "戰時",
+   "主題": "止血帶時機",
+   "舊寫法": "手腳壓不住：在傷口上方 5 到 8 公分綁止血帶，絞緊到止血，寫下時間。",
+   "新寫法": "保留國防部順序，並列美國紅十字會說法，119 指示優先。",
+   "判定": "來源矛盾",
+   "來源": [
+    "https://prepare.mnd.gov.tw/casualty-care-procedures",
+    "https://www.redcross.org/take-a-class/resources/articles/how-to-apply-a-tourniquet",
+    "https://monthly.nfa.gov.tw/article.php?id=3131"
+   ],
+   "說明": "消防署月刊（給救護人員）：避開關節、打到最緊、到院前不解開。"
+  }
+ ]
+}

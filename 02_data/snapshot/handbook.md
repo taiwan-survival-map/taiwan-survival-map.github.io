@@ -21,7 +21,7 @@
 | 看到未爆彈 | 不碰，循原路離開。50 公尺內不用手機，走遠再報警 |
 | 懷疑站在雷區 | 停下，雙腳不動，警告別人，等專業人員 |
 | 大量出血 | 打 119，直接用力壓住。手腳壓不住才綁止血帶，記下時間，不自己鬆開 |
-| 化學物質 | 濕布遮口鼻，往上風處離開。到安全處脫外衣、沖水 |
+| 化學物質 | 濕布遮口鼻，往上風處離開，不躲地下室。到安全處脫外衣、沖水 |
 | 核爆或輻射落塵 | 進混凝土或磚造建築的地下室或正中央，至少 24 小時 |
 
 解除警報是一長聲 90 秒。
@@ -76,7 +76,7 @@
 | 被離岸流帶走 | 不逆游，沿海岸線方向游或漂浮揮手 |
 | 海邊強烈搖晃、海水急退 | 立刻往高處，不等警報 |
 | 溺水者沒有呼吸 | 打 119，按壓加吹氣 |
-| 蛇咬 | 拿掉飾品，不切不吸不冰敷，送醫 |
+| 蛇咬 | 拿掉飾品，傷處放低，不切不吸不冰敷不綁緊，送醫 |
 | 蜂螫後呼吸困難 | 打 119，有腎上腺素筆立刻用 |
 
 ## 求救
@@ -162,7 +162,8 @@
 
 - **煮沸最可靠：** 大滾 1 分鐘，海拔約 2,000 公尺以上煮 3 分鐘。
 - **濾水器：** 孔徑 0.3 微米以下可去除寄生蟲與細菌，擋不住病毒，過濾後再消毒。
-- **無香味漂白水：** 濃度 5% 到 9% 的每公升 2 滴，攪勻等 30 分鐘。水濁或很冷時加倍。對隱孢子蟲等寄生蟲效果差。
+- **無香味漂白水，不能煮沸時才用：** 先看瓶身，有效成分是次氯酸鈉、濃度 5% 到 9% 才照這個量：每公升 2 滴，攪勻等 30 分鐘。水濁或很冷時加倍。沒標濃度，或加了香料、護色、清潔劑的都不要用（[美國環保署](https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water)）。對隱孢子蟲等寄生蟲效果差。
+- **稀釋好的消毒水不能喝：** 環境部提醒，稀釋 100 倍的漂白水是清潔環境用的，不可以加進飲用水（[環境部](https://enews.moenv.gov.tw/moenv-news/zh-tw/News/14042)）。台灣官方只叫民眾煮沸，沒有查到飲用水的漂白水滴數，上面的滴數取自美國。
 - **煮沸去不掉化學物：** 有油污、農藥或工業污染疑慮的水不要喝。
 
 ### 不能喝
@@ -231,7 +232,7 @@
 
 ### 毒蛇
 
-- **要做：** 一律當成毒蛇，記住外觀，拿掉戒指與手錶，保持冷靜，儘快送醫（[疾管署](https://www.cdc.gov.tw/Bulletin/Detail/DsOWi7xENcOvz-fprmlIXw?typeid=9)）。
+- **要做：** 一律當成毒蛇，記住外觀，拿掉戒指與手錶，保持冷靜，儘快送醫（[疾管署](https://www.cdc.gov.tw/Bulletin/Detail/DsOWi7xENcOvz-fprmlIXw?typeid=9)）。被咬的手腳放得比心臟低（[衛福部](https://mohw.gov.tw/cp-16-23592-1.html)、[臺北榮總](https://wd.vghtpe.gov.tw/CT/Fpage.action?muid=14452&fid=13253)）。
 - **不要做：** 不切、不吸、不冰敷、不喝酒（[疾管署](https://www.cdc.gov.tw/Bulletin/Detail/DsOWi7xENcOvz-fprmlIXw?typeid=9)）。不擠壓、不敷草藥（[臺北榮總](https://wd.vghtpe.gov.tw/CT/Fpage.action?muid=14452&fid=13253)）。
 - **要不要包紮，兩個官方來源不同：** 見「來源互相矛盾」一節。
 
@@ -290,7 +291,7 @@
 
 - **自己溺水：** 放鬆，減少動作，抓住能浮的東西，仰漂或水母漂等待救援（[消防署](https://www.nfa.gov.tw/pro/index.php?code=list&ids=484)）。
 - **救人：** 大聲呼救、打 119、伸長物、拋浮具、划船過去，不要貿然下水（[國民健康署](https://www.mohw.gov.tw/cp-16-83067-1.html)）。
-- **上岸後沒有正常呼吸：** 立刻 CPR，按壓一定要加吹氣，不要等 AED（[美國心臟協會](https://newsroom.heart.org/news/updated-guidance-reaffirms-cpr-with-breaths-essential-for-cardiac-arrest-following-drowning)）。不會或不願吹氣，也要持續按壓。
+- **上岸後沒有正常呼吸：** 打 119 並開擴音，立刻 CPR，按壓要加吹氣，不要等 AED（[美國心臟協會](https://newsroom.heart.org/news/updated-guidance-reaffirms-cpr-with-breaths-essential-for-cardiac-arrest-following-drowning)）。受過訓練的人可以先吹 2 口再開始按壓，台灣的教材寫法不同，見「來源互相矛盾」一節。不會或不願吹氣，也要持續按壓。
 - **CPR 數字：** 成人按 30 下吹 2 口，每分鐘 100 到 120 下，深 5 到 6 公分（[衛福部](https://dep.mohw.gov.tw/doma/dl-13882-22bd0839-e9ad-45b6-8665-1bdd2344446a.html)）。
 - **不要壓腹控水：** 對溺水者不建議做哈姆立克法（[荒野醫學會](https://wms.imiscloud.com/magazine/1503/2024-Drowning-Summary/default.aspx)）。
 - **送醫：** 需要過任何急救的人都要送醫，即使已經醒來（[美國心臟協會](https://newsroom.heart.org/news/updated-guidance-reaffirms-cpr-with-breaths-essential-for-cardiac-arrest-following-drowning)）。
@@ -354,7 +355,7 @@
 1. **附近有建築：** 立刻進去，往地下室走。沒有地下室就離開頂樓，與外面隔兩道牆，遠離門窗。
 2. **空曠處或野外：** 找涵洞、地下道或橋墩掩蔽，再做防護姿勢。
 3. **開車：** 靠邊停，下車找建築或掩蔽。下不了車就壓低到車窗以下，護住頭。
-4. **防護姿勢：** 趴低，身體縮小，嘴巴微張，雙臂交叉護住後腦與後頸，背對爆炸方向。背包可以蓋在頭上。
+4. **防護姿勢：** 趴低，身體縮小，嘴巴微張，雙臂交叉護住後腦與後頸，背對爆炸方向。背包可以蓋在頭上。胸口要不要離地，官方寫法不同，見「來源互相矛盾」一節。
 5. **還沒爆炸也不要起身：** 等威脅過去，再移到建築物內。
 
 涵洞和溝渠遇雨會淹水，空襲過後就離開。
@@ -384,7 +385,7 @@
 以下除另有註明，依[全民安全指引傷患處理](https://prepare.mnd.gov.tw/casualty-care-procedures)。
 
 1. 打 119，用乾淨布料直接用力壓住傷口。
-2. **手腳壓不住：** 在傷口上方 5 到 8 公分綁止血帶，絞緊到止血，寫下時間。
+2. **手腳壓不住：** 在傷口上方 5 到 8 公分綁止血帶，絞緊到止血，寫下時間。大量噴血時要不要直接綁，說法不同，見「來源互相矛盾」一節。
 3. 不綁在關節上，**綁上後不要自己鬆開：** 由醫療人員處理（[美國紅十字會](https://www.redcross.org/take-a-class/resources/articles/how-to-apply-a-tourniquet)）。
 4. **頭、頸、胸、腹不能用止血帶：** 頸部輕壓並保持呼吸道暢通。
 5. **插在身上的東西不要拔：** 用布墊在周圍固定。
@@ -394,6 +395,8 @@
 ### 化學與核災害
 
 - **化學物質：** 濕布遮口鼻，往上風處離開。到安全處脫外衣，先擦再用大量清水沖，保暖並就醫（[全民安全指引傷患處理](https://prepare.mnd.gov.tw/casualty-care-procedures)）。
+- **有毒氣時不要躲地下室：** 毒氣可能比空氣重，會積在低處（[禁止化學武器組織](https://opcw.org/resources/assistance-and-protection/what-do-chemical-emergency)）。這和躲空襲相反，所以有官方通報、聞到異味或看到不明煙霧時，以這一條為準。
+- **出不去就關起來：** 關門窗、空調和風扇（[禁止化學武器組織](https://opcw.org/resources/assistance-and-protection/what-do-chemical-emergency)），待在樓層較高的房間（[美國疾管中心](https://cdc.gov/chemical-emergencies/response/shelter-in-place.html)）。
 - **核爆或輻射落塵：** 儘快進磚造或混凝土建築，待在地下室或正中央，至少 24 小時。進門前脫外衣，洗淨露出的皮膚（[美國疾管中心](https://www.cdc.gov/radiation-emergencies/response/get-inside.html)）。
 - 帳篷擋不住落塵，野外要以找到堅固建築為優先。
 
@@ -694,13 +697,16 @@
 
 | 主題 | 分歧與本手冊的取捨 |
 | --- | --- |
-| 蛇咬包紮 | [疾管署](https://www.cdc.gov.tw/Bulletin/Detail/DsOWi7xENcOvz-fprmlIXw?typeid=9)說在傷口上方包紮，[臺北榮總](https://wd.vghtpe.gov.tw/CT/Fpage.action?muid=14452&fid=13253)說不綑綁。本手冊不下定論：問 119，並且絕不用力綁緊到阻斷血流。 |
+| 蛇咬包紮 | [疾管署](https://www.cdc.gov.tw/Bulletin/Detail/DsOWi7xENcOvz-fprmlIXw?typeid=9)說包紮傷口上緣。[衛福部](https://mohw.gov.tw/cp-16-23592-1.html) 2013 年寫在傷口近心端 5 到 10 公分用彈性繃帶包，鬆到能插入一根手指。[臺北榮總](https://wd.vghtpe.gov.tw/CT/Fpage.action?muid=14452&fid=13253)說不綑綁。本手冊不下定論：問 119。相同的是不要用止血帶或用力綁緊，[臺北榮總毒物科醫師](https://stua05.nuu.edu.tw/var/file/66/1066/img/214/335385211.pdf)說會造成肢體壞死。 |
 | 失溫泡熱水 | [海巡署](https://www.cga.gov.tw/GipOpen/wSite/ct?xItem=118414&ctNode=10096&mp=999)舊宣導寫嚴重者可泡 40 到 45°C 熱水，[臺北榮總](https://ihealth.vghtpe.gov.tw/media/330)與[荒野醫學會](https://www.femecv.com/sites/default/files/WMS%20hipotermia_2019.pdf)都反對。採後者。 |
 | 發抖時能不能喝 | [臺北榮總](https://ihealth.vghtpe.gov.tw/media/330)說發抖停止且清醒後才給水，[荒野醫學會](https://www.femecv.com/sites/default/files/WMS%20hipotermia_2019.pdf)建議清醒且在發抖的人喝溫甜飲。現場採後者，條件是不會嗆到。 |
 | 煮沸時間 | [美國疾管中心](https://www.cdc.gov/water-emergency/about/index.html)寫 1 分鐘，高處 3 分鐘。[科羅拉多州](https://cpw.state.co.us/learn/Pages/SurvivalWater.aspx)寫 5 分鐘以上。採前者。 |
 | 水母用醋 | [東北角風景區](https://www.necoast-nsa.gov.tw/News-Content.aspx?a=6&nid=2048&l=1)說可以，[臺北榮總](https://wd.vghtpe.gov.tw/fm/files/11503%E6%A6%AE%E7%B8%BD%E4%BA%BA_%E6%A5%8A%E4%B9%8B%E7%91%9C%E9%86%AB%E5%B8%AB_%E5%A4%8F%E5%A4%A9%E8%A1%9D%E6%B5%AA%E5%A5%BD%E5%A5%BD%E7%8E%A9%EF%BC%8C%E4%BD%86%E8%A2%AB%E6%B0%B4%E6%AF%8D%E8%9E%AB%E5%82%B7%E6%80%8E%E9%BA%BC%E8%BE%A6%EF%BC%9F.pdf)排除僧帽水母。認不出種類就不用。 |
 | 哨音次數 | [美國國家公園署](https://www.nps.gov/yose/planyourvisit/wilderness_safety.htm?fullweb=1)用連續三次，[阿爾卑斯信號](https://en.wikipedia.org/wiki/Alpine_distress_signal)用每分鐘六次。台灣官方頁面沒有寫次數。重點是規律重複。 |
 | 自製補液的糖量 | 世界衛生組織寫 6 茶匙糖。紅十字會與紅新月會國際聯合會寫 8 小匙（40 公克）糖。兩者都是 1 公升水加半匙鹽。本手冊採世界衛生組織的寫法，有補液鹽包就優先用鹽包。 |
+| 空襲時胸口離不離地 | 內政部 2025 年的防空避難指引寫趴下、縮小高度，沒提胸口。全民國防應變手冊寫跪姿、身體微拱，胸口離地約 15 公分，防止震波傷害。兩者都要低、護頭、嘴微張。本手冊寫趴低，並列兩種說法。 |
+| 溺水 CPR 先吹氣或先按壓 | 美國紅十字會寫已知溺水者先吹 2 口再 CPR，美國心臟協會說受過訓練的人可以先吹氣。衛福部民眾版從按壓開始，沒有另寫溺水。不管哪一種都要按壓加吹氣，119 執勤員怎麼說就怎麼做。 |
+| 止血帶什麼時候用 | 國防部指引寫先直接加壓，止不住才綁。美國紅十字會的新文章寫手腳出血危及生命就直接用止血帶，手邊沒有才加壓。本手冊採國防部的順序，119 執勤員的指示優先。 |
 
 ## 尚未查證
 
