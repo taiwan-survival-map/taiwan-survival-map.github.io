@@ -1,10 +1,10 @@
 // 離線用。此檔由 01_src/build_sw.py 產生，不要直接改 site/sw.js。
-const SHELL = 'survival-shell-69cae46d5aac';
+const SHELL = 'survival-shell-1c6057b2b6c6';
 const COUNTY = 'survival-county';
 const TILES = 'survival-tiles';
 const DRILL = 'survival-drill';
 const TILE_LIMIT = 400;
-const FILES = ["./", "data/airraid-index.json", "data/handbook.json", "data/shelters.json", "data/signals.json", "data/sources.json", "data/towns-10t.json", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "js/app.js", "js/backup.js", "js/card.js", "js/data.js", "js/find.js", "js/map.js", "js/mine.js", "js/privacy.js", "js/store.js", "js/util.js", "kit/kit.css", "kit/kit.js", "manifest.webmanifest", "style.css", "vendor/leaflet.css", "vendor/leaflet.js", "vendor/topojson-client.min.js"];
+const FILES = ["./", "data/airraid-index.json", "data/handbook.json", "data/shelters.json", "data/signals.json", "data/sources.json", "data/towns-10t.json", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "js/app.js", "js/backup.js", "js/card.js", "js/data.js", "js/find.js", "js/map.js", "js/mine.js", "js/privacy.js", "js/store.js", "js/support.js", "js/util.js", "kit/kit.css", "kit/kit.js", "manifest.webmanifest", "style.css", "vendor/leaflet.css", "vendor/leaflet.js", "vendor/topojson-client.min.js"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
