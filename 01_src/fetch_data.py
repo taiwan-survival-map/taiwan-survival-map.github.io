@@ -137,6 +137,9 @@ async def fetch_airraid(client: httpx.AsyncClient) -> str:
             print(f"{county}：第二份清冊有、現行清冊沒列的 {compare_second_list(county, decode(res.content), note)} 處，寫進 02_data/verify，等人工看過")
         except (httpx.HTTPError, ValueError, KeyError) as e:
             print(f"沒有比對：{county}第二份清冊：{type(e).__name__} {e}", file=sys.stderr)
+            print(f"::warning::{log_update(f'{county}第二份清冊', today(), 0, 0, f'沒有比對：{e}'[:300])}")
+        else:
+            log_update(f"{county}第二份清冊", today(), 0, 0, "")
     if not done:
         raise ValueError("防空避難點沒有任何縣市更新")
     return f"防空避難點 {'、'.join(done)}"

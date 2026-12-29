@@ -309,6 +309,17 @@ SECOND_CSV = """項次,行政區,分局,名稱,里別,地址,地下層數位址,
 """
 
 
+@pytest.mark.parametrize("header", ["座標X,座標Y", "座標x , 座標y ", "Ｘ座標,Ｙ座標", "座標(X),座標(Y)"])
+def test_second_list_header_variants(bounds: Boundaries, header: str) -> None:
+    """官方檔的欄名換過寫法，比對曾經因此停掉。"""
+    assert len(parse_second_list(SECOND_CSV.replace("座標x,座標y", header), "臺北市", bounds, "依據")) == 3
+
+
+def test_second_list_missing_column_says_what_it_got(bounds: Boundaries) -> None:
+    with pytest.raises(ValueError, match="座標y.*經度"):
+        parse_second_list(SECOND_CSV.replace("座標x,座標y", "經度,緯度"), "臺北市", bounds, "依據")
+
+
 def test_second_list_only_reports(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, bounds: Boundaries) -> None:
     rows = parse_second_list(SECOND_CSV, "臺北市", bounds, "依據")
     assert [(r.name, r.floor, r.capacity) for r in rows] == [("捷運南港展覽館站", "B1–B3", 27596), ("遠東大飯店", "B1", 13046), ("一般住宅", "B1", 100)]
