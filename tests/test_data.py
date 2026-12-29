@@ -176,6 +176,11 @@ J1,公寓,彰化縣,彰化市,西興里,西興東路,21,,7,2,24.076185,120.53458
 """
 
 
+CHIAYI_CSV = """"類別","建築物名稱","編號","地址-村里","地址","緯度","經度","地下樓層數","可容納人數","轄管分局","備註"
+"一般住宅","公寓","C1","某里","嘉義市西區中山路1號","23.4801","120.4491","B01","30","第一分局",""
+"""
+
+
 def test_county_csv_formats(bounds: Boundaries) -> None:
     """標題列照 2026-12-29 讀到的官方檔；第二列的屋主是假的，用來確認姓名電話不會留下。"""
     (a, b), _ = parse_marks(csv_marks(TAIPEI_CSV), "臺北市", bounds, {})
@@ -183,6 +188,8 @@ def test_county_csv_formats(bounds: Boundaries) -> None:
     assert b.name == "一般住宅" and "王大明" not in b.model_dump_json() and "0912" not in b.model_dump_json()
     [c], _ = parse_marks(csv_marks(CHANGHUA_CSV), "彰化縣", bounds, {})
     assert (c.address, c.floor, c.capacity, c.lat, int(c.quality)) == ("彰化縣彰化市西興里西興東路21巷7號之2", "B1", 24, 24.076185, 0)
+    [d], _ = parse_marks(csv_marks(CHIAYI_CSV), "嘉義市", bounds, {})
+    assert (d.address, d.floor, d.capacity, d.lat, d.lng, int(d.quality)) == ("嘉義市西區中山路1號", "B1", 30, 23.4801, 120.4491, 0)
 
 
 def test_county_file_replaces_only_when_plausible(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

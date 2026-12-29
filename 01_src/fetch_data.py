@@ -28,11 +28,11 @@ SIGNAL_LIST_URL = "https://data.moa.gov.tw/api/FileToJson.ashx?DataId=G07&DataTa
 # 縣市警察局的防空避難設施，都是政府資料開放授權條款第1版。
 AIRRAID_URLS: dict[str, str] = {
     "臺北市": "https://data.taipei/api/dataset/70a6216e-3730-4d1d-b334-62fca2dd71cd/resource/3bd658e7-8e8a-446b-8df5-89b2b896ff97/download",
+    "嘉義市": "https://data.chiayi.gov.tw/opendata/api/getResource?oid=9add82b7-bf09-42bb-88f7-5d63e0fd9c99&rid=c831e197-2884-4c32-bbcd-6bccae360727",
     "彰化縣": "https://www.chpb.gov.tw/opendata/8sGgzAHD40Kr1kYg7GSSAw/csv",
 }
 # 還沒看過真檔的縣市：每次只印欄位名稱和能不能用，不會換掉資料。看過以後才移到上面。
 AIRRAID_TRIAL: dict[str, str] = {
-    "嘉義市": "https://data.chiayi.gov.tw/opendata/api/getResource?oid=9add82b7-bf09-42bb-88f7-5d63e0fd9c99&rid=c831e197-2884-4c32-bbcd-6bccae360727",
     "屏東縣": "https://www-ws.pthg.gov.tw/Upload/2015pthg/0/relfile/0/0/98f91a27-2c60-4816-9eae-0074cd9497eb.csv",
 }
 TAIPEI = dt.timezone(dt.timedelta(hours=8))

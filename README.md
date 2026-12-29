@@ -22,7 +22,7 @@ flowchart LR
 ## 重新產生資料
 ```
 pip install -r requirements.txt
-python 01_src/fetch_data.py          # 下載官方最新的收容處所、可通訊點，和臺北、彰化的防空避難點；失敗就沿用舊資料
+python 01_src/fetch_data.py          # 下載官方最新的收容處所、可通訊點，和臺北、彰化、嘉義市的防空避難點；失敗就沿用舊資料
 python 01_src/build_data.py          # 公開版。加 --all 會放進臺東、金門，只能自己用
 python 01_src/import_handbook.py 匯出檔.md  # 手冊改版時才需要
 python 01_src/build_handbook.py
@@ -39,7 +39,7 @@ python -m pytest -q tests && npm run test:e2e
 | 資料 | 來源 | 授權 | 日期 |
 | --- | --- | --- | --- |
 | 避難收容處所 | [內政部消防署](https://data.gov.tw/dataset/73242) | 政府資料開放授權條款-第1版 | 2025-12-16 |
-| 防空避難設施 | [內政部警政署](https://adr.npa.gov.tw/)，由 [kiang/npa.gov.tw](https://github.com/kiang/npa.gov.tw) 整理 | 20 個縣市在開放平臺有同類資料集；整理程式為 MIT | 2025-06-19；臺北市、彰化縣每月下載警察局的檔 |
+| 防空避難設施 | [內政部警政署](https://adr.npa.gov.tw/)，由 [kiang/npa.gov.tw](https://github.com/kiang/npa.gov.tw) 整理 | 20 個縣市在開放平臺有同類資料集；整理程式為 MIT | 2025-06-19；臺北市、彰化縣、嘉義市每月下載官方檔 |
 | 山區可通訊點 | [農業部林業及自然保育署](https://data.gov.tw/dataset/106640) | 政府資料開放授權條款-第1版 | 2026-12-02 |
 | 行政區界 | [內政部國土測繪中心](https://data.gov.tw/dataset/7441)，經 [taiwan-atlas](https://github.com/dkaoster/taiwan-atlas) 簡化 | 政府資料開放授權條款-第1版；taiwan-atlas 為 MIT | 2021-09-20 |
 | 線上底圖 | [國土測繪圖資服務雲](https://maps.nlsc.gov.tw/) EMAP5_OPENDATA，免申請 | 政府資料開放授權條款-第1版 | 即時 |
@@ -54,6 +54,7 @@ python -m pytest -q tests && npm run test:e2e
 備份檔用密碼加密（AES-GCM、PBKDF2-SHA256 60 萬次），忘記密碼就打不開。設定功能的規格在 `03_docs/spec_settings.md`。
 
 ## 版本
+- 2026-12-29 v0.3.1：嘉義市的防空避難點改接官方新檔。
 - 2026-12-29 v0.3：紙本家庭卡、字體大小、無障礙檢查；臺北市和彰化縣的防空避難點改接警察局的新檔，當天已換。
 - 2026-12-29 v0.2：搬到獨立網址；加密備份、三位聯絡人一鍵撥打、隱私說明、分項清除；修正存檔壞掉和開兩個分頁時會弄丟約定。
 - 2026-12-29 v0.1：第一版。
