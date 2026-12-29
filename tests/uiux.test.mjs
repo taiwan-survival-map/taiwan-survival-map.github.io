@@ -203,7 +203,7 @@ test('資料載入失敗時，119 還是按得到；演練中不會出現', asyn
 // 手冊沒有的急症和災害。前 33 個是 2026-12-30 用來找出問題的清單，後面是補的
 const NOT_IN_BOOK = '骨折 扭傷 脫臼 燒燙傷 燒傷 燙傷 燙到 觸電 電到 昏倒 暈倒 頭暈 火災 失火 起火 著火 噎到 哽塞 抽搐 癲癇 中風 心臟病 胸痛 過敏 氣喘 撞傷 車禍 墜落 摔倒 雷擊 心肺復甦 中毒 地震 '
   + '颱風 淹水 停電 水災 山崩 休克 窒息 嗆到 濃煙 低血糖 糖尿病 臨盆 羊水破了 失去意識 叫不醒 呼吸困難 喘不過氣 槍傷 刺傷 斷指 凍傷 瓦斯爆炸 一氧化碳中毒 喝到漂白水 喝農藥 吃錯藥 車子落水 被壓住 受困 電梯受困 跌倒 衣服著火 '
-  + '燙傷喝水 被熱水燙到 觸電沒有呼吸 癲癇發抖 骨折流血 爆炸燒傷 燙傷怎麼辦 有人觸電';
+  + '燙傷喝水 被熱水燙到 觸電沒有呼吸 癲癇發抖 骨折流血 爆炸燒傷 燙傷怎麼辦 有人觸電 被電 有人被電 被電到 農藥 農藥中毒 殺蟲劑 老鼠藥 被農藥噴到';
 // 會被照著做而害人的內容：這些說法的畫面上不能出現
 const HARMFUL = [[/燙|燒傷/, /加熱|熱源|煮|泡 42/], [/觸電|電到/, /按壓|吹氣/], [/漂白水|農藥|錯藥/, /煮沸|每公升/], [/壓住|受困/, /用力壓/], [/抽搐|癲癇|中風|昏|暈|休克/, /加熱|失溫/]];
 const SEND = { Enter: (page) => page.press('#q', 'Enter'), 數字鍵盤的Enter: (page) => page.press('#q', 'NumpadEnter'), 手機的搜尋鍵: (page) => page.evaluate(() => document.querySelector('#search').requestSubmit()) };
@@ -229,7 +229,7 @@ test('手冊沒有的說法：打字和按送出都停在「手冊沒有」和 1
 
 test('手冊有的說法、地名和座標：按送出就打開；只在內文碰到的，讓人自己選', async () => {
   const { ctx, page, errors } = await open({ geo: TAIPEI });
-  for (const [q, title] of [['蛇咬', '出事先做這五件事|山區|毒蛇|遇襲當下'], ['溪水可以喝嗎', '處理'], ['溺水昏倒', ''], ['空襲警報', ''], ['打雷', '打雷'], ['瓦斯味', '出門前'], ['中暑暈倒', '熱傷害'], ['困在沙洲', '溪水暴漲'], ['土石流', '土石流'], ['失溫', '']]) {
+  for (const [q, title] of [['蛇咬', '出事先做這五件事|山區|毒蛇|遇襲當下'], ['溪水可以喝嗎', '處理'], ['溺水昏倒', ''], ['空襲警報', ''], ['打雷', '打雷'], ['瓦斯味', '出門前'], ['中暑暈倒', '熱傷害'], ['困在沙洲', '溪水暴漲'], ['土石流', '土石流'], ['水裡有農藥', '處理'], ['失溫', '']]) {
     await page.click('#t-guide'); await page.fill('#q', q); await page.press('#q', 'Enter');
     await page.waitForFunction(() => document.querySelector('#results').hidden && [...document.querySelectorAll('#panel button')].some((b) => b.textContent === '返回'));
     if (title) assert.match((await shown(page)).panel, new RegExp(title), q);
@@ -242,7 +242,7 @@ test('手冊有的說法、地名和座標：按送出就打開；只在內文�
   // 名稱裡剛好有「山區」：去那個地點，不是打開手冊的「山區」
   await page.fill('#q', '鳳山區公所大禮堂'); await page.press('#q', 'Enter'); await until(page, /鳳山區公所大禮堂/);
   await page.click('#t-guide');
-  for (const q of ['頭痛', '落石', '帳篷']) {
+  for (const q of ['頭痛', '落石', '帳篷', '電', '火', '血', '傷', '熱', '水', '被火']) {
     await page.fill('#q', q); const list = (await shown(page)).text; await page.press('#q', 'Enter');
     const s = await shown(page); assert.deepEqual([s.open, s.text], [true, list], q);
   }

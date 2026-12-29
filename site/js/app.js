@@ -403,6 +403,7 @@ function search(text) {
   // 打的是避難點或收容所的名稱，手冊只是剛好有同樣的字：地點排前面，按送出就去那裡
   const spots = hits.filter((h) => h.air || h.row);
   if (!direct && !guide.absent && q.length > 2 && spots.length) { hits = [...spots, ...how]; direct = true; }
+  if (q.length < 2) direct = false; // 一個字太含糊，讓人自己選
   // 手冊沒有的急症，或什麼都找不到：第一眼就要看到 119
   const none = !hits.length && !lost.length;
   const sos = guide.absent || none ? `<div class="none" tabindex="-1"><p>${!guide.absent ? '找不到。' : how.length ? `手冊沒有專門寫「${esc(text.trim())}」，下面是最接近的。` : `手冊沒有「${esc(text.trim())}」的做法。`}緊急時打 119。</p><a class="btn sos" href="tel:119">打 119</a></div>` : '';
