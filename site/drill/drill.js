@@ -22,7 +22,9 @@ export async function open(given) {
   root = document.createElement('section');
   root.id = 'drill';
   root.setAttribute('aria-label', '演練');
-  root.innerHTML = '<div id="drill-bar"><b>演練中</b><button type="button" data-act="quit">離開</button><button type="button" class="sos" data-act="real">真的出事</button></div><div id="drill-body" tabindex="-1"></div>';
+  root.lang = 'zh-Hant'; // 題目只有中文；英文介面只換最上面一排，看不懂中文的人也離得開
+  const words = api.words ?? { on: '演練中', quit: '離開', real: '真的出事' };
+  root.innerHTML = `<div id="drill-bar"${api.words ? ' lang="en"' : ''}><b>${words.on}</b><button type="button" data-act="quit">${words.quit}</button><button type="button" class="sos" data-act="real">${words.real}</button></div><div id="drill-body" tabindex="-1"></div>`;
   body = root.querySelector('#drill-body');
   root.addEventListener('click', onClick);
   root.addEventListener('input', (e) => { if (e.target.id === 'drill-q') towns(e.target.value); });
@@ -32,7 +34,7 @@ export async function open(given) {
   stage = api.view.stage();
   title = document.title;
   refreshSave();
-  document.title = `演練｜${title}`;
+  document.title = `${api.words ? 'DRILL ' : ''}演練｜${title}`;
   document.addEventListener('visibilitychange', onHide);
   addEventListener('pageshow', onShow);
   intro();

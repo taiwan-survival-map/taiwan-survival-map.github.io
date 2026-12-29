@@ -1,4 +1,5 @@
 // 隱私說明。HOSTS 要和程式實際用到的外部主機一致，有測試檢查。
+import { en, t } from './i18n.js';
 import { support } from './support.js';
 
 export const HOSTS = {
@@ -17,3 +18,15 @@ export const PRIVACY = `<p>這個網站沒有帳號，也沒有流量統計。�
 <p>指南針只讀手機的方向來畫畫面，不會存下來，也不會送出去。雷雨計時只在這支手機記下最後一次雷聲的時間。</p>
 <p>演練的進度要你同意才會存，也只存在這支手機。裡面是每座烽火台練到哪裡、下次日期、上次的題號和翻過的小卡，不含位置和你選的答案。「只清約定」不會清掉它，「全部清除」會。</p>
 <p>手機沒有上鎖時，拿到手機的人看得到你的約定。備份檔要用密碼才能打開，忘記密碼就打不開。</p>`;
+
+const english = () => `<p>This site has no accounts and keeps no visitor statistics. Meeting points, phone numbers and notes stay in this phone's browser. The people who run the site can't see them.</p>
+<p>Other parties receive data in ${pay ? 'four' : 'three'} cases:</p>
+<ol><li>When you open the page, GitHub records your IP address.</li>
+<li>When you use the online map, Taiwan's National Land Surveying and Mapping Center receives the area you are looking at.</li>
+<li>When you press “Directions”, the coordinates of the place go to Google Maps.</li>${pay ? `\n<li>When you press “Support the author”, a payment page of ${t(pay.name)} opens. ${t(pay.name)} handles what you enter there.</li>` : ''}</ol>
+<p>Your position is used only to work out distances and show coordinates. It isn't saved. A source link opens that website.</p>
+<p>The compass reads your phone's direction only to draw the screen. It isn't saved or sent. The thunder timer saves only the time of the last thunder, on this phone.</p>
+<p>Drill progress is saved only if you agree, and only on this phone. It holds how far you got, the next date, the last question numbers and the cards you turned over, not your position or answers. “Clear only my plan” keeps it. “Clear everything” removes it.</p>
+<p>If your phone isn't locked, anyone holding it can see your plan. A backup file opens only with its password. If you forget the password, it can't be opened.</p>`;
+/** 目前語言的隱私說明。中文改了，英文也要一起改，有測試檢查兩邊的段落數。 */
+export const privacyHtml = () => (en() ? english() : PRIVACY);

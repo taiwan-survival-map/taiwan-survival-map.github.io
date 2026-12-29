@@ -1,5 +1,6 @@
 // 地圖：線上用國土測繪中心圖磚，離線改用內建行政區界。點太多時合併成數字。
 import { db, countiesNear, loadCounty } from './data.js';
+import { en, t } from './i18n.js';
 import { esc } from './util.js';
 
 const L = window.L;
@@ -12,7 +13,7 @@ const TILES = 'https://wmts.nlsc.gov.tw/wmts/EMAP5_OPENDATA/default/GoogleMapsCo
 const CELL = 72;
 const on = { airraid: false, shelter: true, signal: false };
 let near = null; // 清單上編號的點 { kind, rows }
-let map, canvas, points, bounds, labels, numbers, here, ring, mine, onPick, onTap, onNotice;
+let credit, map, canvas, points, bounds, labels, numbers, here, ring, mine, onPick, onTap, onNotice;
 let tilesOk = 0, tilesBad = 0, drawId = 0;
 
 export function init(el, handlers) {
@@ -20,8 +21,8 @@ export function init(el, handlers) {
   map = L.map(el, { zoomControl: false, minZoom: 7, maxZoom: 18, attributionControl: false, preferCanvas: true });
   map.fitBounds([[21.85, 119.9], [25.35, 122.05]], { paddingTopLeft: [0, innerWidth < 900 ? 112 : 70], paddingBottomRight: [0, 16] });
   map.setMaxBounds([[19.5, 115.5], [28.5, 125]]);
-  L.control.attribution({ position: 'topright', prefix: false }).addTo(map)
-    .addAttribution('底圖 © <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心</a>');
+  credit = L.control.attribution({ position: 'topright', prefix: false }).addTo(map);
+  drawCredit();
   map.createPane('area').style.zIndex = 250;
   canvas = L.canvas({ padding: 0.3, tolerance: 8 });
   bounds = L.geoJSON(db.towns.map((t) => ({ type: 'Feature', geometry: t.geometry })), {
@@ -42,6 +43,15 @@ export function init(el, handlers) {
   draw();
   return map;
 }
+
+let credited = '';
+function drawCredit() {
+  if (credited) credit.removeAttribution(credited);
+  credited = `${t('底圖')} © <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">${en() ? 'NLSC, Taiwan' : '內政部國土測繪中心'}</a>`;
+  credit.addAttribution(credited);
+}
+// 換語言時，地圖上的地名、按鈕說明和底圖來源跟著換
+export function relabel() { drawCredit(); return draw(); }
 
 // canvas 認不得 CSS 變數，先讓瀏覽器換算成實際顏色
 function landColors() {
@@ -66,19 +76,20 @@ function drawLabels() {
   labels.clearLayers();
   if (!isOfflineBase()) return;
   const z = map.getZoom(), view = map.getBounds();
-  const item = (ll, text, cls) => L.marker(ll, { interactive: false, keyboard: false, icon: L.divIcon({ className: `area-label ${cls}`, html: esc(text), iconSize: [90, 18] }) }).addTo(labels);
-  if (z >= 10) db.towns.filter((t) => view.contains(t.center)).forEach((t) => item(t.center, t.name, ''));
+  const item = (ll, text, cls) => L.marker(ll, { interactive: false, keyboard: false, icon: L.divIcon({ className: `area-label ${cls}`, html: text, iconSize: [90, 18] }) }).addTo(labels);
+  const two = (english, chinese) => (en() ? `${esc(english)}${z >= 11 || z < 10 ? `<br><span lang="zh-Hant">${esc(chinese)}</span>` : ''}` : esc(chinese));
+  if (z >= 10) db.towns.filter((x) => view.contains(x.center)).forEach((x) => item(x.center, two(x.en.replace(/ (District|Township|City)$/, ''), x.name), ''));
   else {
     const seen = new Map();
-    db.towns.forEach((t) => { const s = seen.get(t.county) || [0, 0, 0]; seen.set(t.county, [s[0] + t.center[0], s[1] + t.center[1], s[2] + 1]); });
-    if (z >= 8) seen.forEach(([a, b, n], name) => item([a / n, b / n], name, 'county'));
+    db.towns.forEach((x) => { const s = seen.get(x.county) || [0, 0, 0]; seen.set(x.county, [s[0] + x.center[0], s[1] + x.center[1], s[2] + 1, x.countyEn]); });
+    if (z >= 8) seen.forEach(([a, b, n, english], name) => item([a / n, b / n], two(english, name), 'county'));
   }
 }
 
 function bubble(lat, lng, n, kind, zoomTo) {
   const size = n > 999 ? 46 : n > 99 ? 40 : 34;
-  const label = `${KINDS[kind].label} ${n} 處，按一下放大`;
-  L.marker([lat, lng], { title: label, alt: label, icon: L.divIcon({ className: `bubble ${kind}`, html: n > 9999 ? `${(n / 10000).toFixed(1)}萬` : String(n), iconSize: [size, size] }) })
+  const label = t('{kind} {n} 處，按一下放大', { kind: t(KINDS[kind].label), n });
+  L.marker([lat, lng], { title: label, alt: label, icon: L.divIcon({ className: `bubble ${kind}`, html: n > 9999 ? (en() ? `${Math.round(n / 1000)}k` : `${(n / 10000).toFixed(1)}萬`) : String(n), iconSize: [size, size] }) })
     .on('click', () => go(lat, lng, Math.min(zoomTo, 18))).addTo(points);
 }
 
@@ -109,7 +120,7 @@ export async function draw() {
     const got = await Promise.allSettled(countiesNear(b.getSouth(), b.getWest(), b.getNorth(), b.getEast()).map((c) => loadCounty(c.code)));
     if (id !== drawId) return;
     air = got.flatMap((g) => (g.status === 'fulfilled' ? g.value : []));
-    onNotice(got.some((g) => g.status === 'rejected') ? '這一帶的防空避難點還沒下載，連上網後再試。' : '');
+    onNotice(got.some((g) => g.status === 'rejected') ? t('這一帶的防空避難點還沒下載，連上網後再試。') : '');
   } else onNotice('');
   points.clearLayers(); drawNear();
   drawLabels();
@@ -124,7 +135,7 @@ export function setNear(kind, rows) { near = kind ? { kind, rows } : null; drawN
 function drawNear() {
   numbers.clearLayers();
   if (!near || !on[near.kind] || map.getZoom() < KINDS[near.kind].split) return;
-  near.rows.forEach((r, i) => L.marker([r[0], r[1]], { zIndexOffset: 800 - i, title: `最近第 ${i + 1}：${r[2]}`, icon: L.divIcon({ className: `num ${near.kind}`, html: String(i + 1), iconSize: [30, 30] }) })
+  near.rows.forEach((r, i) => L.marker([r[0], r[1]], { zIndexOffset: 800 - i, title: t('最近第 {i}：{name}', { i: i + 1, name: r[2] }), icon: L.divIcon({ className: `num ${near.kind}`, html: String(i + 1), iconSize: [30, 30] }) })
     .on('click', () => onPick(near.kind, r)).addTo(numbers));
 }
 // 剛定位時，把自己和最近的幾處放進看得到的範圍
@@ -144,7 +155,7 @@ export function setHere(lat, lng, accuracy) {
 }
 export function setMine(places) {
   mine.clearLayers();
-  places.forEach((p, i) => p && L.marker([p.lat, p.lng], { zIndexOffset: 900, title: `會合點 ${i + 1} ${p.name}`, icon: L.divIcon({ className: 'meet', html: String(i + 1), iconSize: [30, 30] }) })
+  places.forEach((p, i) => p && L.marker([p.lat, p.lng], { zIndexOffset: 900, title: `${t('會合點 {i}', { i: i + 1 })} ${p.name}`, icon: L.divIcon({ className: 'meet', html: String(i + 1), iconSize: [30, 30] }) })
     .on('click', () => onPick('meet', [p.lat, p.lng, p.name, i])).addTo(mine));
 }
 // 演練用：收起真實點位和家人會合點，只畫假設的位置；結束時還原成原本的樣子

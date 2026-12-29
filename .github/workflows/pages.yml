@@ -17,7 +17,7 @@ jobs:
         with: { node-version: 22 }
       - run: pip install -r requirements.txt && npm install --no-audit --no-fund && npx playwright-core install --with-deps chromium
       - name: 產生公開版資料
-        run: python 01_src/build_data.py && python 01_src/build_handbook.py && python 01_src/build_drills.py && python 01_src/build_sw.py
+        run: python 01_src/build_data.py && python 01_src/build_handbook.py && python 01_src/build_english.py && python 01_src/build_drills.py && python 01_src/build_sw.py
       - run: python -m pytest -q tests && npm run test:e2e
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }

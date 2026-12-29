@@ -1,5 +1,6 @@
 // 紙本家庭卡：第一張是家人約定，後面接手冊速查。內容只在這支手機組出來，直接交給印表機。
 import { db } from './data.js';
+import { t } from './i18n.js';
 import * as store from './store.js';
 import { esc } from './util.js';
 
@@ -37,13 +38,14 @@ function wild() {
   const all = Object.entries(db.handbook.scenarios).filter(([k]) => k !== 'war'), seen = new Set();
   return `<section class="paper dense roomy"><h2>山野速查</h2>${all.map(([, s]) => `<h3>${esc(s.label)}</h3><table>${s.first.filter(([a]) => !seen.has(a) && seen.add(a)).map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table>`).join('')}</section>`;
 }
+// 卡片是印給身邊的人看的，兩種介面都印中文
 const pages = () => family() + (show.war ? war() : '') + (show.wild ? wild() : '');
 
-function draw() { $('#card-pages').innerHTML = $('#print').innerHTML = pages(); }
+function draw() { $('#card-pages').lang = $('#print').lang = 'zh-Hant'; $('#card-pages').innerHTML = $('#print').innerHTML = pages(); }
 export function open(town) {
   townName = town;
   store.load();
-  $('#card-options').innerHTML = Object.entries(LABELS).map(([k, v]) => `<label><input type="checkbox" data-show="${k}" ${show[k] ? 'checked' : ''}>${v}</label>`).join('');
+  $('#card-options').innerHTML = Object.entries(LABELS).map(([k, v]) => `<label><input type="checkbox" data-show="${k}" ${show[k] ? 'checked' : ''}>${t(v)}</label>`).join('');
   draw();
   $('#card').showModal();
   $('#card-pages').scrollTop = 0;

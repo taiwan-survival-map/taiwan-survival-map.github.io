@@ -1,4 +1,5 @@
 // 備份檔：用密碼加密後的純文字。只用瀏覽器內建的 Web Crypto，不連網路。
+import { t } from './i18n.js';
 import { normalize } from './store.js';
 
 const FORMAT = 'survival-map-backup', VERSION = 1, ITERATIONS = 600000;
@@ -29,8 +30,8 @@ export async function pack(settings, password, now = new Date()) {
 export function check(content) {
   let file;
   try { file = JSON.parse(content.replace(/^\uFEFF/, '')); } catch { file = null; }
-  if (file?.format !== FORMAT) throw new BackupError('這不是求生地圖的備份檔。');
-  if (file.version !== VERSION || file.iterations !== ITERATIONS) throw new BackupError('這份備份的版本不同。請先更新地圖再試。');
+  if (file?.format !== FORMAT) throw new BackupError(t('這不是求生地圖的備份檔。'));
+  if (file.version !== VERSION || file.iterations !== ITERATIONS) throw new BackupError(t('這份備份的版本不同。請先更新地圖再試。'));
   return file;
 }
 export async function unpack(content, password) {
@@ -39,5 +40,5 @@ export async function unpack(content, password) {
     const plain = await crypto.subtle.decrypt(params(from64(file.iv)), await key(password, from64(file.salt), 'decrypt'), from64(file.data));
     const { made_at, settings } = JSON.parse(new TextDecoder().decode(plain));
     return { made_at, settings: normalize(settings) };
-  } catch { throw new BackupError('打不開。密碼不對，或檔案已經損壞。'); }
+  } catch { throw new BackupError(t('打不開。密碼不對，或檔案已經損壞。')); }
 }

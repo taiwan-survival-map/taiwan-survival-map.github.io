@@ -1,0 +1,1889 @@
+{
+ "checked": "2026-12-29",
+ "sources": {
+  "mnd25": {
+   "label": "Taiwan MND 2025",
+   "name": "In Case of Crisis: Taiwan's National Public Safety Guide, Ministry of National Defense",
+   "url": "https://prepare.mnd.gov.tw/assets/pdf/manual.en.pdf",
+   "taiwan": true
+  },
+  "mnd23": {
+   "label": "Taiwan MND 2023",
+   "name": "All-Out Defense Contingency Handbook, Ministry of National Defense",
+   "url": "https://adma.mnd.gov.tw/files/web/191/file_up/100004/1392/All-Out%20Defense%20Contingency%20Handbook.pdf",
+   "taiwan": true
+  },
+  "tcdc-snake": {
+   "label": "Taiwan CDC 2016",
+   "name": "Press release on snake bites, Taiwan Centers for Disease Control",
+   "url": "https://www.cdc.gov.tw/En/Bulletin/Detail/NW1_1NPInTrsCbtXuMyBVw?typeid=158",
+   "taiwan": true
+  },
+  "tcdc-bite": {
+   "label": "Taiwan CDC 2018",
+   "name": "Press release on animal bites, Taiwan Centers for Disease Control",
+   "url": "https://www.cdc.gov.tw/En/Bulletin/Detail/m40DWCVtpy1UVtJg8wqf4w?typeid=158",
+   "taiwan": true
+  },
+  "ysnp-accident": {
+   "label": "Yushan National Park",
+   "name": "Biological Accidental Injury, Yushan National Park Headquarters",
+   "url": "https://www.ysnp.gov.tw/En/StaticPage/CommonAccidentEn",
+   "taiwan": true
+  },
+  "ysnp-survival": {
+   "label": "Yushan National Park",
+   "name": "Principles for Life Support and Waiting for Rescue, Yushan National Park Headquarters",
+   "url": "https://www.ysnp.gov.tw/En/StaticPage/SurvivalEn",
+   "taiwan": true
+  },
+  "ysnp-altitude": {
+   "label": "Yushan National Park",
+   "name": "Mountain Physiology and High Altitude Illness, Yushan National Park Headquarters",
+   "url": "https://www.ysnp.gov.tw/En/StaticPage/SicknessEn",
+   "taiwan": true
+  },
+  "ysnp-call": {
+   "label": "Yushan National Park",
+   "name": "Emergency Hotline, Yushan National Park Headquarters",
+   "url": "https://www.ysnp.gov.tw/En/StaticPage/EmergencyCallEn",
+   "taiwan": true
+  },
+  "tpd": {
+   "label": "Taipei Police Department",
+   "name": "Who do I call if I require immediate emergency attention?",
+   "url": "https://english.police.gov.taipei/News_Content.aspx?n=6E3B031A363A0964&s=DC09E34DD5D125B5",
+   "taiwan": true
+  },
+  "nps-lost": {
+   "label": "National Park Service of Taiwan",
+   "name": "What Should You Do if You Are Lost During a Hike in a National Park?",
+   "url": "https://www.taiwan.nps.gov.tw/home/en-us/ThemedArticles/31601.html",
+   "taiwan": true
+  },
+  "cwa": {
+   "label": "Taiwan CWA",
+   "name": "Precautions for Tsunami, Central Weather Administration Seismological Center",
+   "url": "https://scweb.cwa.gov.tw/en-us/page/intro/39",
+   "taiwan": true
+  },
+  "ardswc": {
+   "label": "Taiwan ARDSWC",
+   "name": "Public Disaster Preparedness Guide (debris flows), Agency of Rural Development and Soil and Water Conservation",
+   "url": "https://246.ardswc.gov.tw/EN/SelfPreparedness/Guide",
+   "taiwan": true
+  },
+  "tfd-call": {
+   "label": "Taipei Fire Department",
+   "name": "Notification of calling 119 for help, Taipei City Fire Department",
+   "url": "https://english.119.gov.taipei/News_Content.aspx?n=FBF398AC09FF3D6B&s=40EE96225F34B0E5",
+   "taiwan": true
+  },
+  "tfd-cpr": {
+   "label": "Taipei Fire Department",
+   "name": "CPR Demonstration, Taipei City Fire Department",
+   "url": "https://english.119.gov.taipei/News_Content.aspx?n=C9F7F8E163A27202&s=5A443DC022E6D6B5",
+   "taiwan": true
+  },
+  "cga": {
+   "label": "Taiwan Coast Guard",
+   "name": "118 page, Coast Guard Administration",
+   "url": "https://www.cga.gov.tw/GipOpen/wSite/mp?mp=eng118",
+   "taiwan": true
+  },
+  "nfa112": {
+   "label": "Taiwan NFA (in Chinese)",
+   "name": "119 and 112 page, National Fire Agency",
+   "url": "https://www.nfa.gov.tw/cht/index.php?act=article&code=print&ids=66&article_id=795",
+   "taiwan": true
+  },
+  "uscdc-snake": {
+   "label": "US CDC",
+   "name": "Venomous Snakes at Work, NIOSH",
+   "url": "https://www.cdc.gov/niosh/outdoor-workers/about/venomous-snakes.html",
+   "taiwan": false
+  },
+  "uscdc-insect": {
+   "label": "US CDC",
+   "name": "Insects and Scorpions at Work, NIOSH",
+   "url": "https://www.cdc.gov/niosh/outdoor-workers/about/insects-and-scorpions.html",
+   "taiwan": false
+  },
+  "uscdc-altitude": {
+   "label": "US CDC",
+   "name": "Yellow Book: High-Altitude Travel and Altitude Illness",
+   "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+   "taiwan": false
+  },
+  "uscdc-heat": {
+   "label": "US CDC",
+   "name": "Heat-related Illnesses, NIOSH",
+   "url": "https://www.cdc.gov/niosh/heat-stress/about/illnesses.html",
+   "taiwan": false
+  },
+  "uscdc-cold": {
+   "label": "US CDC",
+   "name": "Cold-related Illnesses in Workers, NIOSH",
+   "url": "https://www.cdc.gov/niosh/cold-stress/about/related-illness.html",
+   "taiwan": false
+  },
+  "uscdc-inside": {
+   "label": "US CDC",
+   "name": "What to Do: Get Inside",
+   "url": "https://www.cdc.gov/radiation-emergencies/response/get-inside.html",
+   "taiwan": false
+  },
+  "nws-heat": {
+   "label": "US NWS",
+   "name": "Heat Cramps, Exhaustion, Stroke, National Weather Service",
+   "url": "https://www.weather.gov/safety/heat-illness",
+   "taiwan": false
+  },
+  "nws-rip": {
+   "label": "US NWS",
+   "name": "Rip currents, National Weather Service",
+   "url": "https://www.weather.gov/ilm/ripcurrents",
+   "taiwan": false
+  },
+  "nws-tsunami": {
+   "label": "US NWS",
+   "name": "During a Tsunami, National Weather Service",
+   "url": "https://www.weather.gov/safety/tsunami-during",
+   "taiwan": false
+  },
+  "nws-lightning": {
+   "label": "US NWS",
+   "name": "Lightning safety outdoors, National Weather Service",
+   "url": "https://www.weather.gov/safety/lightning-outdoors",
+   "taiwan": false
+  },
+  "nws-backcountry": {
+   "label": "US NWS",
+   "name": "Backcountry lightning risk reduction, National Weather Service",
+   "url": "https://www.weather.gov/media/safety/backcountry_lightning.pdf",
+   "taiwan": false
+  },
+  "wms-cold": {
+   "label": "WMS",
+   "name": "Accidental hypothermia guidelines, Wilderness Medical Society, 2019",
+   "url": "https://www.femecv.com/sites/default/files/WMS%20hipotermia_2019.pdf",
+   "taiwan": false
+  },
+  "wms-drown": {
+   "label": "WMS",
+   "name": "Drowning guidelines summary, Wilderness Medical Society, 2024",
+   "url": "https://wms.imiscloud.com/magazine/1503/2024-Drowning-Summary/default.aspx",
+   "taiwan": false
+  },
+  "wms-allergy": {
+   "label": "WMS",
+   "name": "Anaphylaxis guidelines news release, Wilderness Medical Society",
+   "url": "https://www.eurekalert.org/news-releases/946468",
+   "taiwan": false
+  },
+  "aafp": {
+   "label": "AAFP",
+   "name": "Summary of the WMS hypothermia guideline, American Family Physician",
+   "url": "https://www.aafp.org/pubs/afp/issues/2020/1101/p571.html",
+   "taiwan": false
+  },
+  "aha": {
+   "label": "AHA",
+   "name": "Drowning and cardiac arrest guidance, American Heart Association",
+   "url": "https://newsroom.heart.org/news/updated-guidance-reaffirms-cpr-with-breaths-essential-for-cardiac-arrest-following-drowning",
+   "taiwan": false
+  },
+  "rc-bleed": {
+   "label": "American Red Cross",
+   "name": "Bleeding (Life-Threatening External)",
+   "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
+   "taiwan": false
+  },
+  "rc-tq": {
+   "label": "American Red Cross",
+   "name": "How to Apply a Tourniquet",
+   "url": "https://www.redcross.org/take-a-class/resources/articles/how-to-apply-a-tourniquet",
+   "taiwan": false
+  },
+  "rc-sting": {
+   "label": "American Red Cross",
+   "name": "Insect Bites and Stings",
+   "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/insect-bites-and-stings",
+   "taiwan": false
+  },
+  "ready": {
+   "label": "Ready.gov",
+   "name": "Until Help Arrives, US FEMA",
+   "url": "https://www.ready.gov/sites/default/files/2020-07/until-help-arrives-web-tutorial.pdf",
+   "taiwan": false
+  },
+  "nhs": {
+   "label": "NHS",
+   "name": "Jellyfish and other sea creature stings, NHS (UK)",
+   "url": "https://www.nhs.uk/conditions/jellyfish-and-other-sea-creature-stings/treatment/",
+   "taiwan": false
+  },
+  "healthdirect": {
+   "label": "Healthdirect",
+   "name": "Jellyfish stings, Healthdirect Australia",
+   "url": "https://www.healthdirect.gov.au/jellyfish-stings",
+   "taiwan": false
+  },
+  "who-snake": {
+   "label": "WHO",
+   "name": "First aid for snake bites, WHO webinar slides, 2025",
+   "url": "https://cdn.who.int/media/docs/default-source/searo/ntd/4---david-williams-sbe-webinar-24-july-2025.pdf?sfvrsn=e2cc2b93_3",
+   "taiwan": false
+  },
+  "opcw": {
+   "label": "OPCW",
+   "name": "What to do in a chemical emergency",
+   "url": "https://www.opcw.org/resources/assistance-and-protection/what-do-chemical-emergency",
+   "taiwan": false
+  },
+  "unmas": {
+   "label": "UNMAS",
+   "name": "Landmine and explosive hazards safety handbook, UN Mine Action Service",
+   "url": "https://unmas.org/sites/default/files/handbook_english.pdf",
+   "taiwan": false
+  },
+  "dnd": {
+   "label": "Canada DND",
+   "name": "UXO safety tips, Department of National Defence",
+   "url": "https://www.canada.ca/en/department-national-defence/services/uxo/uxo-safety-tips.html",
+   "taiwan": false
+  },
+  "dovidka": {
+   "label": "Dovidka, Ukraine",
+   "name": "If you are stopped by the occupiers",
+   "url": "https://dovidka.info/en/articles/if-you-are-stopped-by-the-occupiers/",
+   "taiwan": false
+  },
+  "cpj": {
+   "label": "CPJ",
+   "name": "Arrest and detention, Committee to Protect Journalists",
+   "url": "https://cpj.org/2021/02/physical-and-digital-safety-arrest-and-detention/",
+   "taiwan": false
+  },
+  "ssu": {
+   "label": "SSU, Ukraine",
+   "name": "If you are taken hostage, Security Service of Ukraine",
+   "url": "https://ssu.gov.ua/en/yak-diiaty-yakshcho-vas-zakhopyly-zaruchnykom",
+   "taiwan": false
+  }
+ },
+ "calls": [
+  {
+   "en": "Call 119 first for fire, injury or rescue.",
+   "basis": [
+    {
+     "src": "tfd-call",
+     "quote": "It’s a hot line for fires and other emergencies."
+    },
+    {
+     "src": "tpd",
+     "quote": "Ambulance: 119"
+    }
+   ]
+  },
+  {
+   "en": "At sea or on the coast you can also call 118, the Coast Guard.",
+   "basis": [
+    {
+     "src": "cga",
+     "quote": "In the event you receive a busy signal while attempting to call 118, contact your local office."
+    }
+   ]
+  },
+  {
+   "en": "If 119 doesn't connect, call 112. Press 9 for fire and ambulance, or 0 for police. 112 has voice prompts in Chinese and English.",
+   "basis": [
+    {
+     "src": "tfd-call",
+     "quote": "Call 112 directly for emergencies, and dial 0 for 110 or 9 for 119 following the voice instructions."
+    },
+    {
+     "src": "nfa112",
+     "quote": "『112』有中、英文語音說明，對來台旅遊的外國朋友也能方便使用。"
+    }
+   ]
+  },
+  {
+   "en": "112 still needs some mobile coverage. With none at all, it can't connect.",
+   "basis": [
+    {
+     "src": "nps-lost",
+     "quote": "As long as you are within the coverage of mobile communication, you can use your mobile phone to dial 112 for help"
+    }
+   ]
+  }
+ ],
+ "say": [
+  {
+   "en": "The address or place",
+   "basis": [
+    {
+     "src": "tfd-call",
+     "quote": "Address"
+    }
+   ]
+  },
+  {
+   "en": "What happened, such as a fire, an injury or someone trapped",
+   "basis": [
+    {
+     "src": "tfd-call",
+     "quote": "Why you need help (fires, medical services, drowning or trapped rescue..)"
+    }
+   ]
+  },
+  {
+   "en": "How many people need help, where they are and how they are",
+   "basis": [
+    {
+     "src": "tfd-call",
+     "quote": "The number, location, and status of those to be rescued."
+    }
+   ]
+  },
+  {
+   "en": "Your phone number",
+   "basis": [
+    {
+     "src": "tfd-call",
+     "quote": "Contact information"
+    }
+   ]
+  }
+ ],
+ "first": [
+  {
+   "when": "警報 1 長 2 短，或看到閃光、聽到爆炸",
+   "title": "Siren: 1 long and 2 short, or you see a flash or hear an explosion",
+   "topic": null,
+   "lines": [
+    {
+     "en": "Go to a basement or an air raid shelter.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "When an air raid siren sounds, seek shelter in a basement or an air raid shelter."
+      }
+     ]
+    },
+    {
+     "en": "In the open, take cover in a culvert, an underpass or under a bridge pier.",
+     "basis": [
+      {
+       "src": "mnd23",
+       "quote": "If you are in an open area, you can take shelter in the surrounding terrain, culverts, underpasses,"
+      },
+      {
+       "src": "mnd23",
+       "quote": "and under bridge piers that have a shelter function."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "附近正在爆炸",
+   "title": "Explosions close by",
+   "topic": null,
+   "lines": [
+    {
+     "en": "Lie flat. Keep your mouth slightly open and shield your head. Turn away from the explosion.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "Lie flat on the ground."
+      },
+      {
+       "src": "mnd25",
+       "quote": "Keep your mouth slightly open. Shield your head. Turn away from the explosion."
+      }
+     ]
+    },
+    {
+     "en": "Stay still until it's safe to move.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "Remain still and wait until it's safe to move."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "正在開車",
+   "title": "You are driving",
+   "topic": null,
+   "lines": [
+    {
+     "en": "Get out and take shelter as people on foot do. Look for an “Air Defense Shelter” sign.",
+     "basis": [
+      {
+       "src": "mnd23",
+       "quote": "Pedestrians, vehicle drivers and passengers on the street can look for places with ‘Air Defense Shelter’signs"
+      }
+     ]
+    },
+    {
+     "en": "On an elevated road or highway, first drive off it to a level road.",
+     "basis": [
+      {
+       "src": "mnd23",
+       "quote": "Vehicles traveling on elevated roads or highways should exit the intersection as quickly as possible"
+      },
+      {
+       "src": "mnd23",
+       "quote": "to a level road and take shelter in the same manner as pedestrians."
+      }
+     ]
+    },
+    {
+     "zh": "下不了車就壓低到車窗以下"
+    }
+   ]
+  },
+  {
+   "when": "看到軍隊",
+   "title": "You see soldiers or military activity",
+   "topic": null,
+   "lines": [
+    {
+     "en": "Leave the area as quickly as you can.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "If you think you see military activity, leave the area as quickly as possible."
+      }
+     ]
+    },
+    {
+     "en": "If you can't leave in time, take cover away from doors and windows.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "If you cannot leave in time, immediately take cover in a safe location away from doors and windows."
+      }
+     ]
+    },
+    {
+     "en": "Don't go close to check who they are. Enemy forces may be disguised as friendly ones. Don't take or share photos of Taiwan's military.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "Adversaries may also disguise themselves as friendly forces."
+      },
+      {
+       "src": "mnd25",
+       "quote": "Do not take photos or videos of the Taiwan military's movements or upload or share that information"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "被攔下盤查或拘留",
+   "title": "You are stopped, questioned or detained",
+   "topic": null,
+   "lines": [
+    {
+     "en": "Keep your hands where they can be seen. Stay calm. Don't argue and don't make sudden movements.",
+     "basis": [
+      {
+       "src": "dovidka",
+       "quote": "Always keep your hands where they can be seen."
+      },
+      {
+       "src": "dovidka",
+       "quote": "Behave calmly, don't argue, don't make sudden movements."
+      }
+     ]
+    },
+    {
+     "en": "Don't resist or try to escape.",
+     "basis": [
+      {
+       "src": "cpj",
+       "quote": "Maintain eye contact with the officer if possible and don't resist."
+      },
+      {
+       "src": "ssu",
+       "quote": "Do not try to resist, do not show unnecessary heroism trying to dis-arm the gang or to escape."
+      }
+     ]
+    },
+    {
+     "en": "Tell them about any health condition and any medicine you take.",
+     "basis": [
+      {
+       "src": "cpj",
+       "quote": "Make the police aware of any health conditions, such as asthma or diabetes."
+      },
+      {
+       "src": "cpj",
+       "quote": "Tell the police as soon as you're arrested if you are taking medication to control your condition."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "看到未爆彈",
+   "title": "You find an unexploded bomb or shell",
+   "topic": null,
+   "lines": [
+    {
+     "en": "Don't touch or move it. Go back the way you came.",
+     "basis": [
+      {
+       "src": "dnd",
+       "quote": "Do not touch it, move it, throw things at it or strike it with other objects."
+      },
+      {
+       "src": "dnd",
+       "quote": "Go back the way that you came."
+      }
+     ]
+    },
+    {
+     "en": "Don't use a phone or radio within 50 metres of it.",
+     "basis": [
+      {
+       "src": "unmas",
+       "quote": "Avoid making radio or cellular phone transmissions around UXO, booby traps or IEDs in a distance closer than 50 metres"
+      }
+     ]
+    },
+    {
+     "en": "When you are well away, call the police on 110.",
+     "basis": [
+      {
+       "src": "dnd",
+       "quote": "As soon as possible, call 911 or contact the local police."
+      },
+      {
+       "src": "ysnp-call",
+       "quote": "Police Emergency Call：110"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "懷疑站在雷區",
+   "title": "You may be standing in a minefield",
+   "topic": null,
+   "lines": [
+    {
+     "en": "Stop. Stay still and don't move your feet.",
+     "basis": [
+      {
+       "src": "unmas",
+       "quote": "Movement stops immediately. Stop! Remain still and do not move your feet."
+      }
+     ]
+    },
+    {
+     "en": "Warn the people around you and keep them away. Wait for help.",
+     "basis": [
+      {
+       "src": "unmas",
+       "quote": "Inform and warn the people around you. Call for help, but keep others away."
+      },
+      {
+       "src": "unmas",
+       "quote": "Wait for help to arrive."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "大量出血",
+   "title": "Heavy bleeding",
+   "topic": "bleeding",
+   "lines": [
+    {
+     "en": "Call 119. Press firmly and steadily, right on the wound.",
+     "basis": [
+      {
+       "src": "rc-bleed",
+       "quote": "Apply steady, firm pressure directly over wound."
+      },
+      {
+       "src": "tfd-call",
+       "quote": "It’s a hot line for fires and other emergencies."
+      }
+     ]
+    },
+    {
+     "en": "On an arm or leg, a tourniquet goes 5 to 8 cm above the bleeding point. Write down the time.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "Apply the tourniquet 5-8 cm above the bleeding point and record the time of application."
+      }
+     ]
+    },
+    {
+     "en": "Don't loosen it yourself.",
+     "basis": [
+      {
+       "src": "rc-tq",
+       "quote": "don't loosen or remove it—this should only be done by a medical professional."
+      }
+     ]
+    },
+    {
+     "en": "Official sources differ on when to use a tourniquet. Ask the 119 dispatcher.",
+     "differs": "止血帶什麼時候用",
+     "basis": []
+    }
+   ]
+  },
+  {
+   "when": "化學物質",
+   "title": "Poison gas or chemicals",
+   "topic": null,
+   "lines": [
+    {
+     "en": "Cover your mouth and nose with a damp cloth and move upwind, away from the area.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "Cover your mouth and nose with a handkerchief or piece of damp cloth, and move upwind away from the area."
+      }
+     ]
+    },
+    {
+     "en": "Don't go into a basement or cellar. Poison gas can collect in low places.",
+     "basis": [
+      {
+       "src": "opcw",
+       "quote": "Avoid basements or cellars. Toxic gasses may be heavier than air and accumulate in low areas."
+      }
+     ]
+    },
+    {
+     "en": "Once you are safe, take off your outer clothes and wash your whole body with clean water.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "Remove outer clothing and any other coverings upon reaching a safe area."
+      },
+      {
+       "src": "mnd25",
+       "quote": "wash your whole body thoroughly."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "核爆或輻射落塵",
+   "title": "Nuclear explosion or radioactive fallout",
+   "topic": null,
+   "lines": [
+    {
+     "en": "Get inside a brick or concrete building. Go to the basement or the middle of it.",
+     "basis": [
+      {
+       "src": "uscdc-inside",
+       "quote": "Get inside a building right away. Brick or concrete multi-story building or basement are best"
+      },
+      {
+       "src": "uscdc-inside",
+       "quote": "Go to the basement or the middle of the building."
+      }
+     ]
+    },
+    {
+     "en": "Stay inside for at least 24 hours.",
+     "basis": [
+      {
+       "src": "uscdc-inside",
+       "quote": "Staying inside for at least 24 hours can protect you and your family until it is safe to leave the area."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "迷路",
+   "title": "You are lost",
+   "topic": null,
+   "lines": [
+    {
+     "en": "Stop and stay where you are. Don't go down into a valley.",
+     "basis": [
+      {
+       "src": "nps-lost",
+       "quote": "When a hiker believes that he/she is lost, the best thing to do is not to panic, stay put,"
+      },
+      {
+       "src": "nps-lost",
+       "quote": "not to try going down to a valley, and call 110, 119 or 112 for help."
+      }
+     ]
+    },
+    {
+     "en": "Call 119 or 112. Blow a whistle or shout.",
+     "basis": [
+      {
+       "src": "nps-lost",
+       "quote": "not to try going down to a valley, and call 110, 119 or 112 for help."
+      },
+      {
+       "src": "nps-lost",
+       "quote": "blow a whistle or yell for help"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "發抖、口齒不清、走不穩",
+   "title": "Shivering, slurred speech, unsteady walking",
+   "topic": "hypothermia",
+   "lines": [
+    {
+     "en": "If in doubt, treat it as hypothermia.",
+     "basis": [
+      {
+       "src": "wms-cold",
+       "quote": "If there is any doubt, assume that the patient is hypothermic and treat accordingly."
+      }
+     ]
+    },
+    {
+     "en": "Get them out of the wind. Put something under them, and wrap them up, head and neck too.",
+     "basis": [
+      {
+       "src": "ysnp-survival",
+       "quote": "Stay dry and avoid wind and snow"
+      },
+      {
+       "src": "wms-cold",
+       "quote": "Insulate the patient from the ground (eg, with sleeping pads) to protect from conductive heat loss."
+      },
+      {
+       "src": "wms-cold",
+       "quote": "Protect from further cooling by using insulation and vapor barriers until the patient has reached a warm environment."
+      },
+      {
+       "src": "wms-cold",
+       "quote": "Minimize heat loss from the head and neck by covering these areas as effectively as possible."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "高山上走路不穩、休息時仍喘",
+   "title": "High on a mountain: unsteady walking, or out of breath even at rest",
+   "topic": "altitude",
+   "lines": [
+    {
+     "en": "Go down right away, and keep going down.",
+     "basis": [
+      {
+       "src": "uscdc-altitude",
+       "quote": "initiate descent for anyone suspected of having HACE"
+      },
+      {
+       "src": "uscdc-altitude",
+       "quote": "In most circumstances, descent is urgent and mandatory."
+      },
+      {
+       "src": "ysnp-altitude",
+       "quote": "Leave the environment at a high elevation (descending). Keep going downhill."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "蛇咬",
+   "title": "Snake bite",
+   "topic": "snake",
+   "lines": [
+    {
+     "en": "Take off rings and bracelets. Keep the bite below the level of the heart.",
+     "basis": [
+      {
+       "src": "ysnp-accident",
+       "quote": "Remove your rings and bracelets"
+      },
+      {
+       "src": "tcdc-snake",
+       "quote": "keep the bite site below the level of the heart"
+      }
+     ]
+    },
+    {
+     "en": "Don't cut it, suck it or put ice on it. Don't use a tourniquet.",
+     "basis": [
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not slash the wound with a knife or cut it in any way."
+      },
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not try to suck out the venom."
+      },
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not apply ice or immerse the wound in water."
+      },
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not apply a tourniquet, electric shock, or folk therapies."
+      }
+     ]
+    },
+    {
+     "en": "Get to a hospital as soon as possible.",
+     "basis": [
+      {
+       "src": "tcdc-snake",
+       "quote": "seek medical attention at a hospital as soon as possible"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "蜂螫後呼吸困難",
+   "title": "Trouble breathing after a bee or wasp sting",
+   "topic": "sting",
+   "lines": [
+    {
+     "en": "Call 119. If there is an epinephrine auto-injector (EpiPen), use it right away.",
+     "basis": [
+      {
+       "src": "wms-allergy",
+       "quote": "The primary prehospital or field treatment for anaphylaxis is administration of intramuscular epinephrine."
+      },
+      {
+       "src": "rc-sting",
+       "quote": "If you are alone, assist with administering medication and then call 9-1-1 or the designated emergency number."
+      },
+      {
+       "src": "tfd-call",
+       "quote": "It’s a hot line for fires and other emergencies."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "溪水變濁、漂來枝葉",
+   "title": "The stream turns muddy or carries leaves and branches",
+   "topic": null,
+   "lines": [
+    {
+     "en": "Go to high ground on either side of the stream right away. Don't follow the stream down.",
+     "basis": [
+      {
+       "src": "ardswc",
+       "quote": "Stream water turns turbid, water level rises or suddenly stops flowing, and abnormal sounds are heard."
+      },
+      {
+       "src": "ardswc",
+       "quote": "Evacuate towards high ground on both sides of the stream."
+      },
+      {
+       "src": "ardswc",
+       "quote": "avoid descending towards the stream channel!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "溺水者沒有呼吸",
+   "title": "A drowned person isn't breathing",
+   "topic": "drowning",
+   "lines": [
+    {
+     "en": "Call 119. Start CPR with chest compressions and rescue breaths.",
+     "basis": [
+      {
+       "src": "aha",
+       "quote": "Provide CPR with breaths and compressions to all people who have a cardiac arrest after drowning."
+      },
+      {
+       "src": "tfd-cpr",
+       "quote": "Call 119 to request EMS personnel."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "被離岸流帶走",
+   "title": "A rip current is carrying you out",
+   "topic": null,
+   "lines": [
+    {
+     "en": "Don't fight the current. Swim parallel to the shore.",
+     "basis": [
+      {
+       "src": "nws-rip",
+       "quote": "Do not fight the current."
+      },
+      {
+       "src": "nws-rip",
+       "quote": "Swim across the current in a direction parallel to/following the shoreline."
+      }
+     ]
+    },
+    {
+     "en": "If you can't get out of it, float. Face the shore, wave and shout.",
+     "basis": [
+      {
+       "src": "nws-rip",
+       "quote": "If you can't escape the current, try to float or calmly tread water."
+      },
+      {
+       "src": "nws-rip",
+       "quote": "face the shore, wave your arms and yell for help."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "when": "海邊強烈搖晃、海水急退",
+   "title": "On the coast: a strong earthquake, or the sea suddenly pulls back",
+   "topic": null,
+   "lines": [
+    {
+     "en": "Go to high ground or inland right away.",
+     "basis": [
+      {
+       "src": "cwa",
+       "quote": "if there are earthquake happened or quickly ebbed, the public should move to uphill place and inland."
+      },
+      {
+       "src": "nws-tsunami",
+       "quote": "move quickly off the beach to high ground or inland (away from the water)"
+      }
+     ]
+    },
+    {
+     "en": "Don't wait for a warning.",
+     "basis": [
+      {
+       "src": "nws-tsunami",
+       "quote": "Do not wait for an official tsunami warning or for instructions from local officials."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "bleeding",
+   "title": "Heavy bleeding",
+   "section": "戰時求生/大量出血",
+   "also": [],
+   "scenarios": [
+    "war"
+   ],
+   "lines": [
+    {
+     "en": "Call 119. Press firmly and steadily, right on the wound.",
+     "basis": [
+      {
+       "src": "rc-bleed",
+       "quote": "Apply steady, firm pressure directly over wound."
+      },
+      {
+       "src": "tfd-call",
+       "quote": "It’s a hot line for fires and other emergencies."
+      }
+     ]
+    },
+    {
+     "en": "Keep pressing until the bleeding stops, a tourniquet is on, or someone takes over.",
+     "basis": [
+      {
+       "src": "rc-bleed",
+       "quote": "Hold direct pressure until bleeding stops or a tourniquet is available."
+      },
+      {
+       "src": "rc-bleed",
+       "quote": "Another person relieves you"
+      }
+     ]
+    },
+    {
+     "en": "On an arm or leg, a tourniquet goes 5 to 8 cm above the bleeding point. Tighten it until the bleeding stops, and write down the time.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "Apply the tourniquet 5-8 cm above the bleeding point and record the time of application."
+      },
+      {
+       "src": "rc-tq",
+       "quote": "Keep twisting the rod until the bleeding stops, or until you can't twist it anymore."
+      }
+     ]
+    },
+    {
+     "en": "Official sources differ on when to use a tourniquet. Ask the 119 dispatcher.",
+     "differs": "止血帶什麼時候用",
+     "basis": []
+    },
+    {
+     "en": "Don't put a tourniquet on a joint or on the wound. Don't loosen it yourself.",
+     "basis": [
+      {
+       "src": "rc-tq",
+       "quote": "Avoid placing the tourniquet on top of the wound or on a joint."
+      },
+      {
+       "src": "rc-tq",
+       "quote": "don't loosen or remove it—this should only be done by a medical professional."
+      }
+     ]
+    },
+    {
+     "zh": "頭、頸、胸、腹不能用止血帶"
+    },
+    {
+     "en": "Don't pull out an object stuck in the wound. Press around it and pad it.",
+     "basis": [
+      {
+       "src": "rc-bleed",
+       "quote": "Do not attempt to remove it. Removing the object can make the bleeding much worse."
+      },
+      {
+       "src": "rc-bleed",
+       "quote": "Apply pressure around the object."
+      },
+      {
+       "src": "rc-bleed",
+       "quote": "Place several dressings around the object, then pack bulk dressings or roller bandages around it."
+      }
+     ]
+    },
+    {
+     "en": "Keep them warm, with something between them and the ground.",
+     "basis": [
+      {
+       "src": "ready",
+       "quote": "When people have serious injuries, it is very important to keep them warm."
+      },
+      {
+       "src": "ready",
+       "quote": "Cover the person you are helping up and if you can, put something between them and the ground."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hypothermia",
+   "title": "Hypothermia",
+   "section": "失溫/處置",
+   "also": [
+    "失溫/不要做"
+   ],
+   "scenarios": [
+    "mountain",
+    "river",
+    "coast"
+   ],
+   "lines": [
+    {
+     "en": "Keep them dry and out of the wind. Put something under them, and cover the head and neck.",
+     "basis": [
+      {
+       "src": "ysnp-survival",
+       "quote": "Stay dry and avoid wind and snow"
+      },
+      {
+       "src": "wms-cold",
+       "quote": "Insulate the patient from the ground (eg, with sleeping pads) to protect from conductive heat loss."
+      },
+      {
+       "src": "wms-cold",
+       "quote": "Minimize heat loss from the head and neck by covering these areas as effectively as possible."
+      }
+     ]
+    },
+    {
+     "en": "Take off wet clothes only once they are sheltered from the cold.",
+     "basis": [
+      {
+       "src": "wms-cold",
+       "quote": "Remove wet clothes, preferably by cutting them off, only when the patient has been protected from the cold"
+      }
+     ]
+    },
+    {
+     "en": "If they are alert, shivering and can swallow safely, give sweet or starchy food or drink.",
+     "basis": [
+      {
+       "src": "wms-cold",
+       "quote": "An alert patient who is shivering, and who is not at risk for aspiration"
+      },
+      {
+       "src": "wms-cold",
+       "quote": "high-carbohydrate liquids and/or food"
+      }
+     ]
+    },
+    {
+     "en": "No alcohol. Give drinks only to someone who is conscious.",
+     "basis": [
+      {
+       "src": "uscdc-cold",
+       "quote": "Do not give the victim alcoholic beverages."
+      },
+      {
+       "src": "uscdc-cold",
+       "quote": "Only give beverages to a conscious person."
+      }
+     ]
+    },
+    {
+     "en": "Let them rest for about 30 minutes before they stand up.",
+     "basis": [
+      {
+       "src": "wms-cold",
+       "quote": "This time period should last 30 min but will depend upon the situation."
+      },
+      {
+       "src": "wms-cold",
+       "quote": "After this period of observation, the alert patient may be allowed to stand."
+      }
+     ]
+    },
+    {
+     "en": "Warm the armpits, chest and back. Check the skin for burns every 20 to 30 minutes.",
+     "basis": [
+      {
+       "src": "wms-cold",
+       "quote": "Apply heat sources to the axillae, chest, and back."
+      },
+      {
+       "src": "wms-cold",
+       "quote": "Skin should be assessed every 20 to 30 min for excess reddening or other signs of impending thermal burns"
+      }
+     ]
+    },
+    {
+     "zh": "熱源放腋下、胸口與背部，隔一層布"
+    },
+    {
+     "en": "If the shivering stops or they are no longer alert, call 119. Keep them lying flat and handle them gently.",
+     "basis": [
+      {
+       "src": "aafp",
+       "quote": "Moderate: shivering slows or stops, not alert but conscious."
+      },
+      {
+       "src": "wms-cold",
+       "quote": "Handle a hypothermic patient gently and continue to keep the patient horizontal"
+      },
+      {
+       "src": "tfd-call",
+       "quote": "It’s a hot line for fires and other emergencies."
+      }
+     ]
+    },
+    {
+     "en": "If they seem lifeless, feel for a neck pulse for 1 minute. If there is none, start CPR with rescue breaths.",
+     "basis": [
+      {
+       "src": "wms-cold",
+       "quote": "Prior to starting CPR, feel for a carotid pulse for 1 min."
+      },
+      {
+       "src": "wms-cold",
+       "quote": "If a pulse is not palpated after 1 min, start CPR, including rescue breathing"
+      }
+     ]
+    },
+    {
+     "en": "Don't warm them with a hot shower or bath. Don't heat the arms and legs.",
+     "basis": [
+      {
+       "src": "wms-cold",
+       "quote": "A warm shower or bath should not be used for initial rewarming"
+      },
+      {
+       "src": "aafp",
+       "quote": "Afterdrop can be caused by … heat applied to extremities."
+      }
+     ]
+    },
+    {
+     "zh": "不要按摩或拉動四肢"
+    }
+   ]
+  },
+  {
+   "id": "snake",
+   "title": "Snake bite",
+   "section": "山區/毒蛇",
+   "also": [],
+   "scenarios": [
+    "mountain",
+    "river"
+   ],
+   "lines": [
+    {
+     "en": "Stay calm and move as little as you can.",
+     "basis": [
+      {
+       "src": "ysnp-accident",
+       "quote": "Stay calm and minimize your activity"
+      }
+     ]
+    },
+    {
+     "en": "Take off rings, bracelets and watches before the swelling starts.",
+     "basis": [
+      {
+       "src": "ysnp-accident",
+       "quote": "Remove your rings and bracelets"
+      },
+      {
+       "src": "uscdc-snake",
+       "quote": "Remove rings and watches before swelling starts."
+      }
+     ]
+    },
+    {
+     "en": "Remember what the snake looked like. Don't try to catch it.",
+     "basis": [
+      {
+       "src": "tcdc-snake",
+       "quote": "remember the characteristics of the biting snake"
+      },
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not pick up the snake or try to trap it."
+      }
+     ]
+    },
+    {
+     "en": "Keep the bite below the level of the heart, as Taiwan's CDC advises.",
+     "basis": [
+      {
+       "src": "tcdc-snake",
+       "quote": "keep the bite site below the level of the heart"
+      }
+     ]
+    },
+    {
+     "en": "Don't cut it, suck it or put ice on it. Don't use a tourniquet. Don't drink alcohol.",
+     "basis": [
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not slash the wound with a knife or cut it in any way."
+      },
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not try to suck out the venom."
+      },
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not apply ice or immerse the wound in water."
+      },
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not apply a tourniquet, electric shock, or folk therapies."
+      },
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not drink alcohol as a painkiller"
+      }
+     ]
+    },
+    {
+     "en": "Don't use herbal remedies.",
+     "basis": [
+      {
+       "src": "who-snake",
+       "quote": "Do not use scarification, tourniquets, traditional herbal remedies, Chinese snake bite pills,"
+      }
+     ]
+    },
+    {
+     "zh": "不擠壓、不敷草藥"
+    },
+    {
+     "en": "Official sources differ on whether to bandage the bite. They also differ on the position: the US CDC says neutral and comfortable. Ask the 119 dispatcher.",
+     "differs": "蛇咬包紮",
+     "basis": [
+      {
+       "src": "uscdc-snake",
+       "quote": "Lay or sit down with the bite in a neutral position of comfort."
+      },
+      {
+       "src": "tcdc-snake",
+       "quote": "apply a bandage or any flexible material such as clothing, towel and stocking over the bite site"
+      }
+     ]
+    },
+    {
+     "en": "Get to a hospital as soon as possible. Don't drive yourself.",
+     "basis": [
+      {
+       "src": "tcdc-snake",
+       "quote": "seek medical attention at a hospital as soon as possible"
+      },
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not drive yourself to the hospital because the snakebite can make you dizzy or pass out."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sting",
+   "title": "Bee, wasp and hornet stings",
+   "section": "山區/虎頭蜂",
+   "also": [],
+   "scenarios": [
+    "mountain"
+   ],
+   "lines": [
+    {
+     "en": "Don't hit out at them. Move away slowly.",
+     "basis": [
+      {
+       "src": "ysnp-accident",
+       "quote": "Move slowly, avoid striking the bees or quick movements."
+      }
+     ]
+    },
+    {
+     "en": "If several attack at once, run.",
+     "basis": [
+      {
+       "src": "uscdc-insect",
+       "quote": "If you are attacked by several stinging insects at once, run to get away from them."
+      }
+     ]
+    },
+    {
+     "zh": "被攻擊時用衣物護住頭部快跑，儘量往順風方向"
+    },
+    {
+     "en": "Wash the sting with soap and water, and put ice on it.",
+     "basis": [
+      {
+       "src": "uscdc-insect",
+       "quote": "Wash the site with soap and water."
+      },
+      {
+       "src": "uscdc-insect",
+       "quote": "Apply ice to reduce swelling."
+      }
+     ]
+    },
+    {
+     "en": "Trouble breathing: call 119. If there is an epinephrine auto-injector (EpiPen), use it right away.",
+     "basis": [
+      {
+       "src": "wms-allergy",
+       "quote": "The primary prehospital or field treatment for anaphylaxis is administration of intramuscular epinephrine."
+      },
+      {
+       "src": "rc-sting",
+       "quote": "If you are alone, assist with administering medication and then call 9-1-1 or the designated emergency number."
+      },
+      {
+       "src": "tfd-call",
+       "quote": "It’s a hot line for fires and other emergencies."
+      }
+     ]
+    },
+    {
+     "en": "Allergy tablets don't replace epinephrine.",
+     "basis": [
+      {
+       "src": "wms-allergy",
+       "quote": "Antihistamines, corticosteroids, and inhaled beta agonists are supplemental anaphylaxis treatments"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "altitude",
+   "title": "Altitude sickness",
+   "section": "山區/高山症",
+   "also": [],
+   "scenarios": [
+    "mountain"
+   ],
+   "lines": [
+    {
+     "en": "Headache, nausea or tiredness high up: don't climb any higher. If it gets worse, go down.",
+     "basis": [
+      {
+       "src": "uscdc-altitude",
+       "quote": "can remain safely at their current altitude and self-treat with non-opiate analgesics"
+      },
+      {
+       "src": "uscdc-altitude",
+       "quote": "If symptoms worsen while the traveler is at the same altitude and despite treatment, descent is mandatory."
+      }
+     ]
+    },
+    {
+     "en": "Unsteady walking or confusion: go down right away and call 119.",
+     "basis": [
+      {
+       "src": "uscdc-altitude",
+       "quote": "HACE presents with neurological findings, particularly altered mental status, ataxia"
+      },
+      {
+       "src": "uscdc-altitude",
+       "quote": "initiate descent for anyone suspected of having HACE"
+      },
+      {
+       "src": "tfd-call",
+       "quote": "It’s a hot line for fires and other emergencies."
+      }
+     ]
+    },
+    {
+     "en": "Out of breath even at rest: go down right away with as little effort as possible, and call 119.",
+     "basis": [
+      {
+       "src": "uscdc-altitude",
+       "quote": "HAPE progresses to dyspnea at rest and frank respiratory distress"
+      },
+      {
+       "src": "uscdc-altitude",
+       "quote": "In most circumstances, descent is urgent and mandatory."
+      },
+      {
+       "src": "uscdc-altitude",
+       "quote": "exert the patient as little as possible"
+      },
+      {
+       "src": "tfd-call",
+       "quote": "It’s a hot line for fires and other emergencies."
+      }
+     ]
+    },
+    {
+     "zh": "立刻下降至少 500 到 1,000 公尺並求救"
+    },
+    {
+     "en": "Oxygen and medicine help when you can't go down yet. They don't replace going down.",
+     "basis": [
+      {
+       "src": "uscdc-altitude",
+       "quote": "If immediate descent is not an option, the use of supplemental oxygen or a portable hyperbaric chamber is critical."
+      },
+      {
+       "src": "uscdc-altitude",
+       "quote": "nifedipine can be used as an adjunct to descent, oxygen, or portable hyperbaric oxygen therapy"
+      }
+     ]
+    },
+    {
+     "zh": "患者不可獨處"
+    }
+   ]
+  },
+  {
+   "id": "heat",
+   "title": "Heat stroke and heat exhaustion",
+   "section": "山區/熱傷害",
+   "also": [],
+   "scenarios": [
+    "mountain",
+    "coast"
+   ],
+   "lines": [
+    {
+     "en": "Very hot and confused, slurring words or passed out: this is heat stroke. Call 119.",
+     "basis": [
+      {
+       "src": "uscdc-heat",
+       "quote": "Confusion, altered mental status, slurred speech"
+      },
+      {
+       "src": "uscdc-heat",
+       "quote": "Loss of consciousness (coma)"
+      },
+      {
+       "src": "uscdc-heat",
+       "quote": "Very high body temperature"
+      },
+      {
+       "src": "uscdc-heat",
+       "quote": "Call 911 for emergency medical care."
+      },
+      {
+       "src": "tfd-call",
+       "quote": "It’s a hot line for fires and other emergencies."
+      }
+     ]
+    },
+    {
+     "en": "Move them to a cool, shaded place and take off outer clothes.",
+     "basis": [
+      {
+       "src": "uscdc-heat",
+       "quote": "Move the worker to a shaded, cool area and remove outer clothing."
+      }
+     ]
+    },
+    {
+     "en": "Cool them fast, in cold water if you can. If not, wet the skin, fan them, and put ice or cold wet cloths on the neck, armpits and groin.",
+     "basis": [
+      {
+       "src": "uscdc-heat",
+       "quote": "With a cold water or ice bath, if possible"
+      },
+      {
+       "src": "uscdc-heat",
+       "quote": "Circulate the air around the worker to speed cooling."
+      },
+      {
+       "src": "uscdc-heat",
+       "quote": "Place cold wet cloths or ice on the head, neck, armpits, and groin"
+      }
+     ]
+    },
+    {
+     "zh": "全身泡涼水、只露出頭最快"
+    },
+    {
+     "en": "With heat stroke, don't give anything to drink. If they are only overheated and fully awake, offer sips of water.",
+     "basis": [
+      {
+       "src": "nws-heat",
+       "quote": "Do NOT give fluids."
+      },
+      {
+       "src": "nws-heat",
+       "quote": "Offer sips of water."
+      }
+     ]
+    },
+    {
+     "zh": "不擦酒精，不吃退燒藥"
+    }
+   ]
+  },
+  {
+   "id": "drowning",
+   "title": "Drowning and CPR",
+   "section": "溪谷/溺水",
+   "also": [],
+   "scenarios": [
+    "river",
+    "coast"
+   ],
+   "lines": [
+    {
+     "en": "Don't go into the water after someone. Reach out with something long, or throw something that floats.",
+     "basis": [
+      {
+       "src": "wms-drown",
+       "quote": "Entering the water to perform a rescue should be attempted only by persons with specific training."
+      },
+      {
+       "src": "wms-drown",
+       "quote": "should only attempt rescues from a safe location by reaching with an arm or sturdy object."
+      },
+      {
+       "src": "nws-rip",
+       "quote": "throw the rip current victim something that floats"
+      }
+     ]
+    },
+    {
+     "en": "Not breathing normally: call 119 and start CPR right away, with rescue breaths as well as compressions.",
+     "basis": [
+      {
+       "src": "aha",
+       "quote": "Rescuers should immediately initiate CPR that includes rescue breathing in addition to chest compressions."
+      },
+      {
+       "src": "tfd-cpr",
+       "quote": "Call 119 to request EMS personnel."
+      }
+     ]
+    },
+    {
+     "en": "Adults: 30 compressions, then 2 breaths. Push at least 5 cm deep, 100 to 120 times a minute.",
+     "basis": [
+      {
+       "src": "tfd-cpr",
+       "quote": "The ratio of chest compressions to rescue breaths is 30 to 2."
+      },
+      {
+       "src": "tfd-cpr",
+       "quote": "at least 5cm (5cm for children and 4 cm for infants)"
+      },
+      {
+       "src": "tfd-cpr",
+       "quote": "at the speed of 100-120 compressions per minute."
+      }
+     ]
+    },
+    {
+     "en": "Official sources differ on whether to start with breaths or compressions. Follow the 119 dispatcher.",
+     "differs": "溺水 CPR 先吹氣或先按壓",
+     "basis": []
+    },
+    {
+     "en": "If you can't or don't want to give breaths, keep doing compressions until help arrives.",
+     "basis": [
+      {
+       "src": "aha",
+       "quote": "If a person is untrained, unwilling, or unable to give breaths, they can provide chest compressions only until help arrives."
+      }
+     ]
+    },
+    {
+     "en": "Get an AED if there is one, but don't wait for it.",
+     "basis": [
+      {
+       "src": "tfd-cpr",
+       "quote": "Get an AED (automated external defibrillator) if it is available on the spot."
+      },
+      {
+       "src": "aha",
+       "quote": "should not delay initiation of CPR."
+      }
+     ]
+    },
+    {
+     "en": "Don't push on the belly to get water out.",
+     "basis": [
+      {
+       "src": "wms-drown",
+       "quote": "Abdominal thrusts (formerly the “Heimlich maneuver”) are not recommended at any time in the treatment of drowning patients."
+      }
+     ]
+    },
+    {
+     "en": "Anyone who needed any resuscitation must go to a hospital.",
+     "basis": [
+      {
+       "src": "aha",
+       "quote": "should be transported to a hospital for evaluation, monitoring and treatment."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bite",
+   "title": "Animal bites and scratches",
+   "section": "山區/動物抓咬",
+   "also": [],
+   "scenarios": [
+    "mountain"
+   ],
+   "lines": [
+    {
+     "en": "Wash the wound right away with soap and plenty of clean water for 15 minutes.",
+     "basis": [
+      {
+       "src": "tcdc-bite",
+       "quote": "Immediately wash the wound with soap and an ample amount of clean water for 15 minutes"
+      }
+     ]
+    },
+    {
+     "en": "Then disinfect it with iodine or 70% alcohol.",
+     "basis": [
+      {
+       "src": "tcdc-bite",
+       "quote": "disinfect the wound with iodine or 70% alcohol."
+      }
+     ]
+    },
+    {
+     "en": "See a doctor quickly, at a hospital that has rabies vaccine.",
+     "basis": [
+      {
+       "src": "tcdc-bite",
+       "quote": "Seek prompt medical attention for proper evaluation and treatment"
+      },
+      {
+       "src": "tcdc-bite",
+       "quote": "healthcare facilities/public health centers that offer post-exposure rabies vaccination."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jellyfish",
+   "title": "Jellyfish stings",
+   "section": "海岸/水母",
+   "also": [],
+   "scenarios": [
+    "coast"
+   ],
+   "lines": [
+    {
+     "en": "Rinse the sting with seawater, not fresh water.",
+     "basis": [
+      {
+       "src": "nhs",
+       "quote": "rinse the affected area with seawater (not fresh water)"
+      }
+     ]
+    },
+    {
+     "en": "Don't touch the tentacles with bare hands.",
+     "basis": [
+      {
+       "src": "nhs",
+       "quote": "do not touch any tentacles or spines with your bare hands"
+      }
+     ]
+    },
+    {
+     "zh": "用鑷子夾掉觸手"
+    },
+    {
+     "en": "Soak it in hot water, about 45°C, for at least 30 minutes. Test the water first so it doesn't burn.",
+     "basis": [
+      {
+       "src": "healthdirect",
+       "quote": "put your affected limb in hot water (45ºC) for 20 minutes; make sure the hot water will not burn you"
+      },
+      {
+       "src": "nhs",
+       "quote": "soak the area in very warm water (as hot as can be tolerated) for at least 30 minutes"
+      }
+     ]
+    },
+    {
+     "en": "Don't pee on it.",
+     "basis": [
+      {
+       "src": "nhs",
+       "quote": "do not pee on the sting"
+      }
+     ]
+    },
+    {
+     "en": "Vinegar helps with some jellyfish and makes others worse. If you don't know which kind it was, don't use it.",
+     "differs": "水母用醋",
+     "basis": [
+      {
+       "src": "healthdirect",
+       "quote": "Do not put vinegar on the sting. It may increase the pain of bluebottle jellyfish stings."
+      },
+      {
+       "src": "healthdirect",
+       "quote": "vinegar deactivates the stinging cells"
+      }
+     ]
+    },
+    {
+     "zh": "不搓揉，不用清水、酒精或尿液沖"
+    },
+    {
+     "en": "Very bad sting, trouble breathing or passed out: call 119.",
+     "basis": [
+      {
+       "src": "healthdirect",
+       "quote": "If you get a bad sting, your heart may stop, causing death."
+      },
+      {
+       "src": "healthdirect",
+       "quote": "If the person is unconscious, do cardiopulmonary resuscitation (CPR)."
+      },
+      {
+       "src": "tfd-call",
+       "quote": "It’s a hot line for fires and other emergencies."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lightning",
+   "title": "Lightning",
+   "section": "避難/打雷",
+   "also": [],
+   "scenarios": [
+    "mountain",
+    "river",
+    "coast"
+   ],
+   "lines": [
+    {
+     "en": "Get into a building or a car. Nothing else is fully safe.",
+     "basis": [
+      {
+       "src": "nws-lightning",
+       "quote": "The only completely safe action is to get inside a safe building or vehicle."
+      }
+     ]
+    },
+    {
+     "en": "A tent doesn't protect you.",
+     "basis": [
+      {
+       "src": "nws-lightning",
+       "quote": "Remember, a tent offers NO protection from lighting."
+      }
+     ]
+    },
+    {
+     "en": "Leave hilltops and ridges. Stay away from tall, isolated trees.",
+     "basis": [
+      {
+       "src": "nws-lightning",
+       "quote": "Avoid open fields, the top of a hill or a ridge top."
+      },
+      {
+       "src": "nws-lightning",
+       "quote": "Stay away from tall, isolated trees or other tall objects."
+      }
+     ]
+    },
+    {
+     "en": "In a group, spread out about 7 metres apart. Don't lie flat.",
+     "basis": [
+      {
+       "src": "nws-backcountry",
+       "quote": "Spread out your group at 20 foot (7m) intervals."
+      },
+      {
+       "src": "nws-backcountry",
+       "quote": "Lying flat increases the risk of injury by ground current."
+      }
+     ]
+    },
+    {
+     "en": "Wait 30 minutes after the last thunder before you set out.",
+     "basis": [
+      {
+       "src": "nws-lightning",
+       "quote": "Wait 30 minutes after the last rumble of thunder"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

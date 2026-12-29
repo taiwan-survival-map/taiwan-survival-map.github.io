@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import { esc } from './util.js';
 
 // 贊助連結。只開新分頁到收款平台，付款全在平台完成，這個網站不碰卡號，也不記錄誰按過。
@@ -17,6 +18,6 @@ export function support(text = SUPPORT_URL) {
   } catch { return null; }
 }
 
-export const supportHtml = ({ link, name }) => `<p>全部功能都免費。覺得有幫助，可以贊助作者繼續維護這張地圖。</p>
-    <div class="row"><a class="btn main" id="support" href="${esc(link)}" target="_blank" rel="noopener noreferrer">贊助作者</a></div>
-    <p class="quiet">會開啟${name}的付款頁，這個網站不經手卡號。這是給作者個人的贊助，不是公益捐款，不能抵稅。</p>`;
+export const supportHtml = ({ link, name }) => `<p>${t('全部功能都免費。覺得有幫助，可以贊助作者繼續維護這張地圖。')}</p>
+    <div class="row"><a class="btn main" id="support" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${t('贊助作者')}</a></div>
+    <p class="quiet">${t('會開啟{name}的付款頁，這個網站不經手卡號。這是給作者個人的贊助，不是公益捐款，不能抵稅。', { name: t(name) })}</p>`;

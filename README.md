@@ -26,6 +26,7 @@ python 01_src/fetch_data.py          # 下載官方最新的收容處所、可�
 python 01_src/build_data.py          # 公開版。加 --all 會放進臺東、金門，只能自己用
 python 01_src/import_handbook.py 匯出檔.md  # 手冊改版時才需要
 python 01_src/build_handbook.py
+python 01_src/build_english.py       # 英文做法對照手冊，手冊改過的條目自動改顯示中文，結果在 02_data/english_check.json
 python 01_src/build_drills.py        # 演練題目對照手冊，對不上的自動下架，結果在 02_data/drill_check.json
 python 01_src/build_sw.py            # 一定要最後執行，離線版本號才會更新
 ```
@@ -42,7 +43,7 @@ python -m pytest -q tests && npm run test:e2e
 | 避難收容處所 | [內政部消防署](https://data.gov.tw/dataset/73242) | 政府資料開放授權條款-第1版 | 2025-12-16 |
 | 防空避難設施 | [內政部警政署](https://adr.npa.gov.tw/)，由 [kiang/npa.gov.tw](https://github.com/kiang/npa.gov.tw) 整理 | 20 個縣市在開放平臺有同類資料集；整理程式為 MIT | 2025-06-19；臺北市、彰化縣、嘉義市每月下載官方檔 |
 | 山區可通訊點 | [農業部林業及自然保育署](https://data.gov.tw/dataset/106640) | 政府資料開放授權條款-第1版 | 2026-12-02 |
-| 行政區界 | [內政部國土測繪中心](https://data.gov.tw/dataset/7441)，經 [taiwan-atlas](https://github.com/dkaoster/taiwan-atlas) 簡化 | 政府資料開放授權條款-第1版；taiwan-atlas 為 MIT | 2021-09-20 |
+| 行政區界和中英文地名 | [內政部國土測繪中心](https://data.gov.tw/dataset/7441)，經 [taiwan-atlas](https://github.com/dkaoster/taiwan-atlas) 簡化，只留鄉鎮界線和名稱 | 政府資料開放授權條款-第1版；taiwan-atlas 為 MIT | 2021-09-20 |
 | 線上底圖 | [國土測繪圖資服務雲](https://maps.nlsc.gov.tw/) EMAP5_OPENDATA，免申請 | 政府資料開放授權條款-第1版 | 即時 |
 
 臺東縣和金門縣的防空避難點還沒查到授權，放在 `02_data/held/`，`.gitignore` 擋著不進 repo，有測試檢查。
@@ -54,10 +55,17 @@ python -m pytest -q tests && npm run test:e2e
 
 備份檔用密碼加密（AES-GCM、PBKDF2-SHA256 60 萬次），忘記密碼就打不開。設定功能的規格在 `03_docs/spec_settings.md`。
 
+## 英文版
+- **介面文字：** 程式裡寫中文，英文對照在 `site/js/en.js`。新增或改中文時要一起改，有測試檢查缺漏。
+- **急救和避難做法：** 寫在 `02_data/english/advice.json`，每句都要有來源網址和原句，英文是我們寫的，不是官方翻譯。查不到依據的句子保留中文並標明。
+- **手冊改過以後：** 對應的英文會自動收起來，改顯示中文。看過新的中文、確認英文還成立，再跑 `python 01_src/build_english.py --reviewed`。
+- **還沒翻：** 完整手冊、演練題目、家庭卡內容和資料集說明。
+
 ## 演練
 題目在 `02_data/drills.json`，格式在 `01_src/drill_models.py`，規格在 `03_docs/spec_drill.md`。正確答案只能引用手冊原句；手冊「來源互相矛盾」多一個主題時，演練會先關閉，看過後把主題加進 `known_conflicts` 才會再開。
 
 ## 版本
+- v0.13（還沒上線）：英文版第一版。右上角「中文 / EN」切換，翻了按鈕、第一個動作、急救做法、避難點和報位置；報位置另外列出可以給人看或照念的中文。
 - 2026-12-29 v0.10：手機小工具。求救信號燈和指南針在「報位置」，雷雨計時在手冊「打雷」一節；工具一開始就能用，翻過的小卡只換指南針盤面。程式在 `site/kit/`，測試在 `tests/kit.test.mjs`。
 - 2026-12-29 v0.9：「我的」最後加「支持這張地圖」，連到方格子的贊助頁。網址在 `site/js/support.js`，留空就不顯示。
 - 2026-12-29 v0.8：第一個畫面加上 119 按鈕，按了叫出手機撥號畫面並切到「報位置」；矮螢幕的定位鍵不再被情境按鈕蓋住。

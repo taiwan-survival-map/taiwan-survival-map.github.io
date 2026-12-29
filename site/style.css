@@ -79,12 +79,12 @@ td:first-child{min-width:7em}
 .near b{overflow-wrap:anywhere}
 .near button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;min-height:60px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
 .near .dot{margin:0 6px}
-.near span:last-of-type{grid-column:3;grid-row:1/3;line-height:1.45}.near span:last-of-type::first-line{font-weight:700}.near .arrow{width:15px;height:15px;margin-right:4px;vertical-align:-2px;fill:currentColor}
+.near button>span{grid-column:3;grid-row:1/3;line-height:1.45}.near button>span::first-line{font-weight:700}.near .arrow{width:15px;height:15px;margin-right:4px;vertical-align:-2px;fill:currentColor}
 .num{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-size:14px;font-weight:700;font-style:normal}
 .leaflet-marker-icon.num{border:3px solid #fff;box-shadow:0 0 0 2px #141614,0 2px 6px #0006;font-size:15px}
 .keep{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;font-size:.875rem}.keep .btn{flex:none}
 .near small{grid-column:2;color:var(--soft);overflow-wrap:anywhere}
-.near span:last-of-type{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.near button>span{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .big{font-size:1.625rem;line-height:1.35;font-weight:700;font-variant-numeric:tabular-nums;margin:0 0 2px!important}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:var(--bg);text-decoration:none;color:var(--ink)}
 .btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
@@ -155,3 +155,24 @@ body:has(#print>*)>:not(#print){display:none!important}
 .paper{margin:0;padding:0;font-size:12.5pt;line-height:1.45;break-after:page}.paper:last-child{break-after:auto}
 .paper.tight{font-size:10.4pt;line-height:1.35}.paper.tight h3{margin:8px 0 2px}.paper.tight th,.paper.tight td{padding:3px 8px 3px 0}.paper.dense{font-size:11pt;line-height:1.4}.paper.dense h3{margin:7px 0 2px}.paper.dense th,.paper.dense td{padding:2px 8px 2px 0}.paper.dense li,.paper.dense p{margin:0 0 1px}.paper.roomy{font-size:14pt}
 .paper h3{break-after:avoid}.paper tr{break-inside:avoid}}
+
+/* ---------- 語言切換和英文版 ---------- */
+.top{display:flex;gap:8px}.top form{flex:1}#q{text-overflow:ellipsis}#q::placeholder{text-overflow:ellipsis}
+#lang{flex:none;display:flex;height:48px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:0 1px 5px #0003}
+#lang button{min-width:46px;padding:0 7px;border:0;background:none;font-size:.9375rem}
+#lang [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+#lang button:focus-visible{outline-offset:-4px}
+body.drilling #lang{display:none}
+#results .toen{border:0;padding:0;color:var(--shelter);font-weight:700}
+:lang(en){font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}:lang(zh-Hant){font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+.src{color:var(--soft);font-size:.8125rem}.src a{color:inherit}.first .src{display:block;margin-top:2px}
+.only{display:inline-block;color:var(--soft);font-size:.8125rem}
+.calls{padding-left:1.2em!important}
+.show{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:var(--fill)}#panel .show h3{margin-top:0}#panel .show p:last-child{margin-bottom:0}
+.say{font-size:1.25rem;line-height:1.5;font-weight:700}
+.phrases{list-style:none;padding:0!important}.phrases li{padding:8px 0;border-bottom:1px solid var(--line)}.phrases b{display:block;font-size:1.25rem}
+:root:lang(en) #scenarios button,:root:lang(en) #tabs button{padding:0 2px;font-size:.9375rem;letter-spacing:-.01em}
+:root:lang(en) .offline-base .leaflet-control-attribution::before{content:"Offline map, no roads. "}
+:root:lang(en) .leaflet-control-attribution{max-width:calc(100vw - 24px)}
+:root:lang(en) .area-label{line-height:14px}:root:lang(en) .area-label.county{display:block;min-height:0;border:0}
+@media (max-width:389px){:root:lang(en)[data-text=large] :is(#scenarios,#tabs) button{font-size:.75rem}}

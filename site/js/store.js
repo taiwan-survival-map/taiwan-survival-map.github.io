@@ -23,6 +23,7 @@ export function normalize(raw) {
     phone: text(raw.phone), contacts: list, note: text(raw.note),
     text_size: raw.text_size === 'large' ? 'large' : 'standard',
     last_backup_at: Number.isNaN(Date.parse(raw.last_backup_at ?? '')) ? null : raw.last_backup_at,
+    ...(raw.lang === 'en' ? { lang: 'en' } : {}), // 中文是預設，不另外存
   };
 }
 
@@ -70,7 +71,7 @@ export const setContact = (i, patch) => update((s) => ({
   contacts: Array.from({ length: Math.max(s.contacts.length, i + 1) }, (_, n) => ({ name: '', phone: '', ...s.contacts[n], ...(n === i ? patch : {}) })),
 }));
 export function clear() {
-  state = { ...empty(), scenario: state.scenario, text_size: state.text_size };
+  state = { ...empty(), scenario: state.scenario, text_size: state.text_size, ...(state.lang ? { lang: state.lang } : {}) };
   try { Object.keys(localStorage).filter((k) => k.startsWith(PREFIX)).forEach((k) => localStorage.removeItem(k)); } catch { /* 無痕模式沒有東西可刪 */ }
 }
 export const canSave = () => saved;
