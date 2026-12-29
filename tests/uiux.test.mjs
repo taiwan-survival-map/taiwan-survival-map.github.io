@@ -54,7 +54,7 @@ const ASK = [
   ['喝溪水', '處理', '煮沸'], ['溪水可以喝嗎', '處理', '煮沸'], ['海水突然退了', '海邊強烈搖晃、海水急退', '高處'], ['溪水變濁', '溪水變濁、漂來枝葉', '高處'], ['海水', '不能喝', ''],
   ['打雷', '打雷', '進建築或汽車'], ['被雷打', '打雷', '進建築或汽車', true], ['吃到毒菇', '食物：不採、不食', '儘快就醫'], ['有人被蛇咬', '蛇咬', '送醫'], ['瓦斯味', '出門前', '離開到戶外再打 119'],
   ['割傷', '大量出血', '打 119'], ['貓咬', '動物抓咬', '至少 15 分鐘'], ['海嘯警報', '海邊強烈搖晃、海水急退', '高處'],
-  ['中毒', '食物：不採、不食', '儘快就醫', true], ['火災', '走還是留', '立刻離開', true], ['地震', '海邊強烈搖晃、海水急退', '高處', true], ['沒有呼吸', '溺水者沒有呼吸', '打 119', true],
+  ['中毒', '食物：不採、不食', '儘快就醫', true], ['火災', '走還是留', '立刻離開', true], ['地震', '地震時在室內', '桌下'], ['沒有呼吸', '溺水者沒有呼吸', '打 119', true],
   ...['骨折', '燒燙傷', '觸電', '昏倒'].map((q) => [q, undefined, '', true]),
 ];
 test('常見說法先給對的做法；手冊沒有的，第一眼是可以直接撥的 119', async () => {
@@ -200,8 +200,8 @@ test('資料載入失敗時，119 還是按得到；演練中不會出現', asyn
   await ctx.close();
 });
 
-// 手冊沒有的急症和災害。前 33 個是 2026-12-30 用來找出問題的清單，後面是補的
-const NOT_IN_BOOK = '骨折 扭傷 脫臼 燒燙傷 燒傷 燙傷 燙到 觸電 電到 昏倒 暈倒 頭暈 火災 失火 起火 著火 噎到 哽塞 抽搐 癲癇 中風 心臟病 胸痛 過敏 氣喘 撞傷 車禍 墜落 摔倒 雷擊 心肺復甦 中毒 地震 '
+// 手冊沒有的急症和災害。地震已經補進手冊，拿掉。其他前 32 個是 2026-12-30 用來找出問題的清單，後面是補的
+const NOT_IN_BOOK = '骨折 扭傷 脫臼 燒燙傷 燒傷 燙傷 燙到 觸電 電到 昏倒 暈倒 頭暈 火災 失火 起火 著火 噎到 哽塞 抽搐 癲癇 中風 心臟病 胸痛 過敏 氣喘 撞傷 車禍 墜落 摔倒 雷擊 心肺復甦 中毒 '
   + '颱風 淹水 停電 水災 山崩 休克 窒息 嗆到 濃煙 低血糖 糖尿病 臨盆 羊水破了 失去意識 叫不醒 呼吸困難 喘不過氣 槍傷 刺傷 斷指 凍傷 瓦斯爆炸 一氧化碳中毒 喝到漂白水 喝農藥 吃錯藥 車子落水 被壓住 受困 電梯受困 跌倒 衣服著火 '
   + '燙傷喝水 被熱水燙到 觸電沒有呼吸 癲癇發抖 骨折流血 爆炸燒傷 燙傷怎麼辦 有人觸電 被電 有人被電 被電到 農藥 農藥中毒 殺蟲劑 老鼠藥 被農藥噴到';
 // 會被照著做而害人的內容：這些說法的畫面上不能出現
@@ -264,4 +264,49 @@ test('搜尋打開「第一個動作」時，那一列直接捲到眼前並標�
     assert.deepEqual(errors, []);
     await ctx.close();
   }
+});
+
+// 地震：[說法, 第一條的標題, 要有的字]
+const QUAKE = [['地震了怎麼辦', '地震時在室內', '不往外跑'], ['地震時在電梯', '地震時在電梯裡', '所有樓層'], ['開車遇到地震', '地震時在開車', '留在車內'], ['睡覺地震', '地震時在床上', '枕頭'], ['洗澡地震', '地震時在廁所或浴室', '壓低身體'],
+  ['地震要先關火嗎', '地震時在廚房', '不要衝去關火'], ['登山遇到地震', '地震時在山區', '落石'], ['海邊地震', '海邊強烈搖晃、海水急退', '高處'], ['地震在海邊', '海邊強烈搖晃、海水急退', '高處'], ['地震坐輪椅', '地震時坐輪椅', '鎖住輪子'], ['地震受困', '地震後被困住', '打 119'],
+  ['地震後', '地震停了以後', '走樓梯'], ['餘震', '地震時在室內', '桌下'], ['地震後流血', '大量出血', '壓住'], ['地震瓦斯味', '搖完之後', '不開也不關電器'], ['地震可以躲地下室嗎', '和空襲不一樣', '不往地下室跑'], ['國家級警報', '收到地震的國家級警報', '趴下']];
+test('地震：依人在哪裡給第一個動作；警報先讓人選；沒提到地震的不會跳出地震的做法', async () => {
+  const { ctx, page, errors } = await open();
+  for (const [q, title, has] of QUAKE) {
+    await page.fill('#q', q);
+    const got = await page.evaluate(() => { const b = document.querySelector('#results button'); return [b?.childNodes[0].textContent, b?.querySelector('small').textContent ?? '', !!document.querySelector('#results .none')]; });
+    assert.equal(got[0], title, q); assert.ok(got[1].includes(has), `${q}：${got[1]}`); assert.equal(got[2], false, q);
+  }
+  // 空襲往地下室、地震就地躲，做法相反：按送出停在清單，兩種都看得到
+  await page.fill('#q', '國家級警報'); await page.press('#q', 'Enter');
+  const both = await page.locator('#results').innerText(); assert.match(both, /地震的國家級警報[\s\S]*警報 1 長 2 短/); assert.ok(await page.locator('#results').isVisible());
+  for (const q of ['山區', '開車', '空襲警報', '地下室', '廁所', '廚房', '戶外']) {
+    await page.fill('#q', q);
+    const first = await page.evaluate(() => document.querySelector('#results button')?.childNodes[0].textContent ?? '');
+    assert.ok(!first.startsWith('地震') || first === '地震的第一個動作', `${q}：${first}`); // 內文碰到可以列，標題看得出是地震
+    if (!first.startsWith('地震')) continue;
+    await page.press('#q', 'Enter'); assert.ok(await page.locator('#results').isVisible(), `${q}：不直接打開`);
+  }
+  await page.fill('#q', '地震'); await page.press('#q', 'Enter'); await page.waitForSelector('#panel .found');
+  assert.match(await page.locator('#panel .found').innerText(), /地震時在室內[\s\S]*不往外跑/); assert.ok(await page.locator('#results').isHidden());
+  for (const q of ['地震骨折', '地震後昏倒', '地震燙傷']) { await page.fill('#q', q); assert.match(await page.locator('#results').innerText(), /手冊沒有/, q); }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('地震情境：地圖不開防空避難點，附近只列適用震災的收容處所，先寫還在搖不要跑去', async () => {
+  const { ctx, page, errors } = await open({ geo: TAIPEI });
+  await page.click('#scenarios [data-key=quake]'); await until(page, /地震：第一個動作[\s\S]*趴下/);
+  assert.match(await page.locator('#locate').innerText(), /搖完找收容所/);
+  assert.doesNotMatch((await page.locator('#panel .first').innerText()), /往地下室走|防空/);
+  await page.click('#locate'); await page.waitForSelector('.near button');
+  const text = await panel(page);
+  assert.match(text, /還在搖就地躲，不要跑去這些地方/); assert.doesNotMatch(text, /防空避難設施/);
+  const bad = await page.evaluate(async () => { const { db } = await import('/js/data.js'); return [...document.querySelectorAll('.near button')].map((b) => db.shelters.filter((r) => String(r[0]) === b.dataset.lat && String(r[1]) === b.dataset.lng)).filter((rs) => !rs.some((r) => r[6].includes('震災'))).length; });
+  assert.equal(bad, 0);
+  assert.equal(await page.locator('#l-airraid').isChecked().catch(() => false), false);
+  await page.click('#t-guide'); await page.click('[data-do=drill]'); await page.click('[data-act=safe]'); await page.waitForSelector('[data-scenario=war]');
+  assert.equal(await page.locator('[data-scenario=quake]').count(), 0); // 還沒有地震題
+  assert.deepEqual(errors, []);
+  await ctx.close();
 });

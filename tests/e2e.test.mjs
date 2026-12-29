@@ -14,9 +14,9 @@ before(async () => { browser = await launch(); site = await serve(); });
 after(async () => { await browser.close(); await site.stop(); });
 const panel = (page) => page.locator('#panel').innerText();
 
-test('四個情境都有第一個動作，而且沒有程式錯誤', async () => {
+test('五個情境都有第一個動作，而且沒有程式錯誤', async () => {
   const { ctx, page, errors } = await open(site.url);
-  for (const [name, text] of [['戰時', '進建築往地下室'], ['山區', '停下，不下切溪谷'], ['溪谷', '馬上往兩側高處走'], ['海岸', '不逆游']]) {
+  for (const [name, text] of [['戰時', '進建築往地下室'], ['地震', '抓住桌腳。不往外跑'], ['山區', '停下，不下切溪谷'], ['溪谷', '馬上往兩側高處走'], ['海岸', '不逆游']]) {
     await page.click(`#scenarios button:text-is("${name}")`);
     assert.match(await panel(page), new RegExp(text));
     assert.match(await panel(page), /沒有通讀全部原文/);

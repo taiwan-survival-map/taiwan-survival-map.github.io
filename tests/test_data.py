@@ -383,3 +383,16 @@ def test_tidy_lists_changes_spacing_only() -> None:
     text = "- 甲\n\n  續段\n- 乙\n\n一般段落\n- 丙"
     assert "".join(build_handbook.tidy_lists(text).split()) == "".join(text.split())
     assert build_handbook.to_html(text).count("<li>") == 3
+
+
+def test_quake_chapter_never_reuses_the_air_raid_action() -> None:
+    """空襲往地下室走，地震就地躲。兩邊的第一個動作不能混用，分歧要並列。"""
+    md = (ROOT / "02_data" / "snapshot" / "handbook.md").read_text(encoding="utf-8")
+    quake = md.split("\n## 地震\n", 1)[1].split("\n## ", 1)[0]
+    first = dict(load("handbook.json")["scenarios"]["quake"]["first"])
+    assert not [k for k, v in first.items() if "地下室" in v or "避難點" in v or "收容" in v]
+    assert "地震搖晃時就地躲，不往地下室跑" in quake
+    assert first["海邊強烈搖晃、海水急退"] == dict(load("handbook.json")["scenarios"]["coast"]["first"])["海邊強烈搖晃、海水急退"]
+    conflicts = quake.split("### 地震的官方說法不同", 1)[1].split("\n### ", 1)[0]
+    for topic in ("往外跑還是就地躲", "先開門", "先關火、關瓦斯", "能不能站在騎樓下", "停車後留不留在車內", "海邊先躲還是先跑"):
+        assert f"| {topic} |" in conflicts

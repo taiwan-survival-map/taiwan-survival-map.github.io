@@ -10,7 +10,7 @@ import { direction, distance, esc, formatDistance, nearest, norm, parseLatLng, t
 const { db } = data;
 const $ = (s) => document.querySelector(s);
 const panel = $('#panel');
-const LAYERS_BY_SCENARIO = { war: { airraid: true, shelter: false, signal: false }, mountain: { airraid: false, shelter: false, signal: true }, river: { airraid: false, shelter: true, signal: true }, coast: { airraid: false, shelter: true, signal: false } };
+const LAYERS_BY_SCENARIO = { war: { airraid: true, shelter: false, signal: false }, quake: { airraid: false, shelter: true, signal: false }, mountain: { airraid: false, shelter: false, signal: true }, river: { airraid: false, shelter: true, signal: true }, coast: { airraid: false, shelter: true, signal: false } };
 let here = null; // { lat, lng, accuracy, source, time }
 let tab = 'guide';
 let renderId = 0;
@@ -111,7 +111,7 @@ async function locateIfAllowed() {
   if (here) return;
   try { if ((await navigator.permissions.query({ name: 'geolocation' })).state === 'granted') locate(); } catch { /* 舊瀏覽器不能查，照樣可以自己按 */ }
 }
-const NEAREST = { war: '找最近避難點', mountain: '找最近通訊點', river: '找最近收容所', coast: '找最近收容所' };
+const NEAREST = { war: '找最近避難點', quake: '搖完找收容所', mountain: '找最近通訊點', river: '找最近收容所', coast: '找最近收容所' };
 function drawLocate() {
   $('#locate span').textContent = here?.source === 'gps' ? '' : NEAREST[store.get().scenario];
 }
@@ -157,7 +157,7 @@ function guide() {
   return `<div class="head"><h2>${s.label}：第一個動作</h2><button class="btn" type="button" data-size="${large ? 'standard' : 'large'}">${large ? '字縮小' : '字放大'}</button></div>
     ${urgent ? '<div class="row"><a class="btn sos" href="tel:119">打 119</a><button class="btn" type="button" data-do="report">報位置</button></div>' : ''}
     <ul class="first">${s.first.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul>
-    <p class="warn">每條後面的括號是來源，2026 年 12 月 29 日對照過原句，有 8 條當天讀不到原頁。沒有括號的是整理或補充，沒有單獨來源。沒有通讀全部原文，現場以 119 執勤員的指示為準。</p>
+    <p class="warn">每條後面的括號是來源，2026 年 12 月 29、30 日對照過原句，有 8 條當天讀不到原頁。沒有括號的是整理或補充，沒有單獨來源。沒有通讀全部原文，現場以 119 執勤員的指示為準。</p>
     <div class="row"><button class="btn" type="button" data-do="drill">演練：平時練習第一個動作</button></div>
     <h3>完整做法</h3>${pick(s.chapters)}<h3>查證與限制</h3>${pick(hb.reference)}`;
 }
@@ -179,6 +179,7 @@ function openRead(chapter, section) {
   return show('read');
 }
 
+const QUAKE = '<p class="warn">還在搖就地躲，不要跑去這些地方。搖完以後房子不能住再去，先確認有沒有開設。</p>';
 const FAR = '<p class="quiet">距離是直線，不是步行路程。山區不要為了抄近路離開步道。</p>';
 const arrow = (deg) => `<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${Math.round(deg)}deg)"><path d="M12 3l6 17-6-4-6 4z"/></svg>`;
 async function near() {
@@ -210,16 +211,18 @@ async function near() {
     if (unsure.length) lists.push('<p class="warn">上面這幾處只在 2025 年 6 月的舊資料裡，可能已經撤除。去之前先確認，不要當成第一選擇。</p>');
     if (missing && rows.length) lists.push('<p class="quiet">隔壁縣市的資料還沒下載，可能有更近的。</p>');
   };
-  const shelters = () => add('避難收容處所', 'shelter', nearest(db.shelters, lat, lng, 5, 50000), '50 公里內沒有收容處所。', ['river', 'coast'].includes(store.get().scenario));
+  // 地震只列官方註明適用震災的；其他情境照舊
+  const quake = store.get().scenario === 'quake';
+  const shelters = () => add(`避難收容處所${quake ? '（適用震災）' : ''}`, 'shelter', nearest(quake ? db.shelters.filter((r) => r[6].includes('震災')) : db.shelters, lat, lng, 5, 50000), '50 公里內沒有收容處所。', ['quake', 'river', 'coast'].includes(store.get().scenario));
   const signals = () => add('山區可通訊點', 'signal', nearest(db.signals, lat, lng, 5, 30000), db.signals.length ? '30 公里內沒有標示的可通訊點。' : '這一版還沒有可通訊點。出發前請先到<a href="https://data.gov.tw/dataset/106640" target="_blank" rel="noopener">林業保育署的開放資料</a>下載。', store.get().scenario === 'mountain');
-  const order = { war: [air, shelters], mountain: [signals, shelters], river: [shelters, signals], coast: [shelters] }[store.get().scenario];
+  const order = { war: [air, shelters], quake: [shelters], mountain: [signals, shelters], river: [shelters, signals], coast: [shelters] }[store.get().scenario];
   const id = renderId;
   for (const f of order) await f();
   if (id === renderId && numbered) {
     view.setNear(numbered.kind, numbered.rows);
     if (frameNext && here?.lat === lat) { frameNext = false; view.frame([lat, lng], numbered.rows.slice(0, 3)); }
   }
-  return `<h2>${esc(townName(lat, lng) || '選的位置')}附近</h2>${store.get().scenario === 'mountain' ? FAR : ''}${lists.join('')}${store.get().scenario === 'mountain' ? '' : FAR}`;
+  return `<h2>${esc(townName(lat, lng) || '選的位置')}附近</h2>${quake ? QUAKE : ''}${store.get().scenario === 'mountain' ? FAR : ''}${lists.join('')}${store.get().scenario === 'mountain' ? '' : FAR}`;
 }
 
 const KIT = '<h3>求救和認方向</h3><div class="row"><button class="btn" type="button" data-kit="lamp">求救信號燈</button><button class="btn" type="button" data-kit="compass">指南針</button></div>';

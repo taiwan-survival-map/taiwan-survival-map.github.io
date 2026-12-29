@@ -2,7 +2,7 @@
 // 每次寫入前都重新讀一次，兩個分頁才不會互相蓋掉。讀不出來的內容會另外留著，不會被空白覆蓋。
 export const PREFIX = 'survival-map.';
 const KEY = `${PREFIX}v2`, OLD = `${PREFIX}v1`, BROKEN = `${PREFIX}broken`;
-export const SCENARIOS = ['war', 'mountain', 'river', 'coast'];
+export const SCENARIOS = ['war', 'quake', 'mountain', 'river', 'coast'];
 export const CONTACTS = 3;
 
 const text = (v) => (typeof v === 'string' ? v : '');

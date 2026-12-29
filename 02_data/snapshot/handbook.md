@@ -344,6 +344,100 @@
 - **醋：** 不確定種類就不要用，僧帽水母不建議用醋。
 - **呼吸困難或休克：** 打 119。
 
+## 地震
+
+地震和空襲的做法相反的地方，看「和空襲不一樣」一節。這一章在 2026 年 12 月 30 日編寫，還沒有專業的人審過。
+
+### 地震的第一個動作
+
+濃縮自下面幾節，來源和細節看各節。
+
+| 狀況 | 第一個動作 |
+| --- | --- |
+| 地震時在室內 | 趴下，躲到堅固的桌下，護住頭頸，抓住桌腳。不往外跑 |
+| 收到地震的國家級警報 | 不用等搖晃，馬上就近趴下、掩護、穩住 |
+| 地震時在床上 | 留在床上，轉身趴下，用枕頭護住頭頸 |
+| 地震時在廁所或浴室 | 不急著出去。壓低身體，用臉盆或雙手護住頭頸 |
+| 地震時在廚房 | 順手關得到才關火。關不到就先躲，不要衝去關火 |
+| 地震時在電梯裡 | 壓低身體，按下所有樓層，一停就出去 |
+| 地震時在開車 | 減速，開警示燈，靠邊停在空曠處，留在車內。在海邊就下車往高處跑 |
+| 地震時在戶外 | 護住頭頸，遠離建築、招牌、電線桿和高架橋。不衝進室內 |
+| 地震時在山區 | 護住頭頸，離開崖邊、山坡和河邊，注意落石 |
+| 海邊強烈搖晃、海水急退 | 立刻往高處，不等警報 |
+| 地震時坐輪椅 | 鎖住輪子，坐著不離開，護住頭頸 |
+| 地震停了以後 | 先看有沒有人受傷，穿上鞋。房子受損就走樓梯離開 |
+| 地震後被困住 | 打 119 或傳訊息，規律敲管線或牆壁、吹哨子。遮住口鼻 |
+
+### 搖晃的時候
+
+- **室內：** 躲到桌下，玻璃桌除外，抓穩桌腳。附近沒有桌子，就離開玻璃窗、吊燈、櫥櫃和冰箱，壓低身體，用雙手護住頭頸（[消防署資料，氣象署刊登](https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html)）。不要慌張往室外跑（[氣象署](https://scweb.cwa.gov.tw/zh-tw/page/intro/11/)）。
+- **床上：** 留在床上，轉身趴下，用枕頭護住頭頸。慌亂起身可能更危險（[消防署資料，氣象署刊登](https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html)）。
+- **廁所或浴室：** 空間小又濕滑，不要急著離開。壓低身體，用臉盆或雙手護住頭頸（[消防署資料，氣象署刊登](https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html)）。不要為了躲廁所特地跑過去（[事實查核中心引述災防科技中心](https://tfc-taiwan.org.tw/?p=108668)）。
+- **廚房：** 人在爐火旁、順手關得到，就關火再躲。關不到就先躲，不要衝去關火。小心熱湯鍋（[消防署資料，氣象署刊登](https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html)）。
+- **已經在電梯裡：** 壓低身體，按下所有樓層的按鈕，在停下來的樓層走出去（[臺南市防災教學手冊](https://w3fs.tainan.gov.tw/001/Upload/192/attachment/20069/7646903/%E9%98%B2%E7%81%BD%E5%AE%A3%E5%B0%8E%E6%95%99%E5%AD%B8%E6%89%8B%E5%86%8A-%E5%9C%B0%E9%9C%87%E7%81%BD%E5%AE%B3%E9%98%B2%E6%95%91%281%29.pdf)、[民眾地震應變參考程序](https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/326/relfile/69028/63407/4fa3d109-a407-4a56-97f4-3550cff42eec.pdf)）。這兩份都沒有寫發布單位，中央機關的頁面沒有查到這一項。
+- **在電梯外面：** 絕對不要進電梯（[消防署資料，氣象署刊登](https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html)）。
+- **開車：** 減速，開警示燈，靠路邊空曠處停，避開建築、樹和高架橋下。留在車內，確認地震停了再走（[消防署資料，氣象署刊登](https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html)）。人在海邊是例外，靠邊停好就棄車，用跑的往高處（[氣象署](https://scweb.cwa.gov.tw/zh-tw/guidance/faqdetail/107)）。
+- **戶外：** 用隨身物品護住頭頸，不要往室內衝。遠離建築旁、樹下和高架橋下（[消防署資料，氣象署刊登](https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html)），也遠離電線桿和招牌（[全民安全指引](https://ws.moe.edu.tw/001/Upload/56/relfile/9870/102731/b642e914-71f7-479f-8fef-0b542d636baa.pdf)）。
+- **山區：** 遠離懸崖、峭壁和陡坡旁，避開土石崩落的地方（[國家地震工程研究中心](https://www.ncree.org/safehome/ncr06/pc3_2.htm)、[全民安全指引](https://ws.moe.edu.tw/001/Upload/56/relfile/9870/102731/b642e914-71f7-479f-8fef-0b542d636baa.pdf)）。在郊外也要遠離河邊，找空曠的地方（[氣象署](https://scweb.cwa.gov.tw/zh-tw/page/intro/11/)）。留意鬆動的石頭和樹（[美國地質調查所](https://www.usgs.gov/faqs/what-should-i-do-during-earthquake?page=1)）。
+- **海邊：** 感到強烈搖晃或看到海水倒退，不等警報，立刻上岸往高處或內陸跑。附近沒有高地，就上 3 樓以上的堅固建築（[氣象署](https://scweb.cwa.gov.tw/zh-tw/guidance/faqdetail/107)）。
+- **輪椅或病床：** 鎖住輪子，維持坐姿，護住頭頸，直到停止搖晃。不要在搖晃時離開輪椅或病床（[氣象署](https://edu.cwa.gov.tw/PopularScience/ec/ec_4.html)）。
+
+### 收到地震的國家級警報
+
+- **先看內容：** 訊息寫「慎防強烈搖晃，就近避難」（[氣象署](https://scweb.cwa.gov.tw/zh-tw/pws)），就是地震，照上一節躲。防空警報是另一種做法，看「和空襲不一樣」一節。
+- **時間很短：** 離震央較遠的地方，只有數秒到十數秒。離震央近的，收到時已經在搖了（[氣象署](https://scweb.cwa.gov.tw/zh-tw/pws/info_d/2)）。
+- **沒收到不代表沒事：** 系統自動計算，可能誤報或漏報（[氣象署](https://scweb.cwa.gov.tw/zh-tw/pws/info_d/2)）。感到搖晃就先躲。
+
+### 搖完之後
+
+1. **看人：** 先看有沒有人受傷，需要就急救（[氣象署](https://scweb.cwa.gov.tw/zh-tw/page/intro/11/)）。
+2. **穿鞋：** 穿上厚底鞋或皮鞋，防碎玻璃（[氣象署](https://scweb.cwa.gov.tw/zh-tw/page/intro/11/)、[民眾地震應變參考程序](https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/326/relfile/69028/63407/4fa3d109-a407-4a56-97f4-3550cff42eec.pdf)）。
+3. **聞到瓦斯味：** 不點火，不開也不關電器。關掉瓦斯開關，輕輕推開門窗，離開到戶外再打 119（[消防署](https://www.nfa.gov.tw/cht/index.php?code=list&flag=detail&ids=1468&article_id=20171)、[臺南市消防局](https://119.tainan.gov.tw/News_Content.aspx?n=25533&s=8693793)）。
+4. **起火：** 立刻離開，再打 119。
+5. **看房子：** 牆壁有裂痕、水泥掉落，或地震非常大、預期有餘震，可以到戶外空曠處暫避（[事實查核中心引述消防署](https://tfc-taiwan.org.tw/?p=108668)）。房子受損就儘速離開，走樓梯，不搭電梯（[氣象署](https://scweb.cwa.gov.tw/zh-tw/page/intro/11/)）。
+6. **餘震：** 大地震後 3 到 6 個月內都可能常有餘震（[災防科技中心](https://ncdr.nat.gov.tw/podcast2023/page_view_11.html)）。再搖就再躲一次。
+7. **海邊和港口：** 離開，防海嘯（[氣象署](https://scweb.cwa.gov.tw/zh-tw/page/intro/11/)）。警報解除才回去（[氣象署](https://scweb.cwa.gov.tw/zh-TW/Guidance/protection/226)）。
+8. **人在山上：** 確認自己安全後，儘速下山（[台灣英文新聞引述林業保育署](https://www.taiwannews.com.tw/zh/news/5136658)）。還沒上山的就取消。
+
+### 地震後被困住
+
+- **求救：** 能用手機就打 119 或傳訊息。敲管線或牆壁、吹哨子，代替一直喊叫（[美國 Ready.gov](https://www.ready.gov/earthquakes)）。聲音要規律（[民眾地震應變參考程序](https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/326/relfile/69028/63407/4fa3d109-a407-4a56-97f4-3550cff42eec.pdf)）。
+- **灰塵多：** 遮住口鼻（[美國 Ready.gov](https://www.ready.gov/earthquakes)）。
+- **不要點火：** 附近可能有瓦斯漏氣。
+
+### 和空襲不一樣
+
+- **地下室：** 空襲要進建築往地下室走。地震搖晃時就地躲，不往地下室跑。
+- **防空避難點：** 是空襲用的，地震時不要跑過去。
+- **避難收容處所：** 搖晃時也不要跑過去。搖完以後房子不能住，再看要不要去（[事實查核中心引述消防署](https://tfc-taiwan.org.tw/?p=108668)），去之前先確認有沒有開設（[臺南市防災教學手冊](https://w3fs.tainan.gov.tw/001/Upload/192/attachment/20069/7646903/%E9%98%B2%E7%81%BD%E5%AE%A3%E5%B0%8E%E6%95%99%E5%AD%B8%E6%89%8B%E5%86%8A-%E5%9C%B0%E9%9C%87%E7%81%BD%E5%AE%B3%E9%98%B2%E6%95%91%281%29.pdf)）。
+
+### 地震前先做
+
+- **固定家具：** 高處的東西綁牢，重物不放高架，笨重家具拴牢（[氣象署](https://scweb.cwa.gov.tw/zh-tw/page/intro/11/)）。床頭不要靠近書櫃（[事實查核中心引述災防科技中心](https://tfc-taiwan.org.tw/?p=108668)）。
+- **找好躲的地方：** 每個房間先看好躲哪裡，全家一起練趴下、掩護、穩住（[氣象署](https://edu.cwa.gov.tw/PopularScience/ec/ec_4.html)）。
+- **會關開關：** 知道瓦斯、自來水和電源怎麼關（[氣象署](https://scweb.cwa.gov.tw/zh-tw/page/intro/11/)）。
+- **備好東西：** 救急箱和滅火器放哪裡，全家都要知道（[氣象署](https://scweb.cwa.gov.tw/zh-tw/page/intro/11/)）。避難包見「戰時求生」的「平時先做」，會合點和 1991 見「和家人失散」。
+
+### 地震的官方說法不同
+
+最後一句是本手冊在 2026 年 12 月 30 日決定的寫法。
+
+| 主題 | 分歧與本手冊的取捨 |
+| --- | --- |
+| 往外跑還是就地躲 | 氣象署「[地震百問](https://scweb.cwa.gov.tw/zh-tw/guidance/faqdetail/110)」第 96 題寫先熄火、關電源，再跑到室外空曠處，跑不出去才躲。氣象署「[地震防護](https://scweb.cwa.gov.tw/zh-tw/page/intro/11/)」頁和[消防署資料](https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html)寫不要往外跑，就地躲。[災防科技中心](https://tfc-taiwan.org.tw/?p=108668)說人在一樓、能很快出去的可以往外跑，臺北市消防局說往外跑是錯的。本手冊寫就地躲。 |
+| 先開門 | [民眾地震應變參考程序](https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/326/relfile/69028/63407/4fa3d109-a407-4a56-97f4-3550cff42eec.pdf)寫打開出口的門，避免門框變形。[災防科技中心](https://tfc-taiwan.org.tw/?p=108668)說先去開門是過時的觀念，[學校地震避難程序](https://www.hs.ntnu.edu.tw/static/webroot/G162269152981136/application/NW169863048480206.pdf)也寫不用特別去開門。本手冊不寫開門。 |
+| 先關火、關瓦斯 | [地震百問](https://scweb.cwa.gov.tw/zh-tw/guidance/faqdetail/110)寫立即熄滅火源。[消防署資料](https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html)寫順手關得到才關。本手冊採後者。 |
+| 能不能站在騎樓下 | 氣象署「[地震防護](https://scweb.cwa.gov.tw/zh-tw/page/intro/11/)」頁寫站在空曠處或騎樓下。[消防署資料](https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html)寫遠離建築旁。[臺北市消防局](https://tfc-taiwan.org.tw/?p=108668)說已經在騎樓的人找樑柱躲，不要再往外跑，不在建築範圍內的人不要跑進去。本手冊寫遠離建築，沒有單獨寫騎樓。 |
+| 停車後留不留在車內 | [消防署資料](https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html)、[氣象署](https://scweb.cwa.gov.tw/zh-tw/page/intro/11/)和[美國地質調查所](https://www.usgs.gov/faqs/what-should-i-do-during-earthquake?page=1)寫留在車內。[民眾地震應變參考程序](https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/326/relfile/69028/63407/4fa3d109-a407-4a56-97f4-3550cff42eec.pdf)寫熄火後人在車旁。本手冊寫留在車內，海邊例外。 |
+| 海邊先躲還是先跑 | [氣象署](https://scweb.cwa.gov.tw/zh-tw/guidance/faqdetail/107)寫感受到地震立刻上岸往高處。[美國疾管中心](https://cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html)寫先趴下掩護，搖完再往高處。本手冊寫立刻往高處，和「海嘯」一節相同。 |
+
+### 地震一章沒有查到的
+
+- **電梯裡：** 沒有查到消防署或內政部寫人已經在電梯裡該怎麼做。
+- **山區：** 只查到遠離懸崖、陡坡和崩落處這類短句，沒有針對登山者的完整官方做法。
+- **防空避難點：** 沒有查到官方說明地震時能不能去，「不要跑過去」是依就地躲的原則整理的。
+- **讀不到的頁面：** 消防防災館的闢謠專區打不開，開門和關瓦斯的說法改用事實查核中心 2020 年的引述。
+
 ## 戰時求生
 
 這一章只談平民自保。官方指引要求就近避難，沒有建議往山區躲。山上缺水、失溫與失聯的風險仍在，救援也可能更慢，所以野外是不得已的選項。
