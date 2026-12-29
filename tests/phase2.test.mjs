@@ -1,6 +1,6 @@
 // 第 2 期：紙本家庭卡、字體大小、無障礙、下載量。會把結果寫到 02_data。
 import assert from 'node:assert/strict';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import test, { after, before } from 'node:test';
 import { gzipSync } from 'node:zlib';
@@ -128,7 +128,16 @@ test('無障礙：每個畫面都沒有 axe 嚴重問題（淺色、深色、大
     }
     await page.click('#t-near'); await page.locator('.near button').first().click(); await page.waitForTimeout(200); await check('detail');
     await page.click('#layers'); await page.fill('#q', '公所'); await check('search'); await page.fill('#q', '');
-    await openCard(page); await check('card');
+    await openCard(page); await check('card'); await page.click('#card-close');
+    await page.click('#t-guide'); await page.click('[data-do=drill]'); await page.waitForSelector('#drill h2'); await check('演練說明');
+    await page.click('[data-act=safe]'); await check('演練情境');
+    await page.click('[data-scenario=war]'); await page.fill('#drill-q', '臺北市大安區'); await check('演練地點');
+    await page.locator('#drill-towns button').first().click();
+    for (const n of [1, 2, 3]) {
+      await page.waitForSelector('[data-option]'); await check(`演練第 ${n} 題`);
+      await page.locator('[data-option]').first().click(); await check(`演練第 ${n} 題回饋`); await page.click('[data-act=next]');
+    }
+    await check('演練結束');
     await ctx.close();
   }
   const serious = found.filter((v) => ['serious', 'critical'].includes(v.impact));
@@ -141,7 +150,12 @@ test('首次下載量不超過 500 KB（gzip 估算，不含底圖）', async ()
   const files = JSON.parse(sw.match(/const FILES = (\[.*?\]);/)[1]).map((f) => (f === './' ? 'index.html' : f));
   let bytes = gzipSync(sw).length;
   for (const f of files) bytes += gzipSync(await readFile(`${SITE}/${f}`)).length;
+  assert.ok(!files.some((f) => f.includes('drill/')), '演練檔案不能放進首次下載');
+  let extra = 0;
+  for (const f of await readdir(`${SITE}/drill`)) extra += gzipSync(await readFile(`${SITE}/drill/${f}`)).length;
+  const drillKb = Math.ceil(extra / 1024);
   const kb = Math.round(bytes / 1024);
-  await save('download_size.json', { 檔案數: files.length, gzip_KB: kb, 上限_KB: 500 });
+  await save('download_size.json', { 檔案數: files.length, gzip_KB: kb, 上限_KB: 500, 演練另計_KB: drillKb, 演練上限_KB: 30 });
+  assert.ok(drillKb <= 30, `演練 ${drillKb} KB`);
   assert.ok(kb <= 500, `${kb} KB`);
 });

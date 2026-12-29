@@ -1,9 +1,10 @@
 {
  "說明": "由 tests/phase2.test.mjs 產生",
  "工具": "axe-core 4.14.1",
- "畫面數": 21,
+ "畫面數": 51,
  "嚴重問題": 0,
  "其他問題": [
-  "region"
+  "region",
+  "landmark-one-main"
  ]
 }

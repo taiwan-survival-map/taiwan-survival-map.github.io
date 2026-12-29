@@ -15,7 +15,7 @@ SITE = ROOT / "site"
 def main() -> None:
     files = sorted(
         p for p in SITE.rglob("*")
-        if p.is_file() and p.name not in {"sw.js", ".nojekyll"} and "airraid" not in p.relative_to(SITE).parts and not p.name.endswith("LICENSE.txt")
+        if p.is_file() and p.name not in {"sw.js", ".nojekyll"} and not {"airraid", "drill"} & set(p.relative_to(SITE).parts) and not p.name.endswith("LICENSE.txt")
     )
     digest = hashlib.sha256()
     for p in files:

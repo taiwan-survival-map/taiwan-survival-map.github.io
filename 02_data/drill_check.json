@@ -1,0 +1,19 @@
+{
+ "說明": "由 01_src/build_drills.py 產生",
+ "手冊版本": "75a194e7ac1d",
+ "題目數": 10,
+ "上架": [
+  "war-01",
+  "war-02",
+  "war-03",
+  "mountain-01",
+  "mountain-02",
+  "mountain-03",
+  "river-01",
+  "river-02",
+  "coast-01",
+  "coast-02"
+ ],
+ "下架": {},
+ "沒歸類的分歧主題": []
+}

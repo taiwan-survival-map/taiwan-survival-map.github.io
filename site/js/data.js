@@ -64,7 +64,7 @@ export async function keepCounty(code) {
   db.air.set(code, await res.json());
 }
 export async function dropKept() {
-  if ('caches' in window) await Promise.all([COUNTY_CACHE, 'survival-tiles'].map((n) => caches.delete(n)));
+  if ('caches' in window) await Promise.all([COUNTY_CACHE, 'survival-tiles', 'survival-drill'].map((n) => caches.delete(n)));
 }
 // 全部清除：連離線網頁也拿掉，下次連上網會重新存
 export async function dropAll() {

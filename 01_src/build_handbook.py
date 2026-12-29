@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -38,6 +39,11 @@ def to_html(md: str) -> str:
     return html.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
 
 
+def version(text: str) -> str:
+    """手冊版本碼。演練題庫帶同一個碼，兩邊不同就不出題。"""
+    return hashlib.sha256(text.encode()).hexdigest()[:12]
+
+
 def table_rows(md: str) -> list[list[str]]:
     rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in md.splitlines() if line.startswith("|")]
     return rows[2:]
@@ -67,7 +73,7 @@ def build(text: str) -> dict[str, Any]:
             raise ValueError(f"手冊找不到：{'、'.join(lost)}")
         scenarios[key] = {"label": cfg["label"], "first": [[w, rows[w]] for w in wanted],
                           "chapters": [chapters[c]["id"] for c in cfg["chapters"]]}
-    return {"intro": intro, "scenarios": scenarios, "chapters": list(chapters.values()),
+    return {"version": version(text), "intro": intro, "scenarios": scenarios, "chapters": list(chapters.values()),
             "reference": [chapters[c]["id"] for c in REFERENCE]}
 
 

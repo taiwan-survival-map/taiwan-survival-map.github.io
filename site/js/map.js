@@ -130,6 +130,25 @@ export function setMine(places) {
   places.forEach((p, i) => p && L.marker([p.lat, p.lng], { zIndexOffset: 900, title: `會合點 ${i + 1} ${p.name}`, icon: L.divIcon({ className: 'meet', html: String(i + 1), iconSize: [30, 30] }) })
     .on('click', () => onPick('meet', [p.lat, p.lng, p.name, i])).addTo(mine));
 }
+// 演練用：收起真實點位和家人會合點，只畫假設的位置；結束時還原成原本的樣子
+export function stage() {
+  const saved = { ...on }, center = map.getCenter(), zoom = map.getZoom(), own = L.layerGroup().addTo(map);
+  const real = [mine, here, ring, picked].filter((x) => x && map.hasLayer(x));
+  real.forEach((x) => x.remove());
+  setLayers({ airraid: false, shelter: false, signal: false });
+  const pin = (lat, lng, text, title) => L.marker([lat, lng], { interactive: false, keyboard: false, title, icon: L.divIcon({ className: 'drill-pin', html: text, iconSize: [30, 30] }) }).addTo(own);
+  return {
+    show(spot) {
+      own.clearLayers();
+      refresh();
+      if (!spot) return;
+      pin(spot.lat, spot.lng, '', '假設你在這裡');
+      pin(spot.to[0], spot.to[1], 'A', 'A 點');
+      map.fitBounds([[spot.lat, spot.lng], [spot.to[0], spot.to[1]]], { paddingTopLeft: [40, 110], paddingBottomRight: [40, 40], maxZoom: 17, animate: false });
+    },
+    end() { own.remove(); real.forEach((x) => x.addTo(map)); map.setView(center, zoom, { animate: false }); setLayers(saved); },
+  };
+}
 let picked;
 export function mark(lat, lng) {
   picked?.remove(); picked = null;

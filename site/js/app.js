@@ -13,6 +13,8 @@ const LAYERS_BY_SCENARIO = { war: { airraid: true, shelter: false, signal: false
 let here = null; // { lat, lng, accuracy, source, time }
 let tab = 'guide';
 let renderId = 0;
+let drill = null; // 演練程式，按了才載入
+let urgent = false; // 從演練按「真的出事」回來
 
 /* ---------- 共用 ---------- */
 const townName = (lat, lng) => { const t = data.townAt(lat, lng); return t ? t.county + t.name : ''; };
@@ -96,8 +98,10 @@ function guide() {
   const pick = (ids) => ids.map((id) => chapterHtml(hb.chapters.find((c) => c.id === id))).join('');
   const large = store.get().text_size === 'large';
   return `<div class="head"><h2>${s.label}：第一個動作</h2><button class="btn" type="button" data-size="${large ? 'standard' : 'large'}">${large ? '字縮小' : '字放大'}</button></div>
+    ${urgent ? '<div class="row"><a class="btn sos" href="tel:119">打 119</a><button class="btn" type="button" data-do="report">報位置</button></div>' : ''}
     <ul class="first">${s.first.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul>
     <p class="warn">每條後面的括號是來源，2026 年 12 月 29 日對照過原句，有 8 條當天讀不到原頁。沒有括號的是整理或補充，沒有單獨來源。沒有通讀全部原文，現場以 119 執勤員的指示為準。</p>
+    <div class="row"><button class="btn" type="button" data-do="drill">演練：平時練習第一個動作</button></div>
     <h3>完整做法</h3>${pick(s.chapters)}<h3>查證與限制</h3>${pick(hb.reference)}`;
 }
 
@@ -147,6 +151,31 @@ function report() {
     <h3>接著說</h3><ul><li>步道名稱、里程，或路標上的文字</li><li>人數、傷勢，和有沒有失溫</li><li>手機剩多少電，下次什麼時候開機</li></ul>`;
 }
 
+/* ---------- 演練 ---------- */
+let drillTry = 0;
+async function startDrill(b) {
+  b.disabled = true;
+  try {
+    // 網址加次數：有些瀏覽器會記住上一次載入失敗
+    drill ??= await import(`../drill/drill.js${drillTry ? `?${drillTry}` : ''}`);
+    await drill.open({ view, data, db, scenarios: db.handbook.scenarios, version: db.handbook.version, onExit: endDrill });
+  } catch { drillTry++; notice('演練沒有載入。連上網路再試一次。'); } finally { b.disabled = false; }
+}
+function endDrill(reason, target) {
+  view.setMine(store.get().places);
+  urgent = reason === 'real';
+  if (reason === 'real') { snap('full'); show('guide'); $('#panel').focus(); return; }
+  if (reason === 'timeout') notice('離開超過 5 分鐘，已結束演練。現在是真實地圖。');
+  if (reason !== 'chapter') { show('guide'); return; }
+  setScenario(target.scenario); snap('full'); show('guide').then(() => {
+    const chapter = db.handbook.chapters.find((c) => c.title === target.chapter);
+    const box = [...panel.querySelectorAll('details')].find((d) => d.querySelector('summary').textContent === chapter?.title);
+    if (!box) return;
+    box.open = true;
+    ([...box.querySelectorAll('h3')].find((h) => h.textContent === target.section) || box).scrollIntoView();
+  });
+}
+
 function reportText() {
   const t = toTWD97(here.lat, here.lng);
   return `我在 ${townName(here.lat, here.lng)}，北緯 ${here.lat.toFixed(5)}、東經 ${here.lng.toFixed(5)}，TWD97（${t.zone} 分帶）X ${t.x} Y ${t.y}${here.accuracy ? `，誤差約 ${Math.round(here.accuracy)} 公尺` : ''}，${here.time.toLocaleString('zh-TW', { hour12: false })} 取得。`;
@@ -176,6 +205,7 @@ async function render(mode) {
 }
 function show(name) {
   if (tab === 'mine' && name !== 'mine') mine.leave();
+  if (name !== 'guide') urgent = false;
   tab = name;
   document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.id === `t-${name}`)));
   panel.setAttribute('aria-labelledby', `t-${name}`);
@@ -200,6 +230,8 @@ async function onPanelClick(e) {
     store.set({ text_size: b.dataset.size }); applySize();
     if (tab === 'guide') { await render(); panel.querySelector('[data-size]').focus(); }
   } else if (b.dataset.do === 'locate') locate();
+  else if (b.dataset.do === 'drill') startDrill(b);
+  else if (b.dataset.do === 'report') show('report');
   else if (b.dataset.do === 'back') { view.mark(); show(detail.back); }
   else if (b.dataset.do === 'meet') { mine.addPlace(detail.r[0], detail.r[1], describe(detail.kind, detail.r).name); b.disabled = true; }
   else if (b.dataset.do === 'copy') {
@@ -288,7 +320,7 @@ async function start() {
   }
   if (!db.handbook.scenarios[s.scenario]) store.set({ scenario: 'war' });
   $('#scenarios').innerHTML = Object.entries(db.handbook.scenarios).map(([k, v]) => `<button type="button" data-key="${k}">${v.label}</button>`).join('');
-  view.init($('#map'), { onPick: openPoint, onNotice: (t) => { if (t) notice(t); }, onTap: (lat, lng) => { $('#results').hidden = true; if (tab === 'guide' || tab === 'detail') tab = 'near'; view.mark(); setHere(lat, lng, 'tap', 0, false); show(tab); } });
+  view.init($('#map'), { onPick: openPoint, onNotice: (t) => { if (t) notice(t); }, onTap: (lat, lng) => { if (drill?.active()) return drill.tap(lat, lng); $('#results').hidden = true; if (tab === 'guide' || tab === 'detail') tab = 'near'; view.mark(); setHere(lat, lng, 'tap', 0, false); show(tab); } });
   mine.init({ notice, townName, getHere: () => here, showPlaces: () => view.setMine(store.get().places), redraw: (mode) => (tab === 'mine' ? render(mode) : undefined) });
   card.init();
   view.setMine(store.get().places);
@@ -307,7 +339,7 @@ async function start() {
   panel.addEventListener('change', (e) => { if (tab === 'mine') mine.onChange(e.target); });
   addEventListener('storage', (e) => {
     if (e.key && !e.key.startsWith(store.PREFIX)) return;
-    store.load(); view.setMine(store.get().places); applySize(); // 另一個分頁改過約定
+    store.load(); if (!drill?.active()) view.setMine(store.get().places); applySize(); // 另一個分頁改過約定
     if (tab === 'mine') render(document.activeElement.matches('input, textarea') ? undefined : 'reset');
   });
   $('#locate').addEventListener('click', locate);
