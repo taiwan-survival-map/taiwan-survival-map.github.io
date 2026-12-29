@@ -1,6 +1,7 @@
 """從官方開放資料下載最新的收容處所和山區可通訊點，成功才覆蓋舊資料。
 
-用法：python 01_src/fetch_data.py
+用法：python 01_src/fetch_data.py            下載並更新
+      python 01_src/fetch_data.py --check    只看上次更新有沒有失敗或筆數大幅變動
 防空避難設施沒有全國單一的下載檔：讀過格式的縣市換成警察局的新檔，其他沿用 2025-06-19 的整理。
 """
 from __future__ import annotations
@@ -18,7 +19,7 @@ from typing import Awaitable, Callable
 import httpx
 
 from normalize import html_fields
-from snapshot import save_airraid_county, save_shelters, save_signals
+from snapshot import SNAP, count_rows, log_update, save_airraid_county, save_second_list, save_shelters, save_signals
 
 SHELTER_URL = (
     "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/"
@@ -30,6 +31,13 @@ AIRRAID_URLS: dict[str, str] = {
     "臺北市": "https://data.taipei/api/dataset/70a6216e-3730-4d1d-b334-62fca2dd71cd/resource/3bd658e7-8e8a-446b-8df5-89b2b896ff97/download",
     "嘉義市": "https://data.chiayi.gov.tw/opendata/api/getResource?oid=9add82b7-bf09-42bb-88f7-5d63e0fd9c99&rid=c831e197-2884-4c32-bbcd-6bccae360727",
     "彰化縣": "https://www.chpb.gov.tw/opendata/8sGgzAHD40Kr1kYg7GSSAw/csv",
+}
+# 同一個警察局的第二份清冊：只用來補現行清冊沒列的點，網站上會註明依據。
+SECOND_URLS: dict[str, tuple[str, str]] = {
+    "臺北市": (
+        "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=39ca53a1-c861-40bc-b329-fc9b28c10e01",
+        "依市警局 2026 年 8 月清冊，12 月清冊沒有列，原因還沒查到",
+    ),
 }
 # 還沒看過真檔的縣市：每次只印欄位名稱和能不能用，不會換掉資料。看過以後才移到上面。
 AIRRAID_TRIAL: dict[str, str] = {
@@ -71,10 +79,18 @@ def unzip_kml(raw: bytes) -> bytes:
         return unzip_kml(z.read(max(kml, key=lambda i: i.file_size)))
 
 
+def logged(key: str, before: int, after: int) -> None:
+    if alert := log_update(key, today(), before, after):
+        print(f"::warning::{key}：{alert}")
+
+
 async def fetch_shelters(client: httpx.AsyncClient) -> str:
     res = await client.get(SHELTER_URL)
     res.raise_for_status()
-    return f"收容處所 {save_shelters(decode(res.content), f'{today()} 下載')} 筆"
+    before = count_rows(SNAP / "shelters.csv")
+    after = save_shelters(decode(res.content), f"{today()} 下載")
+    logged("shelter", before, after)
+    return f"收容處所 {after} 筆"
 
 
 async def fetch_signals(client: httpx.AsyncClient) -> str:
@@ -90,7 +106,10 @@ async def fetch_signals(client: httpx.AsyncClient) -> str:
             columns.setdefault(k, Counter())[v[:30]] += 1
     for k, c in columns.items():  # 官方改欄位時，看這裡就知道
         print(f"欄位 {k}：{len(c)} 種，{c.most_common(6)}")
-    return f"可通訊點 {save_signals(kml, item['CreateDate'])} 筆（{item['FileName']}）"
+    before = count_rows(SNAP / "signals.csv")
+    after = save_signals(kml, item["CreateDate"])
+    logged("signal", before, after)
+    return f"可通訊點 {after} 筆（{item['FileName']}）"
 
 
 async def fetch_airraid(client: httpx.AsyncClient) -> str:
@@ -102,27 +121,55 @@ async def fetch_airraid(client: httpx.AsyncClient) -> str:
             text = decode(res.content)
             if county in AIRRAID_TRIAL:
                 print(f"試讀 {county}：{text.splitlines()[0][:300]}")
+            before = count_rows(SNAP / "airraid" / f"{county}.csv")
             count = save_airraid_county(county, text, f"{today()} 下載", write=county in AIRRAID_URLS)
+            if county in AIRRAID_URLS:
+                logged(county, before, count)
             done.append(f"{county} {count} 筆{'（試讀，沒有換）' if county in AIRRAID_TRIAL else ''}")
         except (httpx.HTTPError, ValueError, KeyError, IndexError) as e:
             print(f"沒有更新，沿用舊資料：{county}防空避難點：{type(e).__name__} {e}", file=sys.stderr)
+            if county in AIRRAID_URLS:
+                failed(county, e)
+    for county, (url, note) in SECOND_URLS.items():
+        try:
+            res = await client.get(url)
+            res.raise_for_status()
+            done.append(f"{county}第二份清冊 {save_second_list(county, decode(res.content), note)} 筆")
+        except (httpx.HTTPError, ValueError, KeyError) as e:  # 沿用上次存的，補點不會消失
+            print(f"沒有更新，沿用舊資料：{county}第二份清冊：{type(e).__name__} {e}", file=sys.stderr)
     if not done:
         raise ValueError("防空避難點沒有任何縣市更新")
     return f"防空避難點 {'、'.join(done)}"
 
 
+def failed(key: str, e: Exception) -> None:
+    before = count_rows(SNAP / {"shelter": "shelters.csv", "signal": "signals.csv"}.get(key, f"airraid/{key}.csv"))
+    print(f"::warning::{key}：{log_update(key, today(), before, before, f'{type(e).__name__} {e}'[:200])}")
+
+
+def check() -> int:
+    """工作流程最後一步：有來源更新失敗或筆數大幅變動，就讓這次工作顯示失敗，GitHub 會寄信通知。資料照樣發布。"""
+    log = json.loads((SNAP / "update_log.json").read_text(encoding="utf-8"))
+    alerts = [f"{k}：{v['alert']}" for k, v in log.items() if v["alert"]]
+    print("\n".join(alerts) or "每個來源都更新了，筆數變動都在 5% 以內")
+    return 1 if alerts else 0
+
+
 async def main() -> int:
     jobs: list[Callable[[httpx.AsyncClient], Awaitable[str]]] = [fetch_shelters, fetch_signals, fetch_airraid]
-    failed = 0
+    broken = 0
+    keys = {fetch_shelters: "shelter", fetch_signals: "signal"}
     async with httpx.AsyncClient(timeout=60, follow_redirects=True) as client:
         for job in jobs:
             try:
                 print("更新：", await job(client))
             except (httpx.HTTPError, ValueError, KeyError, SyntaxError, zipfile.BadZipFile) as e:
-                failed += 1
+                broken += 1
+                if job in keys:
+                    failed(keys[job], e)
                 print(f"沒有更新，沿用舊資料：{job.__name__}：{type(e).__name__} {e}", file=sys.stderr)
-    return 1 if failed == len(jobs) else 0
+    return 1 if broken == len(jobs) else 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(asyncio.run(main()))
+    raise SystemExit(check() if "--check" in sys.argv else asyncio.run(main()))

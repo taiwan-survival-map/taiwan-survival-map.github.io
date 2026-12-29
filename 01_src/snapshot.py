@@ -10,9 +10,9 @@ from typing import Any, Sequence
 from pydantic import BaseModel
 
 from geo import Boundaries
-from build_data import HELD, UNCONFIRMED
+from build_data import HELD, SUPPLEMENT, UNCONFIRMED
 from models import Quality
-from normalize import csv_marks, parse_airraid, parse_marks, parse_shelters, parse_signals
+from normalize import csv_marks, parse_airraid, parse_marks, parse_second_list, parse_shelters, parse_signals
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAP = ROOT / "02_data" / "snapshot"
@@ -41,6 +41,39 @@ def _update_info(key: str, value: dict[str, Any]) -> None:
     info[key] = value
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+LOG = SNAP / "update_log.json"
+SWING = 0.05  # 筆數變動超過 5% 就提醒，不自動當成正確
+
+
+def count_rows(path: Path) -> int:
+    if not path.exists():
+        return 0
+    with path.open(encoding="utf-8", newline="") as f:
+        return sum(1 for _ in csv.DictReader(f))
+
+
+def log_update(key: str, checked: str, before: int, after: int, error: str = "") -> str:
+    """記下每個來源最近一次更新的結果，回傳要給使用者看的提醒；沒有問題就是空字串。"""
+    alert = ""
+    if error:
+        alert = f"{checked} 的更新沒有成功，用的還是舊資料。"
+    elif before and abs(after - before) / before > SWING:
+        alert = f"{checked} 更新後，筆數從 {before:,} 變成 {after:,}，變動大，還沒人工核對。"
+    log: dict[str, Any] = json.loads(LOG.read_text(encoding="utf-8")) if LOG.exists() else {}
+    log[key] = {"checked": checked, "before": before, "after": after, "error": error, "alert": alert}
+    LOG.write_text(json.dumps(log, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    return alert
+
+
+def save_second_list(county: str, text: str, note: str, minimum: int = 5000, stations: int = 30) -> int:
+    """同一機關的另一份清冊，整份存下來；建置時只補「現行清冊沒列」的點，並註明依據。"""
+    rows = parse_second_list(text, county, Boundaries(TOPO), note)
+    if len(rows) < minimum or sum(r.name.startswith("捷運") for r in rows) < stations:
+        raise ValueError(f"{county}第二份清冊只有 {len(rows)} 筆或缺捷運站，不換")
+    write_csv(SUPPLEMENT / f"{county}.csv", rows)
+    return len(rows)
 
 
 def save_shelters(text: str, as_of: str, minimum: int = 5000) -> int:

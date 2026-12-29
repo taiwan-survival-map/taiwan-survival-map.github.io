@@ -74,6 +74,8 @@ class SourceMeta(BaseModel):
     license: str
     as_of: str
     note: str = ""
+    checked: str = ""  # 每月自動更新的來源：最近一次嘗試更新的日期
+    alert: str = ""  # 更新失敗或筆數大幅變動，畫面要看得到
     total: int = 0
     shown: int = 0
     excluded: int = 0

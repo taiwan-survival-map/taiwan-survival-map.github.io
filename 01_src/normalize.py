@@ -191,12 +191,47 @@ def _decimals(raw: str) -> int:
     return len(raw.strip().rstrip("0").partition(".")[2])
 
 
+def strip_town(address: str, town: str) -> str:
+    """地址開頭重複的縣市、鄉鎮市區拿掉，畫面會另外接上。只拿掉和欄位一致的部分。"""
+    county, district = town[:3], town[3:]
+    rest = address
+    # 升格前的舊名（桃園縣觀音鄉）和現在的欄位（桃園市觀音區）指同一個地方
+    for stem, tails in ((county[:2], "縣市"), (district[:-1], "鄉鎮市區")):
+        if len(stem) >= 2 and re.match(rf"{re.escape(stem)}[{tails}]", norm(rest)):
+            rest = rest[len(stem) + 1:]
+    if len(district) == 2 and norm(rest).startswith(district):  # 東區、北區這種兩個字的
+        rest = rest[2:]
+    return rest or address
+
+
+def parse_second_list(text: str, county: str, bounds: Boundaries, note: str) -> list[AirRaid]:
+    """「北市警政APP_防空避難設備位置」：名稱欄是類別，場所名稱才是名字。座標不對的不用。"""
+    rows: list[AirRaid] = []
+    for r in csv.DictReader(io.StringIO(text.lstrip("\ufeff"))):
+        kind, place, town = r["名稱"].strip(), r["場所名稱"].strip(), r["行政區"].strip()
+        address = clean_address(r["地址"])
+        try:
+            xy = pair(float(r["座標y"]), float(r["座標x"]))
+        except ValueError:
+            xy = None
+        if xy is None or not address or is_military(place, address) or bounds.near(county, *xy) is False:
+            continue
+        name = public_name(place)
+        if kind == "捷運車站":
+            name = place if place.startswith("捷運") else f"捷運{place}"
+        rows.append(AirRaid(
+            county=county, town=town, name=name or kind, address=address, floor=to_floor(r["地下層數位址"]),
+            capacity=to_int(r["容納人數"]), lat=round(xy[0], 6), lng=round(xy[1], 6), note=note,
+        ))
+    return rows
+
+
 def parse_shelters(text: str, bounds: Boundaries) -> tuple[list[Shelter], Counter[str]]:
     rows: list[Shelter] = []
     dropped: Counter[str] = Counter()
     for r in csv.DictReader(io.StringIO(text.lstrip("\ufeff"))):
         name, town = r["避難收容處所名稱"].strip(), norm(r["縣市及鄉鎮市區"])
-        address = re.sub(r"\s+", "", r["避難收容處所地址"])
+        address = strip_town(re.sub(r"\s+", "", r["避難收容處所地址"]), town)
         if is_military(name, address):
             dropped["軍事相關"] += 1
             continue
