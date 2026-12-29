@@ -33,8 +33,31 @@ SCENARIOS: dict[str, dict[str, Any]] = {
 REFERENCE = ["常見但錯誤的做法", "法規界線", "來源互相矛盾", "尚未查證"]
 
 
+ITEM = re.compile(r"\s*(?:[-*+]|\d+\.)\s")
+
+
+def tidy_lists(md: str) -> str:
+    """只補排版，不動文字：清單項目裡的續段縮成 4 格、續段後面接清單時補空行。
+
+    匯出的手冊用 2 格縮排續段，轉換器要 4 格才認得，不然後面的項目會和續段黏成一段。
+    """
+    out: list[str] = []
+    in_list = False
+    for line in md.split("\n"):
+        if ITEM.match(line):
+            if out and out[-1].strip() and not ITEM.match(out[-1]):
+                out.append("")
+            in_list = True
+        elif line.startswith("  ") and in_list and line.strip():
+            line = "    " + line.strip()
+        elif line.strip():
+            in_list = False
+        out.append(line)
+    return "\n".join(out)
+
+
 def to_html(md: str) -> str:
-    html = markdown.markdown(md, extensions=["tables", "sane_lists"])
+    html = markdown.markdown(tidy_lists(md), extensions=["tables", "sane_lists"])
     html = html.replace("<a href=", '<a target="_blank" rel="noopener" href=')
     return html.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
 

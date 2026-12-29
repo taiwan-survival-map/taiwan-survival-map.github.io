@@ -21,8 +21,8 @@
 
 <header>
   <form id="search" role="search">
-    <label class="sr" for="q">搜尋地名、收容處所或座標</label>
-    <input id="q" type="search" autocomplete="off" placeholder="搜尋鄉鎮、收容處所或座標">
+    <label class="sr" for="q">搜尋做法、地名、避難點或座標</label>
+    <input id="q" type="search" autocomplete="off" placeholder="搜尋蛇咬、地名、避難點或座標">
   </form>
   <div id="results" hidden></div>
   <nav id="scenarios" aria-label="情境"></nav>
@@ -30,7 +30,7 @@
 </header>
 
 <div id="tools">
-  <button id="locate" type="button" aria-label="定位到我的位置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+  <button id="locate" type="button" aria-label="定位到我的位置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span></span></button>
   <button id="layers" type="button" aria-label="選擇地圖上的點位" aria-expanded="false" aria-controls="layer-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></button>
   <fieldset id="layer-box" hidden><legend>地圖上的點位</legend></fieldset>
 </div>

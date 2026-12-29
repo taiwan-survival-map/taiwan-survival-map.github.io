@@ -11,7 +11,8 @@ export const KINDS = {
 const TILES = 'https://wmts.nlsc.gov.tw/wmts/EMAP5_OPENDATA/default/GoogleMapsCompatible/{z}/{y}/{x}';
 const CELL = 72;
 const on = { airraid: false, shelter: true, signal: false };
-let map, canvas, points, bounds, labels, here, ring, mine, onPick, onTap, onNotice;
+let near = null; // 清單上編號的點 { kind, rows }
+let map, canvas, points, bounds, labels, numbers, here, ring, mine, onPick, onTap, onNotice;
 let tilesOk = 0, tilesBad = 0, drawId = 0;
 
 export function init(el, handlers) {
@@ -29,6 +30,7 @@ export function init(el, handlers) {
   }).addTo(map);
   labels = L.layerGroup().addTo(map);
   points = L.layerGroup().addTo(map);
+  numbers = L.layerGroup().addTo(map);
   mine = L.layerGroup().addTo(map);
   const tiles = L.tileLayer(TILES, { maxNativeZoom: 15, maxZoom: 18, minZoom: 7 });
   tiles.on('tileload', () => { tilesOk++; setOffline(false); });
@@ -109,12 +111,27 @@ export async function draw() {
     air = got.flatMap((g) => (g.status === 'fulfilled' ? g.value : []));
     onNotice(got.some((g) => g.status === 'rejected') ? '這一帶的防空避難點還沒下載，連上網後再試。' : '');
   } else onNotice('');
-  points.clearLayers();
+  points.clearLayers(); drawNear();
   drawLabels();
   if (on.shelter) drawKind(db.shelters, 'shelter');
   if (on.signal) drawKind(db.signals, 'signal');
   if (on.airraid && z >= 11) drawKind(air, 'airraid');
   else if (on.airraid) db.index.filter((c) => c.bbox).forEach((c) => bubble((c.bbox[0] + c.bbox[2]) / 2, (c.bbox[1] + c.bbox[3]) / 2, c.n, 'airraid', 11));
+}
+
+// 「附近」清單的前幾名在地圖上標同樣的號碼。點還合併成數字時不標，免得和「幾處」混在一起
+export function setNear(kind, rows) { near = kind ? { kind, rows } : null; drawNear(); }
+function drawNear() {
+  numbers.clearLayers();
+  if (!near || !on[near.kind] || map.getZoom() < KINDS[near.kind].split) return;
+  near.rows.forEach((r, i) => L.marker([r[0], r[1]], { zIndexOffset: 800 - i, title: `最近第 ${i + 1}：${r[2]}`, icon: L.divIcon({ className: `num ${near.kind}`, html: String(i + 1), iconSize: [30, 30] }) })
+    .on('click', () => onPick(near.kind, r)).addTo(numbers));
+}
+// 剛定位時，把自己和最近的幾處放進看得到的範圍
+export function frame(from, rows) {
+  if (!rows.length) return;
+  const top = innerWidth < 900 ? 150 : 90;
+  map.fitBounds([from, ...rows.map((r) => [r[0], r[1]])], { paddingTopLeft: [44, top], paddingBottomRight: [70, 34], maxZoom: 17, animate: false });
 }
 
 export const layers = () => ({ ...on });
@@ -133,7 +150,7 @@ export function setMine(places) {
 // 演練用：收起真實點位和家人會合點，只畫假設的位置；結束時還原成原本的樣子
 export function stage() {
   const saved = { ...on }, center = map.getCenter(), zoom = map.getZoom(), own = L.layerGroup().addTo(map);
-  const real = [mine, here, ring, picked].filter((x) => x && map.hasLayer(x));
+  const real = [mine, numbers, here, ring, picked].filter((x) => x && map.hasLayer(x));
   real.forEach((x) => x.remove());
   setLayers({ airraid: false, shelter: false, signal: false });
   const pin = (lat, lng, text, title) => L.marker([lat, lng], { interactive: false, keyboard: false, title, icon: L.divIcon({ className: 'drill-pin', html: text, iconSize: [30, 30] }) }).addTo(own);
@@ -154,6 +171,7 @@ export function mark(lat, lng) {
   picked?.remove(); picked = null;
   if (lat != null) picked = L.circleMarker([lat, lng], { renderer: canvas, radius: 15, weight: 4, color: getComputedStyle(document.body).color, fill: false, interactive: false }).addTo(map);
 }
+export const zoom = () => map.getZoom();
 export const refresh = () => map.invalidateSize({ pan: false });
 // 手機上方被搜尋列蓋住，所以把目標放在看得到的那一塊正中間
 export function go(lat, lng, zoom) {

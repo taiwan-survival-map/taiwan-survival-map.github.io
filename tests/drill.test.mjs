@@ -281,6 +281,30 @@ test('離開演練後，地圖圖層和位置都還原，也能直接看手冊�
   await ctx.close();
 });
 
+test('演練開著時按手機返回鍵：先結束演練，不會離開網站，也不留下多餘的紀錄', async () => {
+  const { ctx, page, errors } = await open();
+  const here = () => page.url().startsWith(site.url), d = () => page.evaluate(() => history.state?.d ?? 0);
+  // 說明頁、烽火台、題目、回饋，各按一次返回
+  const steps = [[], ['[data-act=safe]'], ['[data-act=safe]', '[data-act=go]'], ['[data-act=safe]', '[data-act=go]', '[data-act=think]', '[data-option="0"]']];
+  for (const list of steps) {
+    await start(page); for (const s of list) await page.click(s);
+    await page.goBack(); await page.waitForSelector('#drill', { state: 'detached' }); await real(page); assert.ok(here()); await page.waitForTimeout(100); assert.equal(await d(), 0);
+  }
+  // 從畫面上的按鈕離開
+  for (const act of ['quit', 'real']) { await start(page); await page.click(`#drill-bar [data-act=${act}]`); await page.waitForTimeout(150); await real(page); assert.equal(await d(), 0); }
+  // 打開章節時進演練，返回後還在網站裡
+  await page.click('summary:has-text("戰時求生")'); await page.waitForTimeout(150);
+  await start(page); await page.goBack(); await page.waitForSelector('#drill', { state: 'detached' }); await page.waitForTimeout(150); assert.ok(here()); assert.equal(await d(), 0);
+  // 離開演練去看手冊，再按返回，只會收起章節
+  await start(page); await play(page, 'river'); await page.click('[data-act=chapter]');
+  await page.waitForFunction(() => document.querySelector('#panel details[open]')); await page.waitForTimeout(500);
+  assert.ok(await page.locator('#panel details[open]').count()); assert.equal(await d(), 1);
+  await page.goBack(); await page.waitForFunction(() => !document.querySelector('#panel details[open]')); assert.ok(here());
+  await page.goBack().catch(() => {}); await page.waitForTimeout(200); assert.ok(!here()); // 真的要離開時，一次就能離開
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('大字、360 寬不會左右捲動，按鈕至少 44 像素高', async () => {
   const { ctx, page } = await open({ width: 360, height: 640 });
   await page.click('.head [data-size=large]');

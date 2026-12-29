@@ -57,7 +57,7 @@ export async function html() {
   const shown = Math.max(1, s.contacts.length);
   return `<h2>我的</h2>${hints()}<div data-part="broken">${brokenBox()}</div>
     ${section('family', '家人約定', `<p class="quiet">只存在這支手機，不會上傳。</p>
-    <div data-part="places">${s.places.map(placeRow).join('')}<p class="quiet hint">先在地圖上點一個地方，再按「設定」。名稱可以直接改。</p></div>
+    <div data-part="places">${s.places.map(placeRow).join('')}<p class="quiet hint">按「設定」，再到地圖上點位置。名稱可以直接改。</p></div>
     <label class="field"><span>打 1991 留言用的約定電話</span><input id="f-phone" type="tel" maxlength="20" autocomplete="off" value="${esc(s.phone)}"></label>
     ${contacts.map((c, i) => contactRow(c, i, i < shown)).join('')}
     <div class="row"><button class="btn" type="button" data-do="more" ${shown >= store.CONTACTS ? 'hidden' : ''}>再加一位聯絡人</button></div>
@@ -133,6 +133,7 @@ function changed(ok) {
   const p = $('#save-state');
   if (p) p.textContent = ok ? '已存在這支手機。' : FAILED;
 }
+export const placeName = (lat, lng) => `${app.townName(lat, lng) || '地圖上的位置'}（${lat.toFixed(4)}, ${lng.toFixed(4)}）`;
 export function addPlace(lat, lng, name, slot) {
   const i = slot ?? store.load().places.findIndex((p) => !p);
   if (i < 0) return app.notice('三個會合點都設好了。到「我的」移除一個再設。');
@@ -172,8 +173,8 @@ export async function onClick(b) {
   const act = b.dataset.do;
   if (b.dataset.set) {
     const here = app.getHere();
-    if (!here) return app.notice('先在地圖上點一個地方，再按「設定」。');
-    addPlace(here.lat, here.lng, `${app.townName(here.lat, here.lng) || '地圖上的位置'}（${here.lat.toFixed(4)}, ${here.lng.toFixed(4)}）`, Number(b.dataset.set));
+    if (!here || here.source === 'gps') return app.pickPlace(Number(b.dataset.set)); // 會合點通常不是現在站的地方，讓人自己點
+    addPlace(here.lat, here.lng, placeName(here.lat, here.lng), Number(b.dataset.set));
   } else if (b.dataset.clear) {
     store.setPlace(Number(b.dataset.clear), null); app.showPlaces(); app.redraw('parts');
   } else if (b.dataset.keep) {

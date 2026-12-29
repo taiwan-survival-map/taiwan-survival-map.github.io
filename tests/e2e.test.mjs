@@ -101,7 +101,10 @@ test('報位置：座標、TWD97 和鄉鎮都對，點地圖選的位置會註�
   assert.match(text, /北緯 23\.47000/); assert.match(text, /X 245629　Y 2596330/); assert.match(text, /南投縣信義鄉/);
   await page.mouse.click(120, 260);
   await page.waitForTimeout(300);
-  assert.match(await panel(page), /不是手機定位/);
+  assert.match(await panel(page), /北緯 23\.47000/); // 誤觸地圖不會換掉要念給 119 的座標
+  await page.click('#notice button:text-is("改看我點的地方")');
+  await page.waitForFunction(() => /不是手機定位/.test(document.querySelector('#panel').innerText));
+  assert.doesNotMatch(await panel(page), /北緯 23\.47000/);
   await ctx.close();
 });
 
