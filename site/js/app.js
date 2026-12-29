@@ -1,4 +1,5 @@
 // 畫面：情境、四個面板、搜尋、定位。所有外來文字都先跳脫再放進畫面。
+import * as card from './card.js';
 import * as data from './data.js';
 import * as view from './map.js';
 import * as mine from './mine.js';
@@ -92,9 +93,10 @@ const chapterHtml = (c) => `<details><summary>${esc(c.title)}</summary>${c.html}
 function guide() {
   const hb = db.handbook, s = hb.scenarios[store.get().scenario];
   const pick = (ids) => ids.map((id) => chapterHtml(hb.chapters.find((c) => c.id === id))).join('');
-  return `<h2>${s.label}：第一個動作</h2>
+  const large = store.get().text_size === 'large';
+  return `<div class="head"><h2>${s.label}：第一個動作</h2><button class="btn" type="button" data-size="${large ? 'standard' : 'large'}">${large ? '字縮小' : '字放大'}</button></div>
     <ul class="first">${s.first.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul>
-    <p class="warn">內容整理自官方與醫療指引，數字還沒逐字核對原文。現場以 119 執勤員的指示為準。</p>
+    <p class="warn">內容整理自官方與醫療指引，急救數字對照過來源原句，沒有通讀全部原文。現場以 119 執勤員的指示為準。</p>
     <h3>完整做法</h3>${pick(s.chapters)}<h3>查證與限制</h3>${pick(hb.reference)}`;
 }
 
@@ -185,6 +187,9 @@ async function onPanelClick(e) {
     snap('half');
     view.go(lat, lng, 16);
     if (r) openPoint(kind, r);
+  } else if (b.dataset.size) {
+    store.set({ text_size: b.dataset.size }); applySize();
+    if (tab === 'guide') { await render(); panel.querySelector('[data-size]').focus(); }
   } else if (b.dataset.do === 'locate') locate();
   else if (b.dataset.do === 'back') { view.mark(); show(detail.back); }
   else if (b.dataset.do === 'meet') { mine.addPlace(detail.r[0], detail.r[1], describe(detail.kind, detail.r).name); b.disabled = true; }
@@ -260,8 +265,14 @@ function dragSheet() {
 }
 
 /* ---------- 開始 ---------- */
+function applySize() {
+  const size = store.get().text_size;
+  document.documentElement.dataset.text = size;
+  panel.querySelectorAll('[aria-pressed][data-size]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.size === size)));
+}
 async function start() {
   const s = store.load();
+  applySize();
   try { await data.loadCore(); } catch (e) {
     panel.innerHTML = `<h2>資料沒有載入</h2><p>${esc(e.message)}。請確認網路後重新整理。緊急時直接打 119。</p>`;
     return;
@@ -270,6 +281,7 @@ async function start() {
   $('#scenarios').innerHTML = Object.entries(db.handbook.scenarios).map(([k, v]) => `<button type="button" data-key="${k}">${v.label}</button>`).join('');
   view.init($('#map'), { onPick: openPoint, onNotice: (t) => { if (t) notice(t); }, onTap: (lat, lng) => { $('#results').hidden = true; if (tab === 'guide' || tab === 'detail') tab = 'near'; view.mark(); setHere(lat, lng, 'tap', 0, false); show(tab); } });
   mine.init({ notice, townName, getHere: () => here, showPlaces: () => view.setMine(store.get().places), redraw: (mode) => (tab === 'mine' ? render(mode) : undefined) });
+  card.init();
   view.setMine(store.get().places);
   setScenario(store.get().scenario);
   show('guide');
@@ -286,7 +298,7 @@ async function start() {
   panel.addEventListener('change', (e) => { if (tab === 'mine') mine.onChange(e.target); });
   addEventListener('storage', (e) => {
     if (e.key && !e.key.startsWith(store.PREFIX)) return;
-    store.load(); view.setMine(store.get().places); // 另一個分頁改過約定
+    store.load(); view.setMine(store.get().places); applySize(); // 另一個分頁改過約定
     if (tab === 'mine') render(document.activeElement.matches('input, textarea') ? undefined : 'reset');
   });
   $('#locate').addEventListener('click', locate);

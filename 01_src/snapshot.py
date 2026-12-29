@@ -11,7 +11,8 @@ from pydantic import BaseModel
 
 from geo import Boundaries
 from build_data import HELD, UNCONFIRMED
-from normalize import parse_airraid, parse_shelters, parse_signals
+from models import Quality
+from normalize import csv_marks, parse_airraid, parse_marks, parse_shelters, parse_signals
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAP = ROOT / "02_data" / "snapshot"
@@ -70,6 +71,27 @@ def save_airraid(files: dict[str, list[bytes]], as_of: str, minimum: int = 70000
         write_csv((HELD if county in UNCONFIRMED else SNAP / "airraid") / f"{county}.csv", rows)
     _update_info("airraid", {"as_of": as_of, "raw": count + sum(dropped.values()), "dropped": dict(dropped)})
     return count
+
+
+def save_airraid_county(county: str, text: str, as_of: str, write: bool = True) -> int:
+    """用縣市警察局的新檔換掉一個縣市。筆數大減或座標多半不對，就不換。"""
+    if county in UNCONFIRMED:
+        raise ValueError(f"{county}的授權還沒確認")
+    path = SNAP / "airraid" / f"{county}.csv"
+    with path.open(encoding="utf-8", newline="") as f:
+        old = sum(1 for _ in csv.DictReader(f))
+    rows, dropped = parse_marks(csv_marks(text), county, Boundaries(TOPO), load_cache())
+    good = sum(r.quality == Quality.OK and bool(r.address) for r in rows)
+    if len(rows) < old * 0.7 or good < len(rows) * 0.95:
+        raise ValueError(f"{county}新檔 {len(rows)} 筆、可用 {good} 筆，現有 {old} 筆，差太多，不換")
+    if write:
+        write_csv(path, rows)
+        info: dict[str, Any] = json.loads((SNAP / "sources.json").read_text(encoding="utf-8"))["airraid"]
+        counties = info.setdefault("counties", {})
+        base = counties.get(county, {}).get("base", old)  # 第一次換掉的筆數，算總數時要扣掉
+        counties[county] = {"as_of": as_of, "raw": len(rows) + sum(dropped.values()), "base": base}
+        _update_info("airraid", info)
+    return len(rows)
 
 
 def save_signals(kml: bytes, as_of: str, minimum: int = 1000) -> int:

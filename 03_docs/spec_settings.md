@@ -105,7 +105,7 @@ class Settings(BaseModel):              # localStorage: survival-map.v2
     phone: str = Field(max_length=20)   # 1991 約定電話
     contacts: list[Contact] = Field(max_length=3)
     note: str                           # 新打的上限 500 字，舊資料不截斷
-    # 字體大小在第 2 期加入
+    text_size: Literal["standard", "large"]
     last_backup_at: datetime | None
 
 class BackupFile(BaseModel):            # 匯出的 .txt，內容是 JSON
@@ -146,7 +146,12 @@ GitHub 記錄 IP 的依據是 [GitHub Pages 說明](https://docs.github.com/en/p
 | 3 | 資料新 | 防空避難點資料年齡 | 約 18 個月（2025-06） | 不超過 6 個月 |
 
 - **第 0 期：** 開一個免費的 GitHub organization，網址變成「組織名.github.io」。[免費組織可以用 Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)。舊網址留一頁說明和連結。
-- **第 3 期：** 防空避難點改接 20 個縣市各自的開放資料。
+- **第 3 期：** 2026-12-29 查過後修正：不是 20 個縣市都有較新的檔，所以「6 個月內」只有部分縣市做得到。日期是平臺上的詮釋資料更新時間，內容有沒有跟著更新要看檔案。
+  - **先換：** 臺北市（2026-12-07）、彰化縣（2026-12-18）。讀過官方檔的標題列和前幾筆，抽看的容量或座標和現有資料不同。
+  - **試讀，不換：** 嘉義市（2026-12-01）、屏東縣（2026-10-21）。
+  - **有較新日期，還沒接：** 桃園市（2026-12-16，門牌欄有被試算表改成日期的內容，換了可能更差）、基隆市（2026-12-02，只有 ODS）、新竹縣（2026-09-28）、臺南市（2026-08-20，網站不讓程式讀）、雲林縣（2026-08-04）、苗栗縣（2026-03-20）。
+  - **沒有較新的檔：** 宜蘭縣（檔案路徑是 2025-05）、高雄市（111 年）、花蓮縣（2024-07）、臺中市和嘉義縣（已下架）。
+  - **沒查到或讀不到：** 新北市、新竹市、南投縣、澎湖縣、連江縣。
 - **持續做法：** 不裝流量統計，所以靠三件事：每次推送自動測試、每月資料更新後重跑一次、每次改版用一支 iPhone 和一支 Android 走檢查表。
 
 ## 驗收標準（必須能自動驗證）
@@ -166,6 +171,20 @@ GitHub 記錄 IP 的依據是 [GitHub Pages 說明](https://docs.github.com/en/p
 - [x] 伺服器關掉後，設定、匯出、匯入和隱私說明都能用：`npm run test:e2e`
 - [x] 每位聯絡人都有正確的撥打連結，360 寬不會左右捲動，按鈕至少 44 px：`npm run test:e2e`
 - [x] 所有測試通過：`python -m pytest -q tests && node --test tests/store.test.mjs && npm run test:e2e`，結果寫到 02\_data/test\_results.json
+
+第 2 期。2026-12-29 在模擬手機的瀏覽器通過，還沒上線。
+
+- [x] 家庭卡有全部約定，沒填的留底線，欄位填到最長也是一張 A4：`node --test tests/phase2.test.mjs`
+- [x] 關掉家庭卡後，列印區不留個資；斷網也能印：`node --test tests/phase2.test.mjs`
+- [x] 大字在 360、390、1280 寬都不會左右捲動或切字：`node --test tests/phase2.test.mjs`
+- [x] axe 嚴重問題 0（21 個畫面）；結果寫到 02\_data/a11y.json：`node --test tests/phase2.test.mjs`
+- [x] 首次下載量不超過 500 KB；結果寫到 02\_data/download\_size.json：`node --test tests/phase2.test.mjs`
+- [ ] 三位家人各自在 3 分鐘內設好會合點和聯絡人（要真人測，不能自動驗證）
+
+第 3 期。程式寫好，還沒用真檔跑過。
+
+- [x] 筆數少於現有的七成，或可用座標不到 95%，就不換；屋主姓名和電話不會留下：`python -m pytest tests -k county`
+- [ ] 上線後第一次更新，臺北市和彰化縣換成新檔，並抽查地圖
 
 ## 可以自行決定
 

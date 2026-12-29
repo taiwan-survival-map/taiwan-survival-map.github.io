@@ -6,7 +6,7 @@ export const SCENARIOS = ['war', 'mountain', 'river', 'coast'];
 export const CONTACTS = 3;
 
 const text = (v) => (typeof v === 'string' ? v : '');
-const empty = () => ({ schema_version: 2, scenario: 'war', places: [null, null, null], phone: '', contacts: [], note: '', last_backup_at: null });
+const empty = () => ({ schema_version: 2, scenario: 'war', places: [null, null, null], phone: '', contacts: [], note: '', last_backup_at: null, text_size: 'standard' });
 function place(p) {
   const lat = Number(p?.lat), lng = Number(p?.lng);
   return p && lat > 19 && lat < 29 && lng > 115 && lng < 126 ? { lat, lng, name: text(p.name) } : null;
@@ -21,6 +21,7 @@ export function normalize(raw) {
     scenario: SCENARIOS.includes(raw.scenario) ? raw.scenario : 'war',
     places: [0, 1, 2].map((i) => place(raw.places?.[i])),
     phone: text(raw.phone), contacts: list, note: text(raw.note),
+    text_size: raw.text_size === 'large' ? 'large' : 'standard',
     last_backup_at: Number.isNaN(Date.parse(raw.last_backup_at ?? '')) ? null : raw.last_backup_at,
   };
 }
@@ -69,7 +70,7 @@ export const setContact = (i, patch) => update((s) => ({
   contacts: Array.from({ length: Math.max(s.contacts.length, i + 1) }, (_, n) => ({ name: '', phone: '', ...s.contacts[n], ...(n === i ? patch : {}) })),
 }));
 export function clear() {
-  state = { ...empty(), scenario: state.scenario };
+  state = { ...empty(), scenario: state.scenario, text_size: state.text_size };
   try { Object.keys(localStorage).filter((k) => k.startsWith(PREFIX)).forEach((k) => localStorage.removeItem(k)); } catch { /* 無痕模式沒有東西可刪 */ }
 }
 export const canSave = () => saved;

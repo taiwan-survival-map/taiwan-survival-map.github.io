@@ -19,7 +19,7 @@ test('從 v1 升級到 v2，欄位沒有遺失', async () => {
   localStorage.setItem(V1, JSON.stringify({ scenario: 'river', places, phone: '0912555001', contactName: '測試聯絡人', contactPhone: '02-5550-0100', note }));
   const s = await tab();
   s.set({ scenario: 'coast' });
-  assert.deepEqual(stored(), { schema_version: 2, scenario: 'coast', places, phone: '0912555001', contacts: [{ name: '測試聯絡人', phone: '02-5550-0100' }], note, last_backup_at: null });
+  assert.deepEqual(stored(), { schema_version: 2, scenario: 'coast', places, phone: '0912555001', contacts: [{ name: '測試聯絡人', phone: '02-5550-0100' }], note, last_backup_at: null, text_size: 'standard' });
   assert.equal(localStorage.getItem(V1), null);
 });
 

@@ -19,7 +19,7 @@ test('四個情境都有第一個動作，而且沒有程式錯誤', async () =>
   for (const [name, text] of [['戰時', '進建築往地下室'], ['山區', '停下，不下切溪谷'], ['溪谷', '馬上往兩側高處走'], ['海岸', '不逆游']]) {
     await page.click(`#scenarios button:text-is("${name}")`);
     assert.match(await panel(page), new RegExp(text));
-    assert.match(await panel(page), /還沒逐字核對原文/);
+    assert.match(await panel(page), /沒有通讀全部原文/);
   }
   assert.deepEqual(errors, []);
   await ctx.close();

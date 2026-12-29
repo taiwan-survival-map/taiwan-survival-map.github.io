@@ -22,7 +22,7 @@ flowchart LR
 ## 重新產生資料
 ```
 pip install -r requirements.txt
-python 01_src/fetch_data.py          # 下載官方最新的收容處所和可通訊點，失敗就沿用舊資料
+python 01_src/fetch_data.py          # 下載官方最新的收容處所、可通訊點，和臺北、彰化的防空避難點；失敗就沿用舊資料
 python 01_src/build_data.py          # 公開版。加 --all 會放進臺東、金門，只能自己用
 python 01_src/import_handbook.py 匯出檔.md  # 手冊改版時才需要
 python 01_src/build_handbook.py
@@ -54,5 +54,6 @@ python -m pytest -q tests && npm run test:e2e
 備份檔用密碼加密（AES-GCM、PBKDF2-SHA256 60 萬次），忘記密碼就打不開。設定功能的規格在 `03_docs/spec_settings.md`。
 
 ## 版本
+- v0.3（還沒上線）：紙本家庭卡、字體大小、無障礙檢查；臺北市和彰化縣的防空避難點改接警察局的新檔，上線後第一次更新才會換。
 - 2026-12-29 v0.2：搬到獨立網址；加密備份、三位聯絡人一鍵撥打、隱私說明、分項清除；修正存檔壞掉和開兩個分頁時會弄丟約定。
 - 2026-12-29 v0.1：第一版。

@@ -88,16 +88,18 @@ def main(public: bool = True) -> None:
         index.append({"county": county, "code": CODES[county], "n": len(ok), "kb": round(size / 1024), "bbox": [min(lats), min(lngs), max(lats), max(lngs)]})
         by_county[county] = {"顯示": len(ok), "不顯示": len(rows) - len(ok), "座標由地址換算": sum(r.quality == Quality.APPROX for r in ok)}
         totals.update({"shown": len(ok), "bad": len(rows) - len(ok)})
+    fresh: dict[str, Any] = info["airraid"].get("counties", {})
+    raw = info["airraid"]["raw"] + sum(c["raw"] - c["base"] for c in fresh.values())
     metas["airraid"] = SourceMeta(
         title="防空疏散避難設施", agency="內政部警政署與各縣市警察局", url="https://adr.npa.gov.tw/",
         license=f"{OGDL}（20 個縣市在開放平臺有同類資料集；臺東、金門未查到）",
-        as_of=info["airraid"]["as_of"], total=info["airraid"]["raw"], shown=totals["shown"],
-        excluded=info["airraid"]["raw"] - totals["shown"],
-        note="多半是民宅或大樓的地下室，平時可能上鎖。出發前請到警政署網站或警政服務 APP 確認最新位置。"
+        as_of=info["airraid"]["as_of"], total=raw, shown=totals["shown"], excluded=raw - totals["shown"],
+        note="".join(f"{k}改用警察局的新檔（{c['as_of']}）。" for k, c in sorted(fresh.items()))
+        + "多半是民宅或大樓的地下室，平時可能上鎖。出發前請到警政署網站或警政服務 APP 確認最新位置。"
         + ("臺東縣和金門縣的授權還沒確認，這裡先不放。" if public else ""),
     )
     dump(OUT / "airraid-index.json", index)
-    report["防空避難設施"] = {"官方圖釘數": info["airraid"]["raw"], "顯示": totals["shown"], "座標有誤": totals["bad"],
+    report["防空避難設施"] = {"官方圖釘數": raw, "顯示": totals["shown"], "座標有誤": totals["bad"],
                        "略過": info["airraid"]["dropped"], "各縣市": by_county}
 
     sig_path = SNAP / "signals.csv"

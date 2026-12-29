@@ -46,6 +46,15 @@
   <section id="panel" role="tabpanel" tabindex="0"><p>正在載入手冊和點位。</p></section>
 </main>
 
+<dialog id="card" aria-labelledby="card-title">
+  <h2 id="card-title">紙本家庭卡</h2>
+  <div id="card-options"></div>
+  <div class="row"><button id="card-print" class="btn main" type="button">列印</button><button id="card-close" class="btn" type="button">關閉</button></div>
+  <p class="quiet">按「列印」沒有反應時，把下面截圖下來再拿去印。用超商或公司的印表機，記得刪掉留在上面的檔案。</p>
+  <div id="card-pages" tabindex="0" role="region" aria-label="預覽"></div>
+</dialog>
+<div id="print" aria-hidden="true"></div>
+
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
 <script type="module" src="js/app.js"></script>

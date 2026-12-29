@@ -1,9 +1,9 @@
 // 離線用。此檔由 01_src/build_sw.py 產生，不要直接改 site/sw.js。
-const SHELL = 'survival-shell-588bd77247f3';
+const SHELL = 'survival-shell-1454c4141226';
 const COUNTY = 'survival-county';
 const TILES = 'survival-tiles';
 const TILE_LIMIT = 400;
-const FILES = ["./", "data/airraid-index.json", "data/handbook.json", "data/shelters.json", "data/signals.json", "data/sources.json", "data/towns-10t.json", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "js/app.js", "js/backup.js", "js/data.js", "js/map.js", "js/mine.js", "js/privacy.js", "js/store.js", "js/util.js", "manifest.webmanifest", "style.css", "vendor/leaflet.css", "vendor/leaflet.js", "vendor/topojson-client.min.js"];
+const FILES = ["./", "data/airraid-index.json", "data/handbook.json", "data/shelters.json", "data/signals.json", "data/sources.json", "data/towns-10t.json", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "js/app.js", "js/backup.js", "js/card.js", "js/data.js", "js/map.js", "js/mine.js", "js/privacy.js", "js/store.js", "js/util.js", "manifest.webmanifest", "style.css", "vendor/leaflet.css", "vendor/leaflet.js", "vendor/topojson-client.min.js"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

@@ -1,5 +1,6 @@
 // 「我的」分頁：家人約定、備份、離線資料、隱私與清除。
 import * as backup from './backup.js';
+import * as card from './card.js';
 import * as data from './data.js';
 import { PRIVACY } from './privacy.js';
 import * as store from './store.js';
@@ -62,9 +63,11 @@ export async function html() {
     <div class="row"><button class="btn" type="button" data-do="more" ${shown >= store.CONTACTS ? 'hidden' : ''}>再加一位聯絡人</button></div>
     <label class="field"><span>備註，例如藥名、過敏、寵物。不要寫身分證字號或密碼。</span><textarea id="f-note" rows="3" maxlength="500" autocomplete="off" spellcheck="false">${esc(s.note)}</textarea></label>
     <p class="quiet" id="save-state" role="status">${store.canSave() ? '' : FAILED}</p>`, true)}
+    ${section('card', '紙本家庭卡', `<p class="quiet">手機沒電也能用。印成 A4，沒填的欄位會留底線，可以手寫。</p><div class="row"><button class="btn main" type="button" data-do="card">看家庭卡</button></div>`)}
     ${section('backup', '備份和換手機', `<p class="quiet" data-part="backup-state">${s.last_backup_at ? `上次備份：${esc(day(s.last_backup_at))}。改過約定後要再備份一次。` : '還沒有備份過。清除瀏覽資料或換手機，約定就會不見。'}${safe ? '瀏覽器已答應不會自動清掉資料。' : '手機空間不足時，瀏覽器可能會自動清掉資料。'}</p><div id="backup-box"></div>`)}
     ${section('offline', '離線資料', `<div data-part="offline">${can ? '<p>手冊、收容處所和行政區界已經存好。防空避難點要自己選縣市下載。</p>' : '<p class="warn">離線資料還沒存好。請用一般視窗開正式網站，等一下再回來看。</p>'}
     ${db.index.map((c) => `<div class="county"><div>${c.county}<br><small>${c.bbox ? `${c.n.toLocaleString()} 處，${c.kb >= 1024 ? `${(c.kb / 1024).toFixed(1)} MB` : `${c.kb} KB`}` : '授權未確認，請到警政署網站查'}</small></div>${c.bbox ? `<button class="btn" type="button" data-keep="${c.code}" ${kept.has(c.code) || !can ? 'disabled' : ''}>${kept.has(c.code) ? '已下載' : '下載'}</button>` : ''}</div>`).join('')}</div>`)}
+    ${section('display', '字體大小', `<div class="row" role="group" aria-label="字體大小">${[['standard', '標準'], ['large', '大']].map(([k, v]) => `<button class="btn" type="button" data-size="${k}" aria-pressed="${s.text_size === k}">${v}</button>`).join('')}</div>`)}
     ${section('privacy', '隱私與清除', `${PRIVACY}<h3>清除</h3>
     <div class="row"><button class="btn" type="button" data-wipe="family">只清約定</button><button class="btn" type="button" data-wipe="offline">只清離線資料</button><button class="btn" type="button" data-wipe="all">全部清除</button></div>
     <p class="quiet">全部清除後，下次要有網路才開得起來。沒有網路時不要按。</p>`)}
@@ -177,6 +180,7 @@ export async function onClick(b) {
     b.disabled = true; b.textContent = '下載中';
     try { await data.keepCounty(b.dataset.keep); b.textContent = '已下載'; } catch { b.disabled = false; b.textContent = '再試一次'; app.notice('下載沒有完成，請確認網路後再試。'); }
   } else if (b.dataset.wipe) await wipe(b);
+  else if (act === 'card') card.open(app.townName);
   else if (act === 'more') {
     const next = document.querySelector('.contact[hidden]');
     if (next) { next.hidden = false; next.querySelector('input').focus(); }

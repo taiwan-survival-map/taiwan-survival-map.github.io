@@ -15,8 +15,8 @@ from models import AirRaid, Quality, Shelter, Signal
 KML = "{http://www.opengis.net/kml/2.2}"
 NAME_KEYS = ("建築物名稱", "類別")
 ADDR_KEYS = ("地址", "座落", "unnamed (4)")
-FLOOR_KEYS = ("地下樓層數", "避難樓層", "避難所在之地下樓層數", "unnamed (7)")
-CAP_KEYS = ("可容納人數", "分配容量", "新計算容量(值)", "新計算容量", "容量", "容量（自動計算）", "unnamed (8)")
+FLOOR_KEYS = ("地下樓層數", "地下避難樓層", "避難樓層", "避難所在之地下樓層數", "unnamed (7)")
+CAP_KEYS = ("可容納人數", "容量人數", "分配容量", "新計算容量(值)", "新計算容量", "容量", "容量（自動計算）", "unnamed (8)")
 # 只有像建築或機構的名稱才顯示，避免把屋主姓名放上網
 PUBLIC_WORDS = re.compile(
     r"公司|工廠|廠$|大樓|大廈|華廈|社區|公寓|國小|國中|高中|高職|高工|高商|家商|大學|學院|學校|幼兒園|醫院|診所|衛生所|"
@@ -118,13 +118,36 @@ def placemarks(kml: bytes) -> Iterator[tuple[dict[str, str], str, str, tuple[flo
         yield props, (p.findtext(f"{KML}name") or "").strip(), (p.findtext(f"{KML}address") or "").strip(), _coords(p, props)
 
 
+Mark = tuple[dict[str, str], str, str, tuple[float, float] | None]
+ADDRESS_PARTS = (("縣市", ""), ("鄉鎮市區", ""), ("村里別", ""), ("地址(街道名稱)", ""), ("地址(巷)", "巷"), ("地址(弄)", "弄"), ("地址(號)", "號"))
+
+
+def csv_marks(text: str) -> Iterator[Mark]:
+    """縣市警察局的 CSV：地址有的是一欄，有的拆成街、巷、弄、號。"""
+    for r in csv.DictReader(io.StringIO(text.lstrip("\ufeff"))):
+        props = {re.sub(r"\s+", "", k or ""): (v or "").strip() for k, v in r.items() if not isinstance(v, list)}
+        if "地址" not in props:
+            props["地址"] = "".join(props.get(k, "") + tail for k, tail in ADDRESS_PARTS if props.get(k))
+            if props.get("地址(附號)"):
+                props["地址"] += f"之{props['地址(附號)'].removeprefix('之')}"
+        both, single = _floats(props.get("緯經度", ""))[:2], [*_floats(props.get("緯度", ""))[:1], *_floats(props.get("經度", ""))[:1]]
+        xy = next((pair(c[0], c[1]) for c in (both, single) if len(c) == 2), None)
+        yield props, "", "", xy
+
+
 def parse_airraid(
     kml: bytes, county: str, bounds: Boundaries, cache: dict[str, tuple[float, float]]
+) -> tuple[list[AirRaid], Counter[str]]:
+    return parse_marks(placemarks(kml), county, bounds, cache)
+
+
+def parse_marks(
+    marks: Iterable[Mark], county: str, bounds: Boundaries, cache: dict[str, tuple[float, float]]
 ) -> tuple[list[AirRaid], Counter[str]]:
     rows: list[AirRaid] = []
     dropped: Counter[str] = Counter()
     seen: set[tuple[str, float | None, float | None]] = set()
-    for props, title, addr_tag, xy in placemarks(kml):
+    for props, title, addr_tag, xy in marks:
         props = {re.sub(r"^unnamed\((\d+)\)$", r"unnamed (\1)", k): v for k, v in props.items()}
         raw_addr = next((v for v in [props.get(k, "") for k in ADDR_KEYS] + [addr_tag] if clean_address(v)), "") or (title if re.search(r"[路街巷村里].*號", title) else "")
         address = clean_address(raw_addr)

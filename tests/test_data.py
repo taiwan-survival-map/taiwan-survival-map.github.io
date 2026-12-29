@@ -19,7 +19,8 @@ import build_handbook  # noqa: E402
 import fetch_data  # noqa: E402
 from build_data import CODES, UNCONFIRMED  # noqa: E402
 from geo import Boundaries  # noqa: E402
-from normalize import PERSON, is_military, parse_shelters, parse_signals, public_name, to_floor  # noqa: E402
+import snapshot  # noqa: E402
+from normalize import PERSON, csv_marks, parse_marks, is_military, parse_shelters, parse_signals, public_name, to_floor  # noqa: E402
 
 DATA = ROOT / "site" / "data"
 # 2026-12-27 民眾在開放平臺回報、座標明顯有誤的官方序號
@@ -164,6 +165,45 @@ def test_signal_parser_and_file_choice() -> None:
     assert (s.name, s.carriers, s.lat, s.lng) == ("測試點", "中華", 23.47, 120.95)
     items = [{"FileName": f"山區手機可通訊點標示{n}"} for n in ("1131", "1131_SHP", "1151_SHP", "1151", "1142")]
     assert fetch_data.newest_kml(items)["FileName"].endswith("1151")
+
+
+TAIPEI_CSV = """類別,建築物名稱,電腦編號,村里別,地址,緯經度,地下樓層數,可容納人數,轄管分局,備註
+一般住宅,公寓,A1,大有里,臺北市大同區涼州街116號,"25.060459,121.509074",B01,42,大同分局,
+一般住宅,王大明住宅,A2,大有里,臺北市大同區環河北路一段343號,"25.060258,121.508605",B01,234,大同分局,聯絡人王大明 0912555001
+"""
+CHANGHUA_CSV = """電腦編號,建築物名稱,縣市,鄉鎮市區,村里別,地址(街道名稱),地址(巷),地址(弄),地址(號),地址(附號),緯度,經度,地下避難樓層,容量人數,轄管分局,備註
+J1,公寓,彰化縣,彰化市,西興里,西興東路,21,,7,2,24.076185,120.534584,1,24,彰化分局,
+"""
+
+
+def test_county_csv_formats(bounds: Boundaries) -> None:
+    """標題列照 2026-12-29 讀到的官方檔；第二列的屋主是假的，用來確認姓名電話不會留下。"""
+    (a, b), _ = parse_marks(csv_marks(TAIPEI_CSV), "臺北市", bounds, {})
+    assert (a.town, a.name, a.address, a.floor, a.capacity, a.lat, a.lng, int(a.quality)) == ("大同區", "公寓", "臺北市大同區涼州街116號", "B1", 42, 25.060459, 121.509074, 0)
+    assert b.name == "一般住宅" and "王大明" not in b.model_dump_json() and "0912" not in b.model_dump_json()
+    [c], _ = parse_marks(csv_marks(CHANGHUA_CSV), "彰化縣", bounds, {})
+    assert (c.address, c.floor, c.capacity, c.lat, int(c.quality)) == ("彰化縣彰化市西興里西興東路21巷7號之2", "B1", 24, 24.076185, 0)
+
+
+def test_county_file_replaces_only_when_plausible(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(snapshot, "SNAP", tmp_path)
+    head, row = TAIPEI_CSV.splitlines()[:2]
+    many = lambda n, xy="25.060459,121.509074": "\n".join([head] + [row.replace("116號", f"{i}號").replace("25.060459,121.509074", xy) for i in range(1, n + 1)])  # noqa: E731
+    old, _ = parse_marks(csv_marks(many(100)), "臺北市", Boundaries(DATA / "towns-10t.json"), {})
+    path = tmp_path / "airraid" / "臺北市.csv"
+    snapshot.write_csv(path, old)
+    (tmp_path / "sources.json").write_text('{"airraid": {"as_of": "2025-06-19", "raw": 100, "dropped": {}}}', encoding="utf-8")
+    before = path.read_bytes()
+    for bad in (many(60), many(100, "23.5,120.4"), "a,b\n1,2\n"):  # 筆數大減、座標在別的縣市、格式全變
+        with pytest.raises(ValueError):
+            snapshot.save_airraid_county("臺北市", bad, "x")
+    with pytest.raises(ValueError):
+        snapshot.save_airraid_county("金門縣", many(100), "x")
+    assert snapshot.save_airraid_county("臺北市", many(90), "x", write=False) == 90 and path.read_bytes() == before
+    for n in (90, 95):  # 每個月換一次，總數不會越加越多
+        assert snapshot.save_airraid_county("臺北市", many(n), "2027-01-02 下載") == n
+        info = json.loads((tmp_path / "sources.json").read_text(encoding="utf-8"))["airraid"]
+        assert info["as_of"] == "2025-06-19" and info["counties"]["臺北市"] == {"as_of": "2027-01-02 下載", "raw": n, "base": 100}
 
 
 def test_privacy_page_lists_every_external_host() -> None:
