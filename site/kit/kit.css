@@ -15,7 +15,7 @@
 #kit .scope{position:relative;width:min(76vw,300px);margin:18px auto 10px}
 #kit .turn{overflow:hidden}#kit .dial{display:block;width:100%;height:auto}
 #kit .lubber{position:absolute;left:50%;top:-12px;margin-left:-9px;border:9px solid transparent;border-top:14px solid currentColor;border-bottom:0}
-#kit .plate{fill:light-dark(#f3f4f2,#1d211e);stroke:var(--ink);stroke-width:3}#kit .ticks{stroke:var(--ink);stroke-width:2}
+#kit .plate{fill:light-dark(#f3f4f2,#1d211e);stroke:var(--ink);stroke-width:3}#kit .ticks{stroke:var(--ink);stroke-width:2}#kit .ticks .main{stroke-width:4}
 #kit .north{fill:#b42318}#kit .south{fill:light-dark(#8d938e,#7d857f)}
 #kit .dial text{fill:var(--ink);font-size:20px;font-weight:700;text-anchor:middle}#kit .dial .n{fill:light-dark(#b42318,#ff9d92)}
 #kit .way{margin:0!important;text-align:center;font-size:2.25rem;line-height:1.2;font-weight:700}#kit .deg,#kit .say{text-align:center}#kit .say{min-height:1.6em;font-weight:700}

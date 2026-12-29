@@ -144,9 +144,33 @@ test('盤面只看翻過幾張小卡；沒練過也能用全部工具；練習�
   await ctx.close();
 });
 
+// 分別拍「只有字」和「只有刻度、指針、外框」，量兩者最近差幾個像素。用真的墨跡，不用字框
+const clearance = async (page) => {
+  const shoot = async (hide) => {
+    const tag = await page.addStyleTag({ content: `#kit .dial{transform:none!important}#kit .dial *{transition:none!important}#kit .plate{fill:none!important}#kit .scope,#kit{background:#fff!important}#kit .dial :is(text,path,circle){fill:#000!important;stroke:none}#kit .dial :is(.plate,.ticks path){stroke:#000!important}#kit .dial .plate{fill:none!important}#kit .lubber{visibility:hidden}${hide}{visibility:hidden!important}` });
+    const png = (await page.locator('#kit .dial').screenshot()).toString('base64');
+    await tag.evaluate((n) => n.remove());
+    return png;
+  };
+  const words = await shoot('#kit .dial :is(path,circle)'), marks = await shoot('#kit .dial text');
+  return page.evaluate(async ([a, b]) => {
+    const ink = async (png) => {
+      const img = new Image(); img.src = `data:image/png;base64,${png}`; await img.decode();
+      const c = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height }), x = c.getContext('2d'); x.drawImage(img, 0, 0);
+      const { data } = x.getImageData(0, 0, c.width, c.height), out = [];
+      for (let i = 0; i < data.length; i += 4) if (data[i] < 128) out.push([(i / 4) % c.width, Math.floor(i / 4 / c.width)]);
+      return { out, w: c.width };
+    };
+    const w = await ink(a), m = await ink(b), far = 12, set = new Set(m.out.map(([x, y]) => y * m.w + x));
+    let near = far;
+    for (const [x, y] of w.out) for (let dy = -far; dy <= far; dy++) for (let dx = -far; dx <= far; dx++) if (set.has((y + dy) * m.w + x + dx)) near = Math.min(near, Math.hypot(dx, dy));
+    return { gap: (near * 200) / w.w, words: w.out.length, marks: m.out.length };
+  }, [words, marks]);
+};
+
 test('斷網也能開；360 寬、大字不會左右捲動，按鈕夠大，沒有無障礙嚴重問題', async () => {
-  const s = await serve(), rows = [];
-  for (const o of [{ width: 390 }, { width: 360, height: 640, colorScheme: 'dark', big: true }]) {
+  const s = await serve(), rows = [], gaps = [];
+  for (const o of [{ width: 390 }, { width: 320, height: 568 }, { width: 360, height: 640, colorScheme: 'dark', big: true }]) {
     const { ctx, page } = await openIn(browser, s.url, { sw: 'allow', bypassCSP: true, ...o });
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
     if (o.big) await page.click('.head [data-size=large]');
@@ -159,11 +183,14 @@ test('斷網也能開；360 寬、大字不會左右捲動，按鈕夠大，沒�
     };
     await kit(page, 'lamp'); await check('信號燈'); await page.click('[data-go]'); await check('信號燈閃'); await page.click('.halt'); await page.click('[data-kit-close]'); await page.waitForTimeout(100);
     await kit(page, 'compass'); await check('指南針說明'); await page.click('[data-go]'); await turn(page, 40);
-    for (const b of await page.locator('[data-dial]').all()) { await b.click(); await check(`指南針 ${await b.innerText()}`); }
+    for (const b of await page.locator('[data-dial]').all()) {
+      await b.click(); await check(`指南針 ${await b.innerText()}`);
+      const c = await clearance(page); assert.ok(c.words > 300 && c.marks > 300, JSON.stringify(c)); assert.ok(c.gap >= 3, `${await b.innerText()}：字和刻度只差 ${c.gap.toFixed(1)}`); gaps.push(c.gap);
+    }
     await page.click('[data-kit-close]'); await page.waitForTimeout(100); await page.click('[data-key=mountain]'); await page.click('#t-guide'); await page.waitForTimeout(100);
     await thunder(page); await check('計時'); await page.click('[data-heard]'); await check('計時中');
     await ctx.close();
   }
   await s.stop();
-  await writeFile(new URL('../02_data/kit_check.json', import.meta.url), `${JSON.stringify({ 說明: '由 tests/kit.test.mjs 產生', 斷網能開: true, 每秒最多閃: 1, 存下的方向讀數: 0, 看過的畫面: rows.length, 無障礙嚴重問題: 0, 沒有測的: ['實體手機的磁力計', '實體手機的螢幕常亮', '夜間多遠看得到閃光'] }, null, 1)}\n`);
+  await writeFile(new URL('../02_data/kit_check.json', import.meta.url), `${JSON.stringify({ 說明: '由 tests/kit.test.mjs 產生', 斷網能開: true, 每秒最多閃: 1, 存下的方向讀數: 0, 看過的畫面: rows.length, 無障礙嚴重問題: 0, 盤面的字離刻度最近: Number(Math.min(...gaps).toFixed(1)), 沒有測的: ['實體手機的磁力計', '實體手機的螢幕常亮', '夜間多遠看得到閃光'] }, null, 1)}\n`);
 });
