@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { HOSTS } from '../site/js/privacy.js';
+import { HOSTS, PRIVACY } from '../site/js/privacy.js';
 import { PLATFORMS, SUPPORT_URL, support, supportHtml } from '../site/js/support.js';
 
 test('贊助網址：留空或貼錯都不產生連結', () => {
@@ -12,4 +12,7 @@ test('贊助網址：留空或貼錯都不產生連結', () => {
   assert.deepEqual(support('https://portaly.cc/some-one/support?x=1'), { link: 'https://portaly.cc/some-one/support?x=1', name: 'Portaly' });
   assert.match(supportHtml(support('https://portaly.cc/some-one/support')), /target="_blank" rel="noopener noreferrer"[\s\S]*會開啟Portaly的付款頁/);
 });
-test('隱私說明列出的贊助平台和程式一致', () => assert.deepEqual([...HOSTS.pay].sort(), Object.keys(PLATFORMS).sort()));
+test('隱私說明列出的贊助平台和程式一致，文字沒有漏填的變數', () => {
+  assert.deepEqual([...HOSTS.pay].sort(), Object.keys(PLATFORMS).sort());
+  assert.ok(!PRIVACY.includes('${'));
+});
