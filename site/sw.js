@@ -1,5 +1,5 @@
 // 離線用。此檔由 01_src/build_sw.py 產生，不要直接改 site/sw.js。
-const SHELL = 'survival-shell-28d112413600';
+const SHELL = 'survival-shell-9279a6bf58d1';
 const COUNTY = 'survival-county';
 const TILES = 'survival-tiles';
 const DRILL = 'survival-drill';

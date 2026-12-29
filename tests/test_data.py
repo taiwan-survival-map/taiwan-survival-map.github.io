@@ -366,3 +366,20 @@ def test_same_building_rule_is_strict() -> None:
     assert not same_building(same.model_copy(update={"floor": "B1"}), now)  # 樓層不同
     assert not same_building(same.model_copy(update={"lat": 25.0320}), now)  # 太遠
     assert split([same], [now]) == ([], [(same, now)]) and split([same], []) == ([same], [])
+
+
+def test_handbook_lists_and_tables_are_not_glued() -> None:
+    """「懷疑自己站在雷區」曾經和上一段黏成一段。原稿有幾個項目、幾列表格，網頁就要有幾個。"""
+    text = build_handbook.SRC.read_text(encoding="utf-8")
+    book = build_handbook.build(text)
+    pages = [book["intro"]] + [c["html"] for c in book["chapters"]] + [s["html"] for c in book["chapters"] for s in c["sections"]]
+    joined = "\n".join(pages)
+    assert joined.count("<li>") == len(re.findall(r"^\s*(?:[-*+]|\d+\.)\s", text, flags=re.M))
+    assert joined.count("<tr>") == len(re.findall(r"^\|(?!\s*:?-)", text, flags=re.M))
+    assert not re.search(r"(?:^|>|\n)\s*(?:[-*+]|\d+\.) |\*\*", joined)
+
+
+def test_tidy_lists_changes_spacing_only() -> None:
+    text = "- 甲\n\n  續段\n- 乙\n\n一般段落\n- 丙"
+    assert "".join(build_handbook.tidy_lists(text).split()) == "".join(text.split())
+    assert build_handbook.to_html(text).count("<li>") == 3
