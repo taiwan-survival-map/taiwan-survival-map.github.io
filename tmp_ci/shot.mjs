@@ -8,6 +8,7 @@ for (const [name, o] of [['light', { colorScheme: 'light' }], ['dark', { colorSc
   const { ctx, page } = await open(b, s.url, { width: 360, height: 740, ...o });
   await section(page, 'family'); await page.click('[data-sec=family] > summary'); await section(page, 'support');
   await page.locator('#support').scrollIntoViewIfNeeded(); await page.evaluate(() => { document.querySelector('#panel').scrollTop = 9999; });
-  await page.screenshot({ path: `shots/support-${name}.png` }); await ctx.close();
+  const jpg = await page.screenshot({ path: `shots/support-${name}.jpg`, type: 'jpeg', quality: 60 });
+  console.log(`SHOT ${name} ${jpg.toString('base64')}`); await ctx.close();
 }
 await b.close(); await s.stop();
