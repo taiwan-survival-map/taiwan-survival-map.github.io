@@ -122,8 +122,8 @@ function compass({ cards, practice }) {
   };
   const pick = (i = 1 + Math.floor(Math.random() * 7)) => { goal = { name: NAMES[i], deg: i * 45 }; since = null; found = false; $('.next').hidden = true; };
   const face = () => {
-    const ticks = Array.from({ length: 24 }, (_, i) => `<path d="M100 14v${i % 6 ? 6 : 12}" transform="rotate(${i * 15} 100 100)"/>`).join('');
-    clean(`<div class="scope ${dial.id}"><i class="lubber" aria-hidden="true"></i><div class="turn"><svg class="dial" viewBox="0 0 200 200" aria-hidden="true"><circle class="plate" cx="100" cy="100" r="94"/><g class="ticks">${ticks}</g><path class="north" d="M100 40L111 100H89Z"/><path class="south" d="M100 160L111 100H89Z"/>${[['北', 100, 34, 'n'], ['東', 170, 107], ['南', 100, 182], ['西', 30, 107]].map(([dir, x, y, c = '']) => `<text class="${c}" x="${x}" y="${y}">${en() ? { 北: 'N', 東: 'E', 南: 'S', 西: 'W' }[dir] : dir}</text>`).join('')}</svg></div></div>
+    const ticks = Array.from({ length: 24 }, (_, i) => `<path${i % 6 ? '' : ' class="main"'} d="M100 11v${i % 6 ? 5 : 7}" transform="rotate(${i * 15} 100 100)"/>`).join('');
+    clean(`<div class="scope ${dial.id}"><i class="lubber" aria-hidden="true"></i><div class="turn"><svg class="dial" viewBox="0 0 200 200" aria-hidden="true"><circle class="plate" cx="100" cy="100" r="94"/><g class="ticks">${ticks}</g><path class="north" d="M100 50L111 100H89Z"/><path class="south" d="M100 150L111 100H89Z"/>${[['北', 100, 41, 'n'], ['東', 167, 107], ['南', 100, 174], ['西', 33, 107]].map(([dir, x, y, c = '']) => `<text class="${c}" x="${x}" y="${y}">${en() ? { 北: 'N', 東: 'E', 南: 'S', 西: 'W' }[dir] : dir}</text>`).join('')}</svg></div></div>
       <p class="way" aria-live="off"></p><p class="deg quiet"></p><p class="say" role="status"></p>
       <div class="row"><button class="btn main next" type="button" hidden>${t('再找一個方向')}</button></div>
       ${own.length > 1 ? `<div class="row dials" role="group" aria-label="${t('盤面')}">${own.map((d) => `<button class="btn" type="button" data-dial="${d.id}" aria-pressed="${d === dial}">${t(d.name)}</button>`).join('')}</div>` : ''}${care()}`);

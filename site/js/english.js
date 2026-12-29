@@ -111,7 +111,7 @@ export const ROUTES = [
   [/mushroom|(ate|eaten|eat) .*(plant|berr|poison)/, [['食物：不採、不食/']], true],
 ];
 const norm = (s) => s.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
-/** 回傳 { hits, absent }。absent 是 true 時，畫面先給 119。chapterAt 把「章/節」換成手冊位置。 */
+/** 回傳 { hits, absent, sure, known }。absent 是 true 時，畫面先給 119；sure 是按送出可以直接打開；known 是對照表有寫。chapterAt 把「章/節」換成手冊位置。 */
 export function find(text, chapterAt) {
   const q = norm(text), route = ROUTES.find(([re]) => re.test(q));
   const card = (id) => {
@@ -125,7 +125,7 @@ export function find(text, chapterAt) {
   let hits = route ? route[1].map((x) => (Array.isArray(x) ? chinese(x) : card(x))).filter(Boolean) : [];
   const guessed = !route && q.length > 2;
   if (guessed) hits = eng().topics.filter((x) => norm(x.title).includes(q)).map((x) => card(x.id));
-  return { hits, absent: !hits.length || guessed || !!route?.[2] };
+  return { hits, known: !!route, sure: !!route && !route[2] && hits.length > 0, absent: !hits.length || guessed || !!route?.[2] };
 }
 /** 英文地名：「Daan」「taipei city」都找得到，只比字首，免得急救用字碰巧對到地名 */
 const flat = (s) => s.toLowerCase().replace(/[’'\s-]/g, '');

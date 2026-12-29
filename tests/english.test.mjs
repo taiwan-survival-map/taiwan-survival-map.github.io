@@ -174,6 +174,20 @@ test('用英文搜尋：常見說法先給對的做法；沒有的，第一眼�
   await ctx.close();
 });
 
+test('英文按送出：有做法和地名就打開；沒有的停在 119，不打開別的做法', async () => {
+  const { ctx, page } = await open();
+  await english(page);
+  for (const q of ['stroke', 'heart attack', 'burn', 'CPR', 'allergic reaction', 'gas leak', 'altitud', 'aaaa']) {
+    await page.fill('#q', q); await page.press('#q', 'Enter'); await settle(page);
+    assert.ok(await page.locator('#results .none a[href="tel:119"]').isVisible(), q);
+    assert.match(await panel(page), /^War: what to do first/, q);
+  }
+  await page.fill('#q', 'stroke'); assert.doesNotMatch(await page.locator('#results').innerText(), /heat/i);
+  await page.fill('#q', 'snake bite'); await page.press('#q', 'Enter'); await settle(page); assert.match(await panel(page), /^Snake bite/);
+  await page.fill('#q', 'Daan'); await page.press('#q', 'Enter'); await page.click('#t-near'); await page.waitForSelector('.near button'); assert.match(await panel(page), /Near Da'an District/);
+  await ctx.close();
+});
+
 test('每個第一個動作和主題在英文裡都打得開，來源連結都是 https', async () => {
   const { ctx, page, errors } = await open();
   await english(page);

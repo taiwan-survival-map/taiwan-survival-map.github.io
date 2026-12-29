@@ -402,8 +402,10 @@ function firstChapter(when) {
   }
   return ['c1', -1];
 }
+let direct = false; // 按送出時可不可以直接打開第一條
 function search(text) {
   const box = $('#results'), q = norm(text.trim());
+  hits = []; direct = false;
   box.hidden = !q;
   if (!q) return;
   const xy = parseLatLng(text);
@@ -411,17 +413,23 @@ function search(text) {
   // 英文介面打英文時，做法和地名都用英文找；打中文照樣找得到
   const latin = en() && !/[\u3400-\u9fff]/.test(text);
   const towns = (latin ? english.towns(text) : db.towns.filter((x) => (x.county + x.name).includes(q)).slice(0, 6)).map((x) => ({ title: en() ? data.townText(x) : x.county + x.name, sub: t('鄉鎮市區'), lat: x.center[0], lng: x.center[1], zoom: 13 }));
-  const guide = xy ? { hits: [], absent: false } : latin ? english.find(text, sectionAt) : findGuide(db.handbook, text, towns.length ? 2 : 4);
+  const guide = xy ? { hits: [], absent: false, sure: false } : latin ? english.find(text, sectionAt) : findGuide(db.handbook, text, towns.length ? 2 : 4);
   const how = guide.hits.map((h) => { const x = en() && h.type === 'first' && db.english.first[h.title]; return x ? { type: 'card', card: `when:${h.title}`, title: x.title, sub: x.lines.map((l) => l.en ?? l.zh).join(' ') } : h; });
   // 防空避難點只找已經載入的縣市，名字開頭符合的排前面
   const air = q.length < 2 ? [] : [...db.air.values()].flat().filter((r) => !GENERIC.test(r[2]) && norm(r[2]).includes(q)).sort((a, b) => norm(a[2]).indexOf(q) - norm(b[2]).indexOf(q) || b[5] - a[5]).slice(0, 6);
   hits = [...coord, ...(latin ? [...how, ...towns] : [...towns, ...how]), ...air.map((r) => ({ title: r[2], sub: `${t('防空避難，')}${r[3]}`, lat: r[0], lng: r[1], zoom: 16, air: r }))];
   for (const r of db.shelters) { if (hits.length >= 24) break; if (norm(r[2] + r[3] + r[4]).includes(q)) hits.push({ title: r[2], sub: `${t('收容處所，')}${r[3]}${r[4]}`, lat: r[0], lng: r[1], zoom: 16, row: r }); }
   const lost = q.length > 1 ? db.noloc.filter((r) => norm(r[0] + r[1] + r[2]).includes(q)).slice(0, 5) : [];
+  direct = latin ? !!coord.length || guide.sure || (!!towns.length && !how.length && !guide.known)
+    : !!(coord.length || towns.length) || (!guide.absent && (guide.sure || !how.length));
+  // 打的是避難點或收容所的名稱，手冊只是剛好有同樣的字：地點排前面，按送出就去那裡
+  const spots = hits.filter((h) => h.air || h.row);
+  if (!direct && !guide.absent && q.length > 2 && spots.length) { hits = [...spots, ...how]; direct = true; }
+  if (q.length < 2) direct = false; // 一個字太含糊，讓人自己選
   // 手冊沒有的急症，或什麼都找不到：第一眼就要看到 119
   const none = !hits.length && !lost.length, said = esc(text.trim());
-  const why = latin && !how.length ? (hits.length ? '' : t('還沒有「{q}」的英文做法。', { q: said })) : !guide.absent ? (none ? t('找不到。') : '') : how.length ? t('手冊沒有專門寫「{q}」，下面是最接近的。', { q: said }) : t('手冊沒有「{q}」的做法。', { q: said });
-  const sos = why ? `<div class="none"><p>${why}${t('緊急時打 119。')}</p><a class="btn sos" href="tel:119">${t('打 119')}</a></div>` : '';
+  const why = latin && !how.length ? (hits.length && !guide.known ? '' : t('還沒有「{q}」的英文做法。', { q: said })) : !guide.absent ? (none ? t('找不到。') : '') : how.length ? t('手冊沒有專門寫「{q}」，下面是最接近的。', { q: said }) : t('手冊沒有「{q}」的做法。', { q: said });
+  const sos = why ? `<div class="none" tabindex="-1"><p>${why}${t('緊急時打 119。')}</p><a class="btn sos" href="tel:119">${t('打 119')}</a></div>` : '';
   box.innerHTML = sos + hits.map((h, i) => `<button type="button" data-hit="${i}" class="${h.type === 'first' || (h.card ?? '').startsWith('when:') ? 'act' : ''}">${mixed(h.title)}<small>${mixed(h.sub)}</small></button>`).join('')
     + lost.map((r) => `<p>${zh(r[0])}<br><small>${t('收容處所，')}${zh(r[1] + r[2])}${t('。官方座標有誤，請用地址找。')}</small></p>`).join('')
     + (none && !guide.absent || (latin && none) ? `<p><small>${t(db.air.size ? '避難點只找得到附近縣市的。' : '要找避難點的名稱，先定位或搜尋鄉鎮，再搜尋一次。')}</small></p>` : '')
@@ -438,6 +446,16 @@ function openCard(id) {
   const at = english.sectionOf(id);
   const [chapter, section] = (at && sectionAt(...at.split('/'))) || firstChapter(id.slice(5));
   return openRead(chapter, section, id);
+}
+// 手冊沒有的說法，按送出停在這裡：打開沾到邊的內容，「手冊沒有」和 119 就不見了，人會照著做
+function submit() {
+  search($('#q').value);
+  if (direct) return choose(0);
+  const box = $('#results');
+  if (box.hidden) return;
+  box.scrollTop = 0;
+  $('#q').blur(); // 收起手機鍵盤，才看得到全部
+  box.querySelector('.none')?.focus();
 }
 function choose(i) {
   const h = hits[i];
@@ -589,7 +607,7 @@ async function start() {
   $('#layers').addEventListener('click', () => { const box = $('#layer-box'); box.hidden = !box.hidden; $('#layers').setAttribute('aria-expanded', String(!box.hidden)); });
   $('#layer-box').addEventListener('change', (e) => setLayer(e.target.dataset.layer, e.target.checked));
   $('#q').addEventListener('input', (e) => search(e.target.value));
-  $('#search').addEventListener('submit', (e) => { e.preventDefault(); choose(0); });
+  $('#search').addEventListener('submit', (e) => { e.preventDefault(); submit(); });
   $('#results').addEventListener('click', (e) => { if (e.target.closest('[data-lang]')) return switchLang('en'); const b = e.target.closest('[data-hit]'); if (b) choose(Number(b.dataset.hit)); });
   addEventListener('resize', () => snap(snapTo));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', view.recolor);

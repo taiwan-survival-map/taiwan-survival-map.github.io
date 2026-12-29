@@ -54,8 +54,8 @@ const ASK = [
   ['喝溪水', '處理', '煮沸'], ['溪水可以喝嗎', '處理', '煮沸'], ['海水突然退了', '海邊強烈搖晃、海水急退', '高處'], ['溪水變濁', '溪水變濁、漂來枝葉', '高處'], ['海水', '不能喝', ''],
   ['打雷', '打雷', '進建築或汽車'], ['被雷打', '打雷', '進建築或汽車', true], ['吃到毒菇', '食物：不採、不食', '儘快就醫'], ['有人被蛇咬', '蛇咬', '送醫'], ['瓦斯味', '出門前', '離開到戶外再打 119'],
   ['割傷', '大量出血', '打 119'], ['貓咬', '動物抓咬', '至少 15 分鐘'], ['海嘯警報', '海邊強烈搖晃、海水急退', '高處'],
-  ['中毒', '食物：不採、不食', '儘快就醫', true], ['地震', '海邊強烈搖晃、海水急退', '高處', true], ['沒有呼吸', '溺水者沒有呼吸', '打 119', true],
-  ...['骨折', '燒燙傷', '觸電', '昏倒', '火災'].map((q) => [q, undefined, '', true]),
+  ['中毒', '食物：不採、不食', '儘快就醫', true], ['火災', '走還是留', '立刻離開', true], ['地震', '海邊強烈搖晃、海水急退', '高處', true], ['沒有呼吸', '溺水者沒有呼吸', '打 119', true],
+  ...['骨折', '燒燙傷', '觸電', '昏倒'].map((q) => [q, undefined, '', true]),
 ];
 test('常見說法先給對的做法；手冊沒有的，第一眼是可以直接撥的 119', async () => {
   const { ctx, page, errors } = await open();
@@ -197,5 +197,55 @@ test('資料載入失敗時，119 還是按得到；演練中不會出現', asyn
   await page.evaluate(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); });
   await page.reload(); await until(page, /資料沒有載入/);
   assert.ok(await page.locator('#sos').isVisible()); assert.equal(await page.locator('#sos').getAttribute('href'), 'tel:119');
+  await ctx.close();
+});
+
+// 手冊沒有的急症和災害。前 33 個是 2026-12-30 用來找出問題的清單，後面是補的
+const NOT_IN_BOOK = '骨折 扭傷 脫臼 燒燙傷 燒傷 燙傷 燙到 觸電 電到 昏倒 暈倒 頭暈 火災 失火 起火 著火 噎到 哽塞 抽搐 癲癇 中風 心臟病 胸痛 過敏 氣喘 撞傷 車禍 墜落 摔倒 雷擊 心肺復甦 中毒 地震 '
+  + '颱風 淹水 停電 水災 山崩 休克 窒息 嗆到 濃煙 低血糖 糖尿病 臨盆 羊水破了 失去意識 叫不醒 呼吸困難 喘不過氣 槍傷 刺傷 斷指 凍傷 瓦斯爆炸 一氧化碳中毒 喝到漂白水 喝農藥 吃錯藥 車子落水 被壓住 受困 電梯受困 跌倒 衣服著火 '
+  + '燙傷喝水 被熱水燙到 觸電沒有呼吸 癲癇發抖 骨折流血 爆炸燒傷 燙傷怎麼辦 有人觸電 被電 有人被電 被電到 農藥 農藥中毒 殺蟲劑 老鼠藥 被農藥噴到';
+// 會被照著做而害人的內容：這些說法的畫面上不能出現
+const HARMFUL = [[/燙|燒傷/, /加熱|熱源|煮|泡 42/], [/觸電|電到/, /按壓|吹氣/], [/漂白水|農藥|錯藥/, /煮沸|每公升/], [/壓住|受困/, /用力壓/], [/抽搐|癲癇|中風|昏|暈|休克/, /加熱|失溫/]];
+const SEND = { Enter: (page) => page.press('#q', 'Enter'), 數字鍵盤的Enter: (page) => page.press('#q', 'NumpadEnter'), 手機的搜尋鍵: (page) => page.evaluate(() => document.querySelector('#search').requestSubmit()) };
+const shown = (page) => page.evaluate(() => { const r = document.querySelector('#results'), a = r.firstElementChild?.querySelector('a[href="tel:119"]'), b = a?.getBoundingClientRect(); return { open: !r.hidden, text: r.innerText, sos: !!b && document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2) === a, panel: document.querySelector('#panel h2').textContent, typing: document.activeElement.id === 'q', dial: document.activeElement.matches('a[href^="tel:"]') }; });
+test('手冊沒有的說法：打字和按送出都停在「手冊沒有」和 119，不打開別的做法，也不列會害人的內容', async () => {
+  const { ctx, page, errors } = await open();
+  assert.equal(await page.getAttribute('#q', 'enterkeyhint'), 'search');
+  const home = (await shown(page)).panel, keys = Object.values(SEND);
+  for (const [i, q] of NOT_IN_BOOK.split(' ').entries()) {
+    await page.fill('#q', q);
+    const typed = await shown(page);
+    assert.ok(typed.open && typed.sos, `${q}：打字後要看到 119`); assert.match(typed.text, /手冊沒有/, q);
+    for (const [when, bad] of HARMFUL) if (when.test(q)) assert.doesNotMatch(typed.text, bad, q);
+    await keys[i % keys.length](page);
+    const sent = await shown(page);
+    assert.deepEqual([sent.open, sent.sos, sent.text, sent.panel], [true, true, typed.text, home], `${q}：按送出`);
+    assert.deepEqual([sent.typing, sent.dial], [false, false], `${q}：收起鍵盤，再按一次 Enter 也不會撥號`);
+  }
+  for (const [name, send] of Object.entries(SEND)) { await page.fill('#q', '燙傷'); await send(page); const s = await shown(page); assert.ok(s.open && s.sos && s.panel === home, name); }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('手冊有的說法、地名和座標：按送出就打開；只在內文碰到的，讓人自己選', async () => {
+  const { ctx, page, errors } = await open({ geo: TAIPEI });
+  for (const [q, title] of [['蛇咬', '出事先做這五件事|山區|毒蛇|遇襲當下'], ['溪水可以喝嗎', '處理'], ['溺水昏倒', ''], ['空襲警報', ''], ['打雷', '打雷'], ['瓦斯味', '出門前'], ['中暑暈倒', '熱傷害'], ['困在沙洲', '溪水暴漲'], ['土石流', '土石流'], ['水裡有農藥', '處理'], ['失溫', '']]) {
+    await page.click('#t-guide'); await page.fill('#q', q); await page.press('#q', 'Enter');
+    await page.waitForFunction(() => document.querySelector('#results').hidden && [...document.querySelectorAll('#panel button')].some((b) => b.textContent === '返回'));
+    if (title) assert.match((await shown(page)).panel, new RegExp(title), q);
+    await page.press('#q', 'Enter'); assert.equal(await page.inputValue('#q'), ''); // 空的再按一次，不會又打開上一次的結果
+  }
+  for (const q of ['大安區', '25.04, 121.54']) {
+    await page.fill('#q', q); await page.press('#q', 'Enter');
+    assert.equal((await shown(page)).open, false, q);
+  }
+  // 名稱裡剛好有「山區」：去那個地點，不是打開手冊的「山區」
+  await page.fill('#q', '鳳山區公所大禮堂'); await page.press('#q', 'Enter'); await until(page, /鳳山區公所大禮堂/);
+  await page.click('#t-guide');
+  for (const q of ['頭痛', '落石', '帳篷', '電', '火', '血', '傷', '熱', '水', '被火']) {
+    await page.fill('#q', q); const list = (await shown(page)).text; await page.press('#q', 'Enter');
+    const s = await shown(page); assert.deepEqual([s.open, s.text], [true, list], q);
+  }
+  assert.deepEqual(errors, []);
   await ctx.close();
 });
