@@ -31,7 +31,7 @@ function describe(kind, r) {
   if (kind === 'airraid') {
     // 「一般住宅」這種類別不能拿來找地方，改用地址當標題
     const plain = !r[2] || GENERIC.test(r[2]);
-    return { name: plain && r[3] ? r[3] : r[2] || '防空避難處所', where: plain ? r[2] : r[3], more: [r[4] && `地下 ${r[4]}`, r[5] ? `可容納 ${r[5].toLocaleString()} 人` : '', r[7] || ''], rough: r[6] === 1 };
+    return { name: plain && r[3] ? r[3] : r[2] || '防空避難處所', where: plain ? r[2] : r[3], more: [r[4] && `地下 ${r[4]}`, r[5] ? `可容納 ${r[5].toLocaleString()} 人` : ''], rough: r[6] === 1, note: r[7] || '', unlisted: r[8] === 1 };
   }
   if (kind === 'shelter') return { name: r[2], where: r[3] + r[4], more: [r[7] & 1 ? '室內' : '', r[7] & 2 ? '室外' : '', r[7] & 4 ? '適合行動不便者' : '', r[5] ? `可收容 ${r[5].toLocaleString()} 人` : ''], rough: r[8] === 1, hazards: r[6] };
   if (kind === 'signal') return { name: r[2], where: [r[4], r[3]].filter(Boolean).join(' '), more: [r[5] ? `可通${r[5]}` : '沒有標示電信業者', r[6] && `位在${r[6]}`], rough: false };
@@ -51,10 +51,11 @@ function detailPanel() {
   const more = d.more.filter(Boolean);
   return `<h2>${esc(d.name)}</h2><p class="quiet">${label}</p>
     ${d.where ? `<p>${esc(d.where)}</p>` : ''}${more.length ? `<p>${more.map(esc).join(kind === 'signal' ? '</p><p>' : '、')}</p>` : ''}${far ? `<p>${far}</p>` : ''}
-    ${d.hazards ? `<p>適用：${esc(d.hazards)}</p>` : ''}
+    ${d.hazards ? `<p>適用：${esc(d.hazards)}</p>` : ''}${d.note ? `<p class="${d.unlisted ? 'warn' : 'quiet'}">${esc(d.note)}。</p>` : ''}
     <div class="row"><a class="btn main" target="_blank" rel="noopener" href="${mapLink(r[0], r[1])}">導航</a>${kind === 'meet' ? '' : '<button class="btn" type="button" data-do="meet">設為會合點</button>'}<button class="btn" type="button" data-do="back">返回</button></div>
     ${d.rough ? '<p class="warn">位置是概略的，請對照地址。</p>' : ''}
     ${kind === 'airraid' ? '<p class="quiet">平時可能上鎖，請先實地看過。</p>' : ''}${kind === 'shelter' ? '<p class="quiet">不一定有開設，以縣市公告為準。空襲時不要因為要去收容處所而離開掩蔽。</p>' : ''}${kind === 'signal' ? '<p class="quiet">天氣、地形和電力都會影響，到點也不保證打得通。</p>' : ''}
+    ${kind === 'meet' ? '' : `<p class="quiet">${esc(d.unlisted ? '資料：內政部警政署，2025-06-19' : data.origin(kind, r[0], r[1]))}</p>`}
     <p class="quiet">導航要有網路。沒有網路時，照方向和地址找。</p>`;
 }
 
@@ -96,7 +97,7 @@ function guide() {
   const large = store.get().text_size === 'large';
   return `<div class="head"><h2>${s.label}：第一個動作</h2><button class="btn" type="button" data-size="${large ? 'standard' : 'large'}">${large ? '字縮小' : '字放大'}</button></div>
     <ul class="first">${s.first.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul>
-    <p class="warn">內容整理自官方與醫療指引，急救數字對照過來源原句，沒有通讀全部原文。現場以 119 執勤員的指示為準。</p>
+    <p class="warn">每條後面的括號是來源，2026 年 12 月 29 日對照過原句。沒有括號的是整理或補充，沒有單獨來源。沒有通讀全部原文，現場以 119 執勤員的指示為準。</p>
     <h3>完整做法</h3>${pick(s.chapters)}<h3>查證與限制</h3>${pick(hb.reference)}`;
 }
 
@@ -106,16 +107,24 @@ async function near() {
   const { lat, lng } = here;
   const add = (title, kind, rows, empty) => lists.push(`<h3>${title}</h3>${rows.length ? `<ul class="near">${rows.map(({ d, r }) => {
     const x = describe(kind, r);
-    return `<li><button type="button" data-kind="${kind}" data-lat="${r[0]}" data-lng="${r[1]}"><i class="dot ${kind}"></i><b>${esc(x.name)}</b><span>${direction(lat, lng, r[0], r[1]).name}方<br>${formatDistance(d)}</span><small>${esc(x.where)}${x.rough ? '（位置概略）' : ''}</small></button></li>`;
+    return `<li><button type="button" data-kind="${kind}" data-lat="${r[0]}" data-lng="${r[1]}"><i class="dot ${kind}${x.unlisted ? ' unsure' : ''}"></i><b>${esc(x.name)}</b><span>${direction(lat, lng, r[0], r[1]).name}方<br>${formatDistance(d)}</span><small>${esc(x.where)}${x.rough ? '（位置概略）' : ''}${x.note && !x.unlisted ? '（依 8 月清冊）' : ''}</small></button></li>`;
   }).join('')}</ul>` : `<p class="quiet">${empty}</p>`}`);
   const air = async () => {
     const pad = 0.05, codes = data.countiesNear(lat - pad, lng - pad, lat + pad, lng + pad);
     const got = await Promise.allSettled(codes.map((c) => data.loadCounty(c.code)));
     const town = data.townAt(lat, lng), held = db.index.find((c) => c.county === town?.county && !c.bbox);
-    const rows = nearest(got.flatMap((g) => (g.status === 'fulfilled' ? g.value : [])), lat, lng, 6, 20000);
+    const all = got.flatMap((g) => (g.status === 'fulfilled' ? g.value : []));
+    const rows = nearest(all.filter((r) => r[8] !== 1), lat, lng, 6, 20000);
+    const unsure = nearest(all.filter((r) => r[8] === 1), lat, lng, 2, 1000);
     const missing = got.some((g) => g.status === 'rejected');
     add('防空避難設施', 'airraid', rows, held ? `${held.county}的資料授權還沒確認，請到<a href="https://adr.npa.gov.tw/" target="_blank" rel="noopener">警政署防空避難專區</a>查。`
       : missing ? '這一帶的資料還沒下載。連上網後，到「我的」下載這個縣市。' : '20 公里內沒有資料。照手冊找涵洞、地下道或橋墩。');
+    if (rows.length) {
+      const c = db.index.find((x) => x.county === town?.county && x.bbox);
+      if (c) lists.push(`<p class="quiet">${esc(data.origin('airraid', lat, lng))}。${c.fresh ? '' : '這一帶的資料比較舊，去之前先到警政服務 APP 確認。'}</p>${c.alert ? `<p class="warn">${esc(c.alert)}</p>` : ''}`);
+    }
+    if (unsure.length) add('現行清冊沒列的地點', 'airraid', unsure, '');
+    if (unsure.length) lists.push('<p class="warn">上面這幾處只在 2025 年 6 月的舊資料裡，可能已經撤除。去之前先確認，不要當成第一選擇。</p>');
     if (missing && rows.length) lists.push('<p class="quiet">隔壁縣市的資料還沒下載，可能有更近的。</p>');
   };
   const shelters = () => add('避難收容處所', 'shelter', nearest(db.shelters, lat, lng, 5, 50000), '50 公里內沒有收容處所。');

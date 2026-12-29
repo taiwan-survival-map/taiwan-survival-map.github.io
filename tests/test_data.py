@@ -9,6 +9,7 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -22,7 +23,7 @@ from build_data import CODES, UNCONFIRMED  # noqa: E402
 from geo import Boundaries  # noqa: E402
 import snapshot  # noqa: E402
 from models import AirRaid
-from normalize import PERSON, csv_marks, parse_marks, is_military, parse_shelters, parse_signals, public_name, to_floor  # noqa: E402
+from normalize import PERSON, csv_marks, parse_marks, parse_second_list, is_military, parse_shelters, parse_signals, public_name, strip_town, to_floor  # noqa: E402
 
 DATA = ROOT / "site" / "data"
 # 2026-12-27 民眾在開放平臺回報、座標明顯有誤的官方序號
@@ -58,7 +59,7 @@ def test_every_airraid_point_is_in_its_county(bounds: Boundaries) -> None:
             assert c["county"] in UNCONFIRMED
             continue
         rows = load(f"airraid/{c['code']}.json")
-        assert len(rows) == c["n"]
+        assert sum(len(r) < 9 for r in rows) == c["n"]  # 現行清冊沒列的另外標，不算進數量
         assert all(bounds.near(c["county"], r[0], r[1]) for r in rows), c["county"]
 
 
@@ -233,10 +234,101 @@ def test_privacy_page_lists_every_external_host() -> None:
 def test_taipei_metro_stations_are_not_lost() -> None:
     """2026-12-29 換臺北市新檔時掉了 35 座捷運站。這些是最大的地下避難點，每次更新都要還在，並註明依據。"""
     official = build_data.load(AirRaid, ROOT / "02_data" / "snapshot" / "airraid" / "臺北市.csv")
-    full = build_data.add_supplement("臺北市", official)
-    assert build_data.add_supplement("臺北市", full) == full  # 不會重複加
+    path = build_data.SUPPLEMENT / "臺北市.csv"
+    full = build_data.add_missing(official, path)
+    assert build_data.add_missing(full, path) == full  # 不會重複加
     rest = [r for r in official if not ("捷運" in r.name and "站" in r.name)]
-    assert len(build_data.add_supplement("臺北市", rest)) == len(rest) + 42
+    added = build_data.add_missing(rest, path)[len(rest):]
+    assert sum(r.name.startswith("捷運") for r in added) == 42
     shown = {r[2]: r for r in load("airraid/63000.json")}
     assert {"捷運台北車站", "捷運龍山寺站", "西門捷運站", "捷運南港站"} <= shown.keys()
     assert "8 月清冊" in shown["捷運台北車站"][7] and len(shown["西門捷運站"]) == 7
+
+
+def spot(**kw: Any) -> AirRaid:
+    return AirRaid(**{"county": "臺北市", "town": "大安區", "name": "一般住宅", "address": "臺北市大安區信義路四段6號", "capacity": 100, "lat": 25.03, "lng": 121.54, **kw})
+
+
+def test_range_address_matches_both_ends() -> None:
+    """遠東大飯店舊檔寫 205-207 號、8 月清冊寫 205 號和 207 號，是同一棟。"""
+    a = build_data.keys(spot(county="臺北市", town="大安區", address="臺北市大安區敦化南路二段205-207號"))
+    for n in (205, 207):
+        assert build_data.key(spot(county="臺北市", town="大安區", address=f"敦化南路二段{n}號")) in a
+    assert build_data.key(spot(county="臺北市", town="大安區", address="敦化南路二段201號")) not in a
+
+
+def test_ledger_covers_every_source() -> None:
+    """手冊加了新來源卻沒有登記原句，就要失敗。"""
+    import ledger
+
+    assert ledger.main() == 0
+
+
+@pytest.mark.parametrize(("a", "b", "same"), [
+    ("彰化縣彰化市光南里南郭路1段326號", "彰化縣彰化市南郭路一段326號", True),
+    ("鹿港鎮頂厝里長安路125號", "彰化縣鹿港鎮長安路125號", True),
+    ("彰化縣員林市中山路2段51、49號", "彰化縣員林市中山路二段51號", True),
+    ("彰化縣鹿港鎮中正路588號", "彰化縣員林市中正路588號", False),
+    ("彰化縣彰化市中山路2段187號", "彰化縣彰化市中山路3段187號", False),
+])
+def test_address_key(a: str, b: str, same: bool) -> None:
+    ka, kb = (build_data.key(spot(county="彰化縣", town="", address=x)) for x in (a, b))
+    assert (ka == kb) is same
+
+
+def test_listed_needs_similar_size_when_only_near() -> None:
+    now = build_data.Listed([spot(capacity=50)])
+    near = {"address": "臺北市大安區信義路四段99號", "lat": 25.03005}
+    assert now.has(spot(**near)) and not now.has(spot(**near, capacity=5000))  # 大型場所旁邊的小地下室不算同一處
+    assert now.has(spot(capacity=5000)) and not now.has(spot(address="臺北市大安區信義路四段99號", lat=25.04))
+
+
+def test_unlisted_points_are_flagged() -> None:
+    """舊檔有、現行清冊沒有的大型或公共場所要標明，不能和現行避難點混在一起。"""
+    for name, code in (("臺北市", "63000"), ("彰化縣", "10007"), ("嘉義市", "10020")):
+        rows = load(f"airraid/{code}.json")
+        old = [r for r in rows if len(r) > 8]
+        assert old and all(r[8] == 1 and "去之前先確認" in r[7] for r in old)
+        now = build_data.Listed([spot(county=name, town="", name=r[2], address=name + r[3], capacity=r[5], lat=r[0], lng=r[1]) for r in rows if len(r) < 9])
+        assert not [r for r in old if now.has(spot(county=name, town="", name=r[2], address=name + r[3], capacity=r[5], lat=r[0], lng=r[1]))]
+        assert next(c for c in load("airraid-index.json") if c["county"] == name)["n"] == len(rows) - len(old)
+
+
+def test_shelter_address_has_no_repeated_town() -> None:
+    rows = load("shelters.json")["rows"]
+    assert not [r[3] + r[4] for r in rows if r[4].startswith((r[3], r[3][:3]))]
+    assert strip_town("臺北市大同區長安西路37之1號", "臺北市大同區") == "長安西路37之1號"
+    assert strip_town("觀音鄉樹林村1號", "桃園市觀音區") == "樹林村1號"
+    assert strip_town("東區東門路1號", "臺南市東區") == "東門路1號" and strip_town("牡丹路93號", "屏東縣牡丹鄉") == "牡丹路93號"
+
+
+SECOND_CSV = """項次,行政區,分局,名稱,里別,地址,地下層數位址,容納人數,座標x,座標y,場所名稱
+1,南港區,南港分局,捷運車站,新富里,臺北市南港區研究院路一段1號,1、2、3,27596,121.616829,25.054857,南港展覽館站
+2,大安區,大安分局,供公眾使用建築物,全安里,臺北市大安區敦化南路二段205號,1,13046,121.549533,25.026107,遠東大飯店
+3,大安區,大安分局,一般住宅,某里,臺北市大安區信義路四段6號,1,100,121.54,25.03,王大明0912345678
+"""
+
+
+def test_second_list_only_reports(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, bounds: Boundaries) -> None:
+    rows = parse_second_list(SECOND_CSV, "臺北市", bounds, "依據")
+    assert [(r.name, r.floor, r.capacity) for r in rows] == [("捷運南港展覽館站", "B1–B3", 27596), ("遠東大飯店", "B1", 13046), ("一般住宅", "B1", 100)]
+    assert "王大明" not in "".join(r.model_dump_json() for r in rows)
+    monkeypatch.setattr(snapshot, "SNAP", tmp_path)
+    monkeypatch.setattr(snapshot, "SUPPLEMENT", tmp_path / "none")
+    monkeypatch.setattr(snapshot, "ROOT", tmp_path)
+    snapshot.write_csv(tmp_path / "airraid" / "臺北市.csv", [spot()])
+    with pytest.raises(ValueError):
+        snapshot.compare_second_list("臺北市", SECOND_CSV, "依據")
+    assert snapshot.compare_second_list("臺北市", SECOND_CSV, "依據", minimum=1, stations=1) == 2
+    out = tmp_path / "02_data" / "verify" / "第二份清冊有現行沒有_臺北市.csv"
+    assert "南港展覽館" in out.read_text(encoding="utf-8")
+
+
+def test_update_failures_and_swings_are_visible(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(snapshot, "LOG", tmp_path / "update_log.json")
+    monkeypatch.setattr(fetch_data, "SNAP", tmp_path)
+    assert snapshot.log_update("shelter", "2027-01-02", 1000, 1020) == "" and fetch_data.check() == 0
+    assert "變動大" in snapshot.log_update("嘉義市", "2027-01-02", 2530, 2101) and fetch_data.check() == 1
+    assert "沒有成功" in snapshot.log_update("嘉義市", "2027-02-02", 2101, 2101, "ConnectError") and fetch_data.check() == 1
+    snapshot.log_update("嘉義市", "2027-03-02", 2101, 2100)
+    assert fetch_data.check() == 0

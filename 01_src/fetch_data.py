@@ -19,7 +19,7 @@ from typing import Awaitable, Callable
 import httpx
 
 from normalize import html_fields
-from snapshot import SNAP, count_rows, log_update, save_airraid_county, save_second_list, save_shelters, save_signals
+from snapshot import SNAP, compare_second_list, count_rows, log_update, save_airraid_county, save_shelters, save_signals
 
 SHELTER_URL = (
     "https://opdadm.moi.gov.tw/api/v1/no-auth/resource/api/dataset/"
@@ -32,7 +32,7 @@ AIRRAID_URLS: dict[str, str] = {
     "嘉義市": "https://data.chiayi.gov.tw/opendata/api/getResource?oid=9add82b7-bf09-42bb-88f7-5d63e0fd9c99&rid=c831e197-2884-4c32-bbcd-6bccae360727",
     "彰化縣": "https://www.chpb.gov.tw/opendata/8sGgzAHD40Kr1kYg7GSSAw/csv",
 }
-# 同一個警察局的第二份清冊：只用來補現行清冊沒列的點，網站上會註明依據。
+# 同一個警察局的第二份清冊：每月比對現行清冊漏了哪些，只列出來，不自動上地圖。
 SECOND_URLS: dict[str, tuple[str, str]] = {
     "臺北市": (
         "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=39ca53a1-c861-40bc-b329-fc9b28c10e01",
@@ -134,9 +134,9 @@ async def fetch_airraid(client: httpx.AsyncClient) -> str:
         try:
             res = await client.get(url)
             res.raise_for_status()
-            done.append(f"{county}第二份清冊 {save_second_list(county, decode(res.content), note)} 筆")
-        except (httpx.HTTPError, ValueError, KeyError) as e:  # 沿用上次存的，補點不會消失
-            print(f"沒有更新，沿用舊資料：{county}第二份清冊：{type(e).__name__} {e}", file=sys.stderr)
+            print(f"{county}：第二份清冊有、現行清冊沒列的 {compare_second_list(county, decode(res.content), note)} 處，寫進 02_data/verify，等人工看過")
+        except (httpx.HTTPError, ValueError, KeyError) as e:
+            print(f"沒有比對：{county}第二份清冊：{type(e).__name__} {e}", file=sys.stderr)
     if not done:
         raise ValueError("防空避難點沒有任何縣市更新")
     return f"防空避難點 {'、'.join(done)}"

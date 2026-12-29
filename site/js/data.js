@@ -38,6 +38,15 @@ export function loadCounty(code) {
 export const countiesNear = (s, w, n, e) =>
   db.index.filter((c) => c.bbox && c.bbox[0] <= n && c.bbox[2] >= s && c.bbox[1] <= e && c.bbox[3] >= w);
 
+// 每一筆的來源和資料日期，點開和「附近」都看得到
+export function origin(kind, lat, lng) {
+  if (kind !== 'airraid') { const s = db.sources[kind]; return `資料：${s.agency}，${s.as_of}`; }
+  const c = db.index.find((x) => x.county === townAt(lat, lng)?.county && x.bbox);
+  return c?.fresh ? `資料：${c.county}警察局，${c.as_of}` : `資料：內政部警政署，${c?.as_of || db.sources.airraid.as_of}`;
+}
+// 每月自動更新的來源，超過 45 天沒有檢查就是排程停了
+export const overdue = (s, now = Date.now()) => !!s.checked && now - Date.parse(s.checked) > 45 * 864e5;
+
 export const canKeepOffline = () => 'caches' in window && 'serviceWorker' in navigator && !!navigator.serviceWorker.controller;
 export async function keptCounties() {
   if (!('caches' in window)) return new Set();

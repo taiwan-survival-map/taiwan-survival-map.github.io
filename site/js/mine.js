@@ -44,7 +44,7 @@ const contactRow = (c, i, shown) => `<fieldset class="contact" ${shown ? '' : 'h
 const section = (id, title, body, open = false) => `<details data-sec="${id}" ${open ? 'open' : ''}><summary>${title}</summary>${body}</details>`;
 
 function sources() {
-  return `${Object.values(db.sources).map((x) => `<h4>${esc(x.title)}</h4><p class="quiet">${esc(x.agency)}，資料日期 ${esc(x.as_of || '尚未匯入')}。授權：${esc(x.license)}。${x.total ? `官方 ${x.total.toLocaleString()} 筆，地圖顯示 ${x.shown.toLocaleString()} 筆。` : ''}${esc(x.note)} <a href="${esc(x.url)}" target="_blank" rel="noopener">官方網頁</a></p>`).join('')}
+  return `${Object.values(db.sources).map((x) => `<h4>${esc(x.title)}</h4><p class="quiet">${esc(x.agency)}，資料日期 ${esc(x.as_of || '尚未匯入')}。授權：${esc(x.license)}。${x.total ? `官方 ${x.total.toLocaleString()} 筆，地圖顯示 ${x.shown.toLocaleString()} 筆。` : ''}${esc(x.note)} <a href="${esc(x.url)}" target="_blank" rel="noopener">官方網頁</a></p>${x.alert ? `<p class="warn">${esc(x.alert)}</p>` : ''}${data.overdue(x) ? `<p class="warn">自動更新從 ${esc(x.checked)} 之後就沒有再跑過，資料可能過期。</p>` : ''}`).join('')}
     <p class="quiet">沒有收錄：醫院、山屋、危險水域和海岸危險區，因為還沒找到涵蓋全台、有座標又能公開使用的官方資料。授權條款全文在<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放平臺</a>。</p>`;
 }
 

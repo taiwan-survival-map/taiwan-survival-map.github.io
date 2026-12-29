@@ -58,6 +58,13 @@ def key(r: AirRaid) -> str:
     return f"{town}{m.group(1)}{m.group(2)}" if m else f"{town}{text}"
 
 
+def keys(r: AirRaid) -> set[str]:
+    """「205-207號」「107號至167號」這種範圍，頭尾兩個門牌都算。"""
+    first = key(r)
+    m = re.search(r"\d+號?[-~至、](\d+)號", norm(r.address).translate(FULLWIDTH))
+    return {first, re.sub(r"\d+$", m.group(1), first)} if m else {first}
+
+
 GENERIC = re.compile(r"^(一般住宅|私人住宅.*|住宅.*|民宅公寓|公寓.*|大樓|大廈|華廈|社區大樓|一般建築|公有.*|供公眾使用.*|公司|工廠.*|學校|地下街|地下停車場)$")
 
 
@@ -65,7 +72,7 @@ class Listed:
     """現行清冊的索引：同地址、30 公尺內，或同一座捷運站，就當成已經列了。"""
 
     def __init__(self, rows: list[AirRaid]) -> None:
-        self.keys = {key(r) for r in rows if r.address}
+        self.keys = {k for r in rows if r.address for k in keys(r)}
         self.names: dict[str, list[AirRaid]] = {}
         for r in rows:
             if r.name and r.lat:
@@ -82,7 +89,7 @@ class Listed:
         if e.name.startswith("捷運") and e.name.endswith("站"):
             core = e.name.removeprefix("捷運").removesuffix("站")
             return any(f"{core}站" in r.name or f"{core}捷運站" in r.name or metres(r, e) < 200 for r in self.stations)
-        if key(e) in self.keys:
+        if keys(e) & self.keys:
             return True
         if e.name and not GENERIC.match(e.name) and any(metres(r, e) < 500 for r in self.names.get(e.name, [])):
             return True  # 醫院、學校這種有名字的，門牌寫法不同也認得
@@ -96,14 +103,15 @@ def metres(a: AirRaid, b: AirRaid) -> float:
     return math.hypot((a.lat - b.lat) * 111_000, (a.lng - b.lng) * 100_800)
 
 
-def add_missing(rows: list[AirRaid], path: Path) -> list[AirRaid]:
+def add_missing(rows: list[AirRaid], path: Path, known: Path | None = None) -> list[AirRaid]:
     """補上現行清冊漏列的點，註明依據；同一個地址有好幾列時，只補容量最大的一列。
 
     臺北市警局 2026-12 的清冊少了 35 座捷運站，2026-08 的「北市警政APP_防空避難設備位置」還列著。
+    known 是另一份已經核對過的清單，裡面有的也算列過（同一棟樓在各清冊的門牌寫法不同）。
     """
     if not path.exists():
         return rows
-    listed, best = Listed(rows), {}
+    listed, best = Listed(rows + (load(AirRaid, known) if known and known.exists() else [])), {}
     for e in load(AirRaid, path):
         k = e.name if e.name.startswith("捷運") else key(e)
         if not listed.has(e) and (k not in best or e.capacity > best[k].capacity):
@@ -163,7 +171,7 @@ def main(public: bool = True) -> None:
             continue
         official: list[AirRaid] = load(AirRaid, path)
         rows = add_missing(official, SUPPLEMENT / f"{county}.csv")
-        extra = add_missing(rows, UNLISTED / f"{county}.csv")[len(rows):] if county in fresh else []
+        extra = add_missing(rows, UNLISTED / f"{county}.csv", SUPPLEMENT / f"{county}.csv")[len(rows):] if county in fresh else []
         added += len(rows) - len(official)
         ok = [r for r in rows if r.quality != Quality.BAD]
         size = dump(OUT / "airraid" / f"{CODES[county]}.json", [

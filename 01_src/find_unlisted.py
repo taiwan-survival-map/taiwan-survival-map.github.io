@@ -26,7 +26,7 @@ def main(folder: Path) -> None:
         if not old:
             continue
         write_csv(UNLISTED / "_old.csv", old)
-        extra = add_missing(now, UNLISTED / "_old.csv")[len(now):]
+        extra = add_missing(now, UNLISTED / "_old.csv", SUPPLEMENT / f"{county}.csv")[len(now):]
         (UNLISTED / "_old.csv").unlink()
         if extra:
             write_csv(UNLISTED / f"{county}.csv", sorted(extra, key=lambda r: -r.capacity))

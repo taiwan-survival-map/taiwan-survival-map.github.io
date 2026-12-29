@@ -85,6 +85,7 @@ function drawKind(rows, kind) {
   const s = view.getSouth(), n = view.getNorth(), w = view.getWest(), e = view.getEast();
   const cells = new Map();
   for (const r of rows) {
+    if (kind === 'airraid' && r[8] === 1 && z < k.split) continue; // 現行清冊沒列的，不算進合併的數字
     if (r[0] < s || r[0] > n || r[1] < w || r[1] > e) continue;
     const p = map.project([r[0], r[1]], z);
     const key = z >= k.split ? r : `${Math.floor(p.x / CELL)},${Math.floor(p.y / CELL)}`;
@@ -93,7 +94,8 @@ function drawKind(rows, kind) {
   }
   cells.forEach((c) => {
     if (c.n > 1) return bubble(c.lat / c.n, c.lng / c.n, c.n, kind, z + 2);
-    L.circleMarker([c.r[0], c.r[1]], { renderer: canvas, radius: 8, weight: 2, color: '#fff', fillColor: k.color, fillOpacity: c.r[6] === 1 || c.r[8] === 1 ? 0.55 : 1, bubblingMouseEvents: false })
+    const unlisted = kind === 'airraid' && c.r[8] === 1;
+    L.circleMarker([c.r[0], c.r[1]], { renderer: canvas, radius: unlisted ? 7 : 8, weight: unlisted ? 3 : 2, color: unlisted ? k.color : '#fff', fillColor: unlisted ? '#fff' : k.color, fillOpacity: !unlisted && (c.r[6] === 1 || c.r[8] === 1) ? 0.55 : 1, bubblingMouseEvents: false })
       .on('click', () => onPick(kind, c.r)).addTo(points);
   });
 }

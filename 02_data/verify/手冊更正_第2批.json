@@ -1,0 +1,131 @@
+{
+ "更新": "2026-12-29",
+ "批次": 2,
+ "狀態": "還沒上線",
+ "項目": [
+  {
+   "章": "山區、長期",
+   "主題": "動物抓咬",
+   "舊寫法": "沒有寫；傷口一節只說沖水、不加消毒劑",
+   "新寫法": "肥皂和流動清水沖至少 15 分鐘，再用優碘或 70% 酒精，儘快就醫評估狂犬病疫苗",
+   "判定": "遺漏",
+   "來源": [
+    "https://www.cdc.gov.tw/Bulletin/Detail/EIzPUZsJx4y2Ana1D4soeg?typeid=9"
+   ]
+  },
+  {
+   "章": "山區",
+   "主題": "黑熊",
+   "舊寫法": "熊逼得太近才大聲喊叫、揮動器具，用防熊噴霧",
+   "新寫法": "遠：安靜後退。靠過來：穩定拍手或出聲。10 公尺內朝臉噴防熊噴霧；兩種官方說法並列",
+   "判定": "更新",
+   "來源": [
+    "https://www.cna.com.tw/news/ahel/202609140224.aspx",
+    "https://www.forest.gov.tw/0009874"
+   ]
+  },
+  {
+   "章": "溪谷",
+   "主題": "土石流",
+   "舊寫法": "不要順著溪谷往下跑（標成水保署的話）；土腥腐臭味",
+   "新寫法": "加上來不及就進鋼筋混凝土房舍 3 樓以上；腐植土臭味",
+   "判定": "不符",
+   "來源": [
+    "https://246.ardswc.gov.tw/Bulletin/FAQ"
+   ]
+  },
+  {
+   "章": "避難",
+   "主題": "打雷",
+   "舊寫法": "只寫戶外降低風險的做法",
+   "新寫法": "先進建築或汽車；帳篷和涼亭不防雷；不靠秒數決定",
+   "判定": "遺漏",
+   "來源": [
+    "https://www.weather.gov/safety/lightning-outdoors",
+    "https://www.weather.gov/media/safety/backcountry_lightning.pdf"
+   ]
+  },
+  {
+   "章": "山區",
+   "主題": "虎頭蜂",
+   "舊寫法": "壓低身體，護頭，儘速離開",
+   "新寫法": "沒被攻擊安靜離開；被攻擊護頭快跑，往順風方向",
+   "判定": "補充",
+   "來源": [
+    "https://www.forest.gov.tw/0009872"
+   ]
+  },
+  {
+   "章": "避難",
+   "主題": "雨衣",
+   "舊寫法": "風大就降到膝蓋高",
+   "新寫法": "刪除：原文是為了隱蔽，不是防風",
+   "判定": "不符",
+   "來源": [
+    "https://www.sjsu.edu/people/michelle.hager/docs/fm_21-76_us_army_survival_manual_2006.pdf"
+   ]
+  },
+  {
+   "章": "失溫",
+   "主題": "休息時間",
+   "舊寫法": "至少 30 分鐘",
+   "新寫法": "約 30 分鐘；另並列臺北榮總的熱水足浴",
+   "判定": "不符",
+   "來源": [
+    "https://www.femecv.com/sites/default/files/WMS%20hipotermia_2019.pdf",
+    "https://ihealth.vghtpe.gov.tw/media/330"
+   ]
+  },
+  {
+   "章": "撤離",
+   "主題": "水電瓦斯",
+   "舊寫法": "房屋受損或政府有指示時關",
+   "新寫法": "房屋受損，而且政府有指示時關",
+   "判定": "不符",
+   "來源": [
+    "https://www.ready.gov/node/152"
+   ]
+  },
+  {
+   "章": "盤查",
+   "主題": "檢查哨",
+   "舊寫法": "沒說來源的適用範圍",
+   "新寫法": "寫明是烏克蘭軍方自己的哨站和通用建議，台灣沒查到官方做法",
+   "判定": "限制",
+   "來源": [
+    "https://imi.org.ua/en/advices/save-time-and-keep-calm-recommendations-for-passing-checkpoints-i45991"
+   ]
+  },
+  {
+   "章": "拘留",
+   "主題": "找目擊者",
+   "舊寫法": "說出姓名和要通知的家人（標成國際特赦組織）",
+   "新寫法": "記住誰在場，請他們通知家人",
+   "判定": "不符",
+   "來源": [
+    "https://dovidka.info/en/articles/if-you-are-stopped-by-the-occupiers/"
+   ]
+  },
+  {
+   "章": "溪谷",
+   "主題": "溺水送醫",
+   "舊寫法": "即使已經醒來（標成美國心臟協會）",
+   "新寫法": "刪掉原文沒有的這半句",
+   "判定": "不符",
+   "來源": [
+    "https://newsroom.heart.org/news/updated-guidance-reaffirms-cpr-with-breaths-essential-for-cardiac-arrest-following-drowning"
+   ]
+  },
+  {
+   "章": "山區、食物",
+   "主題": "來源連結",
+   "舊寫法": "食物 50 公尺和野菇的連結讀不到或指錯",
+   "新寫法": "改成讀得到的官方頁",
+   "判定": "連結",
+   "來源": [
+    "https://jmlnt.forest.gov.tw/questions/",
+    "https://www.mohw.gov.tw/cp-16-75909-1.html"
+   ]
+  }
+ ]
+}

@@ -129,7 +129,7 @@
 
 1. **擋風擋雨，隔絕地面：** 身下墊睡墊、背包或繩子，包住頭與頸。
 2. **濕衣服：** 進到不受風雨的地方再脫。還在風雨中就先整個包起來，外層用防水防風的布。
-3. **坐下或躺下至少 30 分鐘：** 恢復後先慢慢動，再增加強度。
+3. **坐下或躺下約 30 分鐘：** 恢復後先慢慢動，再增加強度。
 4. **吃喝：** 清醒、會發抖、不會嗆到的人，給溫的甜飲或高糖食物。反應遲鈍的人不給。
 5. **加熱軀幹：** 熱源放腋下、胸口與背部，隔一層布，每 20 到 30 分鐘檢查有沒有燙傷。
 6. **中度與重度：** 平放，動作放到最輕，不讓他走路，立刻求救。
@@ -190,7 +190,7 @@
 
 1. **越小越暖：** 剛好躺得下就好（[美軍 FM 21-76](https://www.sjsu.edu/people/michelle.hager/docs/fm_21-76_us_army_survival_manual_2006.pdf)）。
 2. **先鋪地面：** 不要直接坐或躺在地上，用乾落葉、睡墊或背包墊高（[美軍求生手冊](https://irp.fas.org/doddir/army/fm21-76-1.pdf)）。
-3. **雨衣單斜頂：** 兩樹之間拉繩，高度約到腰，背面朝風，下緣固定在地上。風大就降到膝蓋高（[美軍 FM 21-76](https://www.sjsu.edu/people/michelle.hager/docs/fm_21-76_us_army_survival_manual_2006.pdf)）。
+3. **雨衣單斜頂：** 兩樹之間拉繩，高度約到腰，背面朝風，下緣固定在地上（[美軍 FM 21-76](https://www.sjsu.edu/people/michelle.hager/docs/fm_21-76_us_army_survival_manual_2006.pdf)）。
 4. **現成的更快：** 石洞、樹洞可以擋風雨（[內政部](https://www.moi.gov.tw/News_Content.aspx?n=2&s=260664)）。
 
 ### 火
@@ -204,7 +204,8 @@
 戶外沒有真正安全的地方，以下只能降低風險（[美國國家氣象局](https://www.weather.gov/media/safety/backcountry_lightning.pdf)）。
 
 - 聽到雷聲就下撤，離開山頂、稜線與孤立大樹。
-- 閃電到雷聲的秒數除以 3，約等於公里數。
+- 閃電到雷聲的秒數除以 3，約等於公里數。聽得到雷聲就已經有危險，不要靠這個決定要不要走。
+- 能進建築或汽車就進去。帳篷和沒有牆的涼亭都不能防雷（[美國國家氣象局](https://www.weather.gov/safety/lightning-outdoors)）。
 - 隊員彼此拉開約 7 公尺，不要平躺。
 - 來不及離開時，雙腳併攏蹲在睡墊上，或坐在背包上。
 - 最後一次雷聲後等 30 分鐘再出發（[美國國家氣象局](https://www.weather.gov/safety/lightning-outdoors)）。
@@ -234,25 +235,30 @@
 
 - **要做：** 一律當成毒蛇，記住外觀，拿掉戒指與手錶，保持冷靜，儘快送醫（[疾管署](https://www.cdc.gov.tw/Bulletin/Detail/DsOWi7xENcOvz-fprmlIXw?typeid=9)）。被咬的手腳放得比心臟低（[衛福部](https://mohw.gov.tw/cp-16-23592-1.html)、[臺北榮總](https://wd.vghtpe.gov.tw/CT/Fpage.action?muid=14452&fid=13253)）。
 - **不要做：** 不切、不吸、不冰敷、不喝酒（[疾管署](https://www.cdc.gov.tw/Bulletin/Detail/DsOWi7xENcOvz-fprmlIXw?typeid=9)）。不擠壓、不敷草藥（[臺北榮總](https://wd.vghtpe.gov.tw/CT/Fpage.action?muid=14452&fid=13253)）。
-- **要不要包紮，兩個官方來源不同：** 見「來源互相矛盾」一節。
+- **要不要包紮，三個官方來源不同：** 見「來源互相矛盾」一節。
 
 ### 虎頭蜂
 
-- **遇到時：** 不揮打，壓低身體，用衣物護住頭部，儘速離開（[林業保育署](https://www.forest.gov.tw/0009872)）。
+- **遇到時：** 不揮打，壓低身體，安靜離開。被攻擊時用衣物護住頭部快跑，儘量往順風方向（[林業保育署](https://www.forest.gov.tw/0009872)）。
 - **被螫後：** 到安全處用肥皂和水清洗，冰敷，並就醫（[林業保育署](https://www.forest.gov.tw/0009872)）。
 - **呼吸困難或暈眩：** 立刻打 119。腎上腺素肌肉注射是首要治療，抗組織胺只是輔助，不能因此延誤（[荒野醫學會](https://www.eurekalert.org/news-releases/946468)）。
 
 ### 台灣黑熊
 
-- **遠遠看到：** 冷靜，面向熊慢慢後退。不要裝死或爬樹（[林業保育署](https://www.forest.gov.tw/0009874)），也不要奔跑或尖叫（[登山申請服務網](https://hike.taiwan.gov.tw/news_7_1.aspx?ID=2800)）。
-- **看到幼熊：** 立刻遠離，母熊可能主動攻擊（[登山申請服務網](https://hike.taiwan.gov.tw/news_7_1.aspx?ID=2800)）。
-- **熊逼得太近：** 這時才大聲喊叫、揮動器具，使用防熊噴霧（[林業保育署](https://www.forest.gov.tw/0009874)）。
-- **露營：** 食物放在離帳篷 50 公尺以外（[登山申請服務網](https://hike.taiwan.gov.tw/news_7_1.aspx?ID=2800)）。
+- **遠遠看到：** 冷靜，不大喊、不奔跑，面向熊慢慢後退。不要裝死或爬樹（[林業保育署](https://www.forest.gov.tw/0009874)）。
+- **看到幼熊：** 立刻遠離，母熊可能主動攻擊（[嘉明湖國家步道](https://jmlnt.forest.gov.tw/questions/)）。
+- **熊靠過來：** 站穩，穩定拍手或出聲嚇阻。逼近到 10 公尺內，朝熊的臉部噴防熊噴霧（[中央社報導林業保育署 2026 年 9 月指引](https://www.cna.com.tw/news/ahel/202609140224.aspx)）。
+- **露營：** 包好的食物放進背包，背包放在離帳篷 50 公尺以外（[嘉明湖國家步道](https://jmlnt.forest.gov.tw/questions/)）。
 
 ### 恙蟲病
 
 - **預防：** 穿長袖長褲，褲管塞進襪子，使用含 DEET 或 Picaridin 的防蟲液。離開草叢後儘快洗澡更衣（[疾管署](https://www.cdc.gov.tw/Bulletin/Detail/G14v4OXlRqiQmsGtGvaBqg?typeid=9)）。
 - **下山後：** 潛伏期約 9 到 12 天。出現高燒、頭痛或焦痂就就醫，並說明去過草叢或山區（[疾管署](https://www.cdc.gov.tw/Bulletin/Detail/G14v4OXlRqiQmsGtGvaBqg?typeid=9)）。
+
+### 動物抓咬
+
+- **馬上沖洗：** 用肥皂和大量流動清水沖至少 15 分鐘，再用優碘或 70% 酒精消毒（[疾管署](https://www.cdc.gov.tw/Bulletin/Detail/EIzPUZsJx4y2Ana1D4soeg?typeid=9)）。
+- **儘快就醫：** 到有人用狂犬病疫苗的醫院評估接種。台灣的鼬獾有狂犬病，發病後致死率接近 100%（[疾管署](https://www.cdc.gov.tw/Bulletin/Detail/EIzPUZsJx4y2Ana1D4soeg?typeid=9)）。
 
 ### 熱傷害
 
@@ -284,8 +290,8 @@
 
 ### 土石流
 
-- **前兆：** 溪水異常混濁、帶流木、流量突然增加或急減，有石頭摩擦聲、山鳴、土腥腐臭味（[農村水保署](https://246.ardswc.gov.tw/Bulletin/FAQ)）。
-- **動作：** 往溪流兩側高地跑。流速約每秒 2 到 20 公尺，不要順著溪谷往下跑（[農村水保署](https://246.ardswc.gov.tw/Bulletin/FAQ)）。
+- **前兆：** 溪水異常混濁、帶流木、流量突然增加或急減，有石頭摩擦聲、山鳴、腐植土臭味（[農村水保署](https://246.ardswc.gov.tw/Bulletin/FAQ)）。
+- **動作：** 往溪流兩側高地跑，或進鋼筋混凝土房舍到 3 樓以上。流速約每秒 2 到 20 公尺，順著溪谷往下跑是跑不贏的（[農村水保署](https://246.ardswc.gov.tw/Bulletin/FAQ)）。
 
 ### 溺水
 
@@ -294,7 +300,7 @@
 - **上岸後沒有正常呼吸：** 打 119 並開擴音，立刻 CPR，按壓要加吹氣，不要等 AED（[美國心臟協會](https://newsroom.heart.org/news/updated-guidance-reaffirms-cpr-with-breaths-essential-for-cardiac-arrest-following-drowning)）。受過訓練的人可以先吹 2 口再開始按壓，台灣的教材寫法不同，見「來源互相矛盾」一節。不會或不願吹氣，也要持續按壓。
 - **CPR 數字：** 成人按 30 下吹 2 口，每分鐘 100 到 120 下，深 5 到 6 公分（[衛福部](https://dep.mohw.gov.tw/doma/dl-13882-22bd0839-e9ad-45b6-8665-1bdd2344446a.html)）。
 - **不要壓腹控水：** 對溺水者不建議做哈姆立克法（[荒野醫學會](https://wms.imiscloud.com/magazine/1503/2024-Drowning-Summary/default.aspx)）。
-- **送醫：** 需要過任何急救的人都要送醫，即使已經醒來（[美國心臟協會](https://newsroom.heart.org/news/updated-guidance-reaffirms-cpr-with-breaths-essential-for-cardiac-arrest-following-drowning)）。
+- **送醫：** 需要過任何急救的人都要送醫（[美國心臟協會](https://newsroom.heart.org/news/updated-guidance-reaffirms-cpr-with-breaths-essential-for-cardiac-arrest-following-drowning)）。
 
 ### 傷口與溪水
 
@@ -461,6 +467,7 @@
 
 - **沖洗：** 止血後儘早用可以喝的水沖，至少 1 公升。水裡不要加消毒劑。
 - **很髒的傷口不要封死：** 沾到泥土、糞便或被動物咬的傷口，蓋上乾淨敷料，不要自己縫或黏合。
+- **被野生動物或貓狗抓咬：** 這是不加消毒劑的例外。用肥皂和大量流動清水沖至少 15 分鐘，再用優碘或 70% 酒精消毒，儘快就醫評估狂犬病疫苗。台灣的鼬獾有狂犬病，發病後致死率接近 100%（[疾管署](https://www.cdc.gov.tw/Bulletin/Detail/EIzPUZsJx4y2Ana1D4soeg?typeid=9)）。
 - **每天看：** 變紅、腫、流膿就要就醫（[美國疾管中心](https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html)）。發燒、意識改變或骨頭外露是緊急狀況。
 - **破傷風：** 出事前先確認自己打過疫苗。髒傷口或刺傷，距上次接種滿 5 年就要追加。乾淨的小傷口是滿 10 年（[美國疾管中心](https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-21-tetanus.html)）。沒打滿三劑或不記得，受傷後儘快就醫。
 
@@ -558,7 +565,7 @@
 ### 出門前
 
 - 留紙條寫明離開時間和目的地，也告訴一位外地親友（[美國 Ready.gov](https://www.ready.gov/node/152)）。
-- 房屋受損或政府有指示時，關掉水、電和瓦斯（[美國 Ready.gov](https://www.ready.gov/node/152)）。
+- 房屋受損，而且政府有指示時，關掉水、電和瓦斯（[美國 Ready.gov](https://www.ready.gov/node/152)）。
 - 車子平時保持半箱油以上，停電時加油站可能無法加油（[美國 Ready.gov](https://www.ready.gov/node/152)）。
 - 問鄰居需不需要一起走，先看長者、行動不便的人和幼兒。
 
@@ -620,6 +627,8 @@
 
 ### 開車遇到檢查哨
 
+以下取自國際救助組織的通用建議，和烏克蘭媒體組織寫給駕駛人的建議。後者談的是烏克蘭軍方自己的哨站。沒有查到台灣官方的檢查哨做法，一切以現場指示為準。
+
 - **還在遠處：** 看起來有暴力危險，而且掉頭安全，就平穩開走（[救助兒童會](https://gisf.ngo/wp-content/uploads/2020/02/5145-MO-Save-the-Children-Field-Visit-Aide-Memoire.pdf)）。已經被示意停車就停。
 - **靠近時：** 減速，拿下墨鏡和耳機，在柵欄前幾公尺停下（[救助兒童會](https://gisf.ngo/wp-content/uploads/2020/02/5145-MO-Save-the-Children-Field-Visit-Aide-Memoire.pdf)）。
 - **燈光：** 關大燈、開警示燈，晚上打開車內燈（[烏克蘭大眾資訊研究所](https://imi.org.ua/en/advices/save-time-and-keep-calm-recommendations-for-passing-checkpoints-i45991)）。
@@ -636,7 +645,7 @@
 ### 被拘留時
 
 1. **不反抗，不冒險逃跑或搶武器**（[烏克蘭國家安全局](https://ssu.gov.ua/en/yak-diiaty-yakshcho-vas-zakhopyly-zaruchnykom)）。
-2. **讓旁人知道你是誰：** 說出姓名和要通知的家人，記住誰在場（[國際特赦組織](https://pjp-eu.coe.int/documents/42128013/47262631/Amnesty+International+Security+Toolkit_Safety+Tips_Arbitrary+Detentions+.pdf/b14e3017-404f-fbde-24dd-a7b414158bb9)）。
+2. **找目擊者：** 記住誰在場（[國際特赦組織](https://pjp-eu.coe.int/documents/42128013/47262631/Amnesty+International+Security+Toolkit_Safety+Tips_Arbitrary+Detentions+.pdf/b14e3017-404f-fbde-24dd-a7b414158bb9)），請他們通知你的家人（[烏克蘭 Dovidka](https://dovidka.info/en/articles/if-you-are-stopped-by-the-occupiers/)）。
 3. **馬上說出疾病和用藥**（[保護記者委員會](https://cpj.org/2021/02/physical-and-digital-safety-arrest-and-detention/)）。
 4. **看不懂的文件不要簽：** 要求翻譯，沒做的事不要承認（[保護記者委員會](https://cpj.org/2021/02/physical-and-digital-safety-arrest-and-detention/)）。拒絕會危及性命時，先保命。
 5. **平靜提出要求：** 「我是平民」「請通知我的家人」「請通知紅十字國際委員會」。
@@ -667,9 +676,9 @@
 
 短期受困時，保暖和水比食物重要。本手冊刻意不教辨識。
 
-- **野菇：** 專家也難從外觀分辨，多數毒素加熱或冷凍都去不掉（[食藥署](https://www.mohw.gov.tw/cp-6560-75909-1.html)）。
+- **野菇：** 專家也難從外觀分辨，多數毒素加熱或冷凍都去不掉（[食藥署](https://www.mohw.gov.tw/cp-16-75909-1.html)）。
 - **野菜：** 姑婆芋曾被當成芋頭，大花曼陀羅曾被當成假酸漿，都有中毒案例（[食藥署](https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f636943038449795723)）。
-- **已經吃下：** 儘快就醫，[保留剩餘檢體，或拍下外觀與生長地點](https://www.mohw.gov.tw/cp-6560-75909-1.html)。
+- **已經吃下：** 儘快就醫，[保留剩餘檢體，或拍下外觀與生長地點](https://www.mohw.gov.tw/cp-16-75909-1.html)。
 
 ## 常見但錯誤的做法
 
@@ -707,10 +716,12 @@
 | 空襲時胸口離不離地 | 內政部 2025 年的防空避難指引寫趴下、縮小高度，沒提胸口。全民國防應變手冊寫跪姿、身體微拱，胸口離地約 15 公分，防止震波傷害。兩者都要低、護頭、嘴微張。本手冊寫趴低，並列兩種說法。 |
 | 溺水 CPR 先吹氣或先按壓 | 美國紅十字會寫已知溺水者先吹 2 口再 CPR，美國心臟協會說受過訓練的人可以先吹氣。衛福部民眾版從按壓開始，沒有另寫溺水。不管哪一種都要按壓加吹氣，119 執勤員怎麼說就怎麼做。 |
 | 止血帶什麼時候用 | 國防部指引寫先直接加壓，止不住才綁。美國紅十字會的新文章寫手腳出血危及生命就直接用止血帶，手邊沒有才加壓。本手冊採國防部的順序，119 執勤員的指示優先。 |
+| 失溫時手腳能不能加熱 | 臺北榮總寫可以熱水足浴，加熱袋放大腿內側和胸部外側。荒野醫學會只加熱軀幹，反對熱敷中重度患者的手腳。本手冊採荒野醫學會的寫法，只加熱軀幹。 |
+| 看到黑熊要不要出聲 | 林業保育署的網頁寫不要大喊，安靜離開。同機關 2026 年 9 月的指引和觀霧的公告，寫面向熊、出聲、慢慢後退。本手冊的取捨是熊還遠就安靜離開，靠過來才拍手或出聲。 |
 
 ## 尚未查證
 
-- **原文逐字比對：** 2026-12-29 把各章的急救數字、距離與罰鍰對照過來源頁擷取出的原句，不是整份文件通讀。例外是黑熊一節的「食物離帳篷 50 公尺」，當天讀不到原頁，另外三個官方頁面也沒有寫距離。正式引用前仍請點開原文。
+- **原文逐字比對：** 2026-12-29 把各章的做法、數字、距離與罰鍰對照過來源頁擷取出的原句，不是整份文件通讀，少數來源當天沒有重讀。黑熊一節的「食物離帳篷 50 公尺」只有嘉明湖國家步道的官網寫到。正式引用前仍請點開原文。
 - **119 報案 APP：** 沒查到簡訊報案在沒有行動網路時能不能用，也沒有實測。
 - **112 定位：** 消防署說 119 可協助定位，沒說 112 可不可以。
 - **衛星求救：** 沒查到台灣官方公布的反應時間，也沒查到各款裝置的合法性說明。

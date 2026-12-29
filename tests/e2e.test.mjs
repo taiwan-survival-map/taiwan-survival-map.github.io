@@ -51,11 +51,45 @@ test('附近清單和逐筆計算的最近距離一致', async () => {
   await page.click('#locate');
   await page.waitForSelector('.near button[data-kind=airraid]');
   const all = JSON.parse(await readFile(join(SITE, 'data/airraid/63000.json'), 'utf8')).concat(JSON.parse(await readFile(join(SITE, 'data/airraid/65000.json'), 'utf8')));
-  const want = all.map((r) => distance(25.0418, 121.5436, r[0], r[1])).sort((a, b) => a - b).slice(0, 6);
-  const got = await page.locator('.near button[data-kind=airraid]').evaluateAll((bs) => bs.map((b) => [Number(b.dataset.lat), Number(b.dataset.lng)]));
+  const want = all.filter((r) => r[8] !== 1).map((r) => distance(25.0418, 121.5436, r[0], r[1])).sort((a, b) => a - b).slice(0, 6);
+  const got = await page.locator('.near').first().locator('button').evaluateAll((bs) => bs.map((b) => [Number(b.dataset.lat), Number(b.dataset.lng)]));
   assert.deepEqual(got.map(([a, b]) => distance(25.0418, 121.5436, a, b)), want);
   await page.locator('.near button').first().click();
   assert.match(await page.locator('#panel a.main').getAttribute('href'), /destination=25\.\d+,121\.\d+/);
+  await ctx.close();
+});
+
+test('點開看得到來源和日期；現行清冊沒列的地點另外列、有提醒，不混進最近清單', async () => {
+  const rows = JSON.parse(await readFile(join(SITE, 'data/airraid/63000.json'), 'utf8'));
+  const old = rows.filter((r) => r[8] === 1);
+  assert.ok(old.length > 0 && old.every((r) => /現行清冊沒有列/.test(r[7])));
+  const [lat, lng] = old[0];
+  const { ctx, page } = await open(site.url, { geo: { latitude: lat, longitude: lng, accuracy: 20 } });
+  await page.click('#locate');
+  await page.waitForSelector('.near button[data-kind=airraid]');
+  const first = await page.locator('.near').first().locator('button').evaluateAll((bs) => bs.map((b) => `${b.dataset.lat},${b.dataset.lng}`));
+  assert.ok(!first.includes(`${lat},${lng}`));
+  const text = await panel(page);
+  assert.match(text, /資料：臺北市警察局，\d{4}-\d\d-\d\d 下載/);
+  assert.match(text, /現行清冊沒列的地點[\s\S]*不要當成第一選擇/);
+  await page.click(`button[data-lat="${lat}"][data-lng="${lng}"]`);
+  assert.match(await page.locator('#panel .warn').first().innerText(), /去之前先確認/);
+  assert.match(await panel(page), /資料：內政部警政署，2025-06-19/);
+  await ctx.close();
+});
+
+test('更新失敗、筆數大幅變動、排程停掉，畫面上都看得到', async () => {
+  const { ctx, page } = await open(site.url, { geo: { latitude: 25.0418, longitude: 121.5436, accuracy: 20 }, patch: {
+    'airraid-index.json': (d) => { d.find((c) => c.county === '臺北市').alert = '2027-02-02 的更新沒有成功，用的還是舊資料。'; return d; },
+    'sources.json': (d) => { d.shelter.alert = '筆數從 5,943 變成 5,000'; d.signal.checked = '2026-01-02'; return d; },
+  } });
+  await page.click('#locate');
+  await page.waitForSelector('.near button[data-kind=airraid]');
+  assert.match(await panel(page), /更新沒有成功，用的還是舊資料/);
+  await section(page, 'sources');
+  const text = await panel(page);
+  assert.match(text, /筆數從 5,943 變成 5,000/);
+  assert.match(text, /自動更新從 2026-01-02 之後就沒有再跑過/);
   await ctx.close();
 });
 

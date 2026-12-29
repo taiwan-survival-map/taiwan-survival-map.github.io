@@ -10,8 +10,8 @@ from typing import Any, Sequence
 from pydantic import BaseModel
 
 from geo import Boundaries
-from build_data import HELD, SUPPLEMENT, UNCONFIRMED
-from models import Quality
+from build_data import HELD, SUPPLEMENT, UNCONFIRMED, add_missing, load
+from models import AirRaid, Quality
 from normalize import csv_marks, parse_airraid, parse_marks, parse_second_list, parse_shelters, parse_signals
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,13 +67,22 @@ def log_update(key: str, checked: str, before: int, after: int, error: str = "")
     return alert
 
 
-def save_second_list(county: str, text: str, note: str, minimum: int = 5000, stations: int = 30) -> int:
-    """同一機關的另一份清冊，整份存下來；建置時只補「現行清冊沒列」的點，並註明依據。"""
+def compare_second_list(county: str, text: str, note: str, minimum: int = 5000, stations: int = 30) -> int:
+    """同一機關的另一份清冊：只比對，把「現行清冊沒列」的點寫進 02_data/verify，不會自動上地圖。
+
+    人工看過以後才搬進 02_data/supplement。換檔漏掉過 35 座捷運站，所以每個月都比一次。
+    """
     rows = parse_second_list(text, county, Boundaries(TOPO), note)
     if len(rows) < minimum or sum(r.name.startswith("捷運") for r in rows) < stations:
-        raise ValueError(f"{county}第二份清冊只有 {len(rows)} 筆或缺捷運站，不換")
-    write_csv(SUPPLEMENT / f"{county}.csv", rows)
-    return len(rows)
+        raise ValueError(f"{county}第二份清冊只有 {len(rows)} 筆或缺捷運站，不比對")
+    now = add_missing(load(AirRaid, SNAP / "airraid" / f"{county}.csv"), SUPPLEMENT / f"{county}.csv")
+    path = ROOT / "02_data" / "verify" / f"第二份清冊有現行沒有_{county}.csv"
+    write_csv(path, rows)
+    extra = add_missing(now, path)[len(now):]
+    path.unlink()
+    if extra:
+        write_csv(path, sorted(extra, key=lambda r: -r.capacity))
+    return len(extra)
 
 
 def save_shelters(text: str, as_of: str, minimum: int = 5000) -> int:

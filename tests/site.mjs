@@ -21,11 +21,15 @@ export async function serve() {
   return { url: `http://localhost:${server.address().port}/`, stop: () => new Promise((ok) => { server.close(ok); server.closeAllConnections(); }) };
 }
 export async function open(browser, url, options = {}) {
-  const { width = 390, height = 844, sw = 'block', tiles = false, geo = { latitude: 25.0418, longitude: 121.5436, accuracy: 18 }, ...rest } = options;
+  const { width = 390, height = 844, sw = 'block', tiles = false, geo = { latitude: 25.0418, longitude: 121.5436, accuracy: 18 }, patch = {}, ...rest } = options;
   const ctx = await browser.newContext({ viewport: { width, height }, isMobile: width < 900, hasTouch: width < 900, locale: 'zh-TW', timezoneId: 'Asia/Taipei', serviceWorkers: sw, ...(geo ? { geolocation: geo, permissions: ['geolocation'] } : {}), ...rest });
   const requests = [], errors = [];
   ctx.on('request', (r) => requests.push({ url: r.url(), method: r.method(), body: r.postData() }));
   await ctx.route('https://wmts.nlsc.gov.tw/**', (r) => (tiles ? r.fulfill({ contentType: 'image/png', body: PNG }) : r.abort()));
+  // 改掉某個資料檔的內容，用來看更新失敗這類平常不會出現的畫面
+  for (const [name, change] of Object.entries(patch)) {
+    await ctx.route(`**/data/${name}`, async (r) => r.fulfill({ json: change(JSON.parse(await readFile(join(SITE, 'data', name), 'utf8'))) }));
+  }
   const page = await ctx.newPage();
   page.setDefaultTimeout(8000);
   page.on('pageerror', (e) => errors.push(e.message));
