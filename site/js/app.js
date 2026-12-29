@@ -492,6 +492,8 @@ async function start() {
     if (tab === 'mine') render(document.activeElement.matches('input, textarea') ? undefined : 'reset');
   });
   $('#locate').addEventListener('click', locate);
+  // 撥號交給手機；同時把座標準備好，撥號時切回來就能念
+  $('#sos').addEventListener('click', () => setTimeout(() => { if (snapTo === 'low') snap('half'); show('report'); locateIfAllowed(); }));
   $('#layers').addEventListener('click', () => { const box = $('#layer-box'); box.hidden = !box.hidden; $('#layers').setAttribute('aria-expanded', String(!box.hidden)); });
   $('#layer-box').addEventListener('change', (e) => setLayer(e.target.dataset.layer, e.target.checked));
   $('#q').addEventListener('input', (e) => search(e.target.value));

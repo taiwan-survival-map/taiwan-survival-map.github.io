@@ -37,6 +37,9 @@ header>*{pointer-events:auto}
 #locate span:empty{display:none}
 #tools>#locate:not(:has(span:empty)){width:auto;border-radius:24px;padding:0 16px 0 12px;grid-auto-flow:column;gap:6px;font-weight:700}
 #locate[aria-busy=true] svg{animation:spin 1.4s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+/* 第一個畫面的 119：和其他按鈕隔開，放在地圖左下。寫在 HTML 裡，資料沒載入也能按 */
+#sos{position:absolute;z-index:890;left:12px;bottom:calc(var(--sheet) + 8px);min-height:48px;border:2px solid #fff;border-radius:24px;box-shadow:0 1px 6px #0006}
+body.drilling>#sos,body:has(#t-report[aria-selected=true])>#sos{display:none}
 #layer-box{position:absolute;right:56px;bottom:0;width:236px;margin:0;padding:8px 14px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:0 4px 16px #0003}
 #layer-box legend{padding:0;float:left;width:100%;font-weight:700}
 #layer-box label{clear:both;display:flex;align-items:center;gap:10px;min-height:44px}
@@ -114,11 +117,16 @@ progress{width:100%;accent-color:var(--ink)}
 .bubble,.meet{display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:var(--c);color:#fff;font-size:13px;font-weight:700;box-shadow:0 1px 4px #0005}
 .meet{--c:#141614;border-radius:8px}
 .here i{display:block;width:22px;height:22px;margin:4px;border-radius:50%;background:#141614;border:5px solid #fff;box-shadow:0 0 0 2px #141614}
-@media (max-width:899px){body:has(#sheet[data-snap=full]) #tools{display:none}}
+@media (max-width:899px){body:has(#sheet[data-snap=full]) :is(#tools,#sos){display:none}}
+/* 矮螢幕：按鈕改排一列，不然定位鍵會被情境按鈕蓋住 */
+@media (max-width:899px) and (max-height:620px){
+#tools{grid-auto-flow:column}
+:root[data-text=large] #locate span{display:none}:root[data-text=large] #tools>#locate{width:48px;padding:0}}
+@media (max-width:349px) and (max-height:620px){#locate span{display:none}#tools>#locate:not(:has(span:empty)){width:48px;padding:0}}
 @media (min-width:900px){
 :root{--sheet:0px}
 #sheet{inset:0 auto 0 0;width:400px;height:auto;border-radius:0}#grip{display:none}#map{inset:0 0 0 400px}
-header{left:416px;right:auto;width:420px}#tools{bottom:24px}#tabs{padding-top:var(--top)}
+header{left:416px;right:auto;width:420px}#tools{bottom:24px}#sos{left:416px;bottom:24px}#tabs{padding-top:var(--top)}
 .leaflet-top.leaflet-right{top:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 

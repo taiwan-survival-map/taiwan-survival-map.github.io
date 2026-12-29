@@ -155,7 +155,47 @@ for (const [name, size, text] of [['小手機加大字', { width: 360, height: 6
     await page.click('#t-report'); await page.waitForTimeout(200);
     const bad = await page.evaluate(() => [...document.querySelectorAll('#panel button, #panel a.btn, header button, #tools button, #tabs button')].filter((e) => e.offsetParent).map((e) => [e.textContent.trim(), e.getBoundingClientRect()]).filter(([, r]) => r.height < 43.5 || r.width < 43.5 || r.left < 0 || r.right > innerWidth).map(([t]) => t));
     assert.deepEqual(bad, []);
-    if (text === 'standard') assert.ok(await page.evaluate(() => document.querySelector('a[href="tel:119"]').getBoundingClientRect().bottom <= innerHeight));
+    if (text === 'standard') assert.ok(await page.evaluate(() => document.querySelector('#panel a[href="tel:119"]').getBoundingClientRect().bottom <= innerHeight));
     await ctx.close();
   });
 }
+
+for (const [name, size, text] of [['小手機加大字', { viewport: { width: 320, height: 568 } }, 'large'], ['一般手機', {}, 'standard'], ['矮手機', { viewport: { width: 360, height: 600 } }, 'standard'], ['小手機', { viewport: { width: 320, height: 568 } }, 'standard'], ['360x640', { viewport: { width: 360, height: 640 } }, 'large'], ['電腦', { viewport: { width: 1200, height: 800 } }, 'standard']]) {
+  test(`${name}：第一個畫面就有 119，和別的按鈕隔開，按了交給手機撥號並準備好座標`, async () => {
+    const { ctx, page, errors } = await open({ geo: TAIPEI, ...size });
+    if (text === 'large') await page.click('[data-size=large]');
+    const sos = page.locator('#sos');
+    assert.equal(await sos.getAttribute('href'), 'tel:119');
+    // 按得到、夠大，和其他按鈕至少隔 8 點，不會按旁邊按到
+    const near = await page.evaluate(() => {
+      const r = document.querySelector('#sos').getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.id;
+      const gap = [...document.querySelectorAll('#tools > button, #scenarios button, #tabs button, #q, #grip')].map((e) => [e.id || e.textContent, e.getBoundingClientRect()]).filter(([, b]) => b.width).map(([t, b]) => [t, Math.max(b.left - r.right, r.left - b.right, b.top - r.bottom, r.top - b.bottom)]);
+      return { hit, h: r.height, w: r.width, close: gap.filter(([, g]) => g < 8 - 0.5) };
+    });
+    const covered = await page.evaluate(() => [...document.querySelectorAll('#tools > button, #scenarios button')].filter((e) => { const r = e.getBoundingClientRect(); return !e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)) || !e.contains(document.elementFromPoint(r.x + 10, r.y + r.height / 2)); }).map((e) => e.id || e.textContent));
+    assert.deepEqual(covered, []); // 每個按鈕都沒有被別的蓋住
+    assert.equal(near.hit, 'sos'); assert.ok(near.h >= 48 && near.w >= 48); assert.deepEqual(near.close, []);
+    // 在按鈕上拖地圖不算按
+    const b = await sos.boundingBox();
+    await page.evaluate(() => { window.calls = []; addEventListener('click', (e) => { const a = e.target.closest('a[href^="tel:"]'); if (a) { window.calls.push([a.href, e.defaultPrevented]); e.preventDefault(); } }); });
+    await page.mouse.move(b.x + 20, b.y + 20); await page.mouse.down(); await page.mouse.move(b.x + 20, b.y - 80, { steps: 4 }); await page.mouse.up();
+    assert.deepEqual(await page.evaluate(() => window.calls), []);
+    await sos.click();
+    await until(page, /念給 119 聽[\s\S]*25\.04180/);
+    assert.deepEqual(await page.evaluate(() => window.calls), [['tel:119', false]]);
+    assert.equal(await sos.isVisible(), false); // 「報位置」裡已經有一個
+    await page.click('#t-guide'); assert.ok(await sos.isVisible());
+    assert.deepEqual(errors, []);
+    await ctx.close();
+  });
+}
+
+test('資料載入失敗時，119 還是按得到；演練中不會出現', async () => {
+  const { ctx, page } = await open();
+  await page.evaluate(() => document.body.classList.add('drilling')); assert.equal(await page.locator('#sos').isVisible(), false);
+  await page.route('**/data/**', (r) => r.abort());
+  await page.evaluate(async () => { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); });
+  await page.reload(); await until(page, /資料沒有載入/);
+  assert.ok(await page.locator('#sos').isVisible()); assert.equal(await page.locator('#sos').getAttribute('href'), 'tel:119');
+  await ctx.close();
+});
