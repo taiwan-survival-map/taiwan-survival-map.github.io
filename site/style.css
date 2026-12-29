@@ -28,6 +28,7 @@ header>*{pointer-events:auto}
 #notice{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0 0;padding:8px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:0.875rem}
 
 #notice button{min-height:44px;padding:0 14px;border:1px solid currentColor;border-radius:10px;background:none;font-weight:700}
+#results .none{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}#results .none p{padding:0;color:var(--ink)}#results .none .btn{flex:none}
 #results .act{background:var(--fill)}#results .act small{color:var(--ink);font-size:.9375rem}
 
 #tools{position:absolute;z-index:900;right:12px;bottom:calc(var(--sheet) + 8px);display:grid;gap:8px;justify-items:end}

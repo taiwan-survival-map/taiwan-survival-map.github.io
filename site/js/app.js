@@ -364,15 +364,18 @@ function search(text) {
   const xy = parseLatLng(text);
   const coord = xy ? [{ title: '這個座標', sub: townName(...xy), lat: xy[0], lng: xy[1] }] : [];
   const towns = db.towns.filter((t) => (t.county + t.name).includes(q)).slice(0, 6).map((t) => ({ title: t.county + t.name, sub: '鄉鎮市區', lat: t.center[0], lng: t.center[1], zoom: 13 }));
-  const how = xy ? [] : findGuide(db.handbook, text, towns.length ? 2 : 4);
+  const guide = xy ? { hits: [], absent: false } : findGuide(db.handbook, text, towns.length ? 2 : 4), how = guide.hits;
   // 防空避難點只找已經載入的縣市，名字開頭符合的排前面
   const air = q.length < 2 ? [] : [...db.air.values()].flat().filter((r) => !GENERIC.test(r[2]) && norm(r[2]).includes(q)).sort((a, b) => norm(a[2]).indexOf(q) - norm(b[2]).indexOf(q) || b[5] - a[5]).slice(0, 6);
   hits = [...coord, ...towns, ...how, ...air.map((r) => ({ title: r[2], sub: `防空避難，${r[3]}`, lat: r[0], lng: r[1], zoom: 16, air: r }))];
   for (const r of db.shelters) { if (hits.length >= 24) break; if (norm(r[2] + r[3] + r[4]).includes(q)) hits.push({ title: r[2], sub: `收容處所，${r[3]}${r[4]}`, lat: r[0], lng: r[1], zoom: 16, row: r }); }
   const lost = q.length > 1 ? db.noloc.filter((r) => norm(r[0] + r[1] + r[2]).includes(q)).slice(0, 5) : [];
-  box.innerHTML = hits.map((h, i) => `<button type="button" data-hit="${i}" class="${h.type === 'first' ? 'act' : ''}">${esc(h.title)}<small>${esc(h.sub)}</small></button>`).join('')
+  // 手冊沒有的急症，或什麼都找不到：第一眼就要看到 119
+  const none = !hits.length && !lost.length;
+  const sos = guide.absent || none ? `<div class="none"><p>${!guide.absent ? '找不到。' : how.length ? `手冊沒有專門寫「${esc(text.trim())}」，下面是最接近的。` : `手冊沒有「${esc(text.trim())}」的做法。`}緊急時打 119。</p><a class="btn sos" href="tel:119">打 119</a></div>` : '';
+  box.innerHTML = sos + hits.map((h, i) => `<button type="button" data-hit="${i}" class="${h.type === 'first' ? 'act' : ''}">${esc(h.title)}<small>${esc(h.sub)}</small></button>`).join('')
     + lost.map((r) => `<p>${esc(r[0])}<br><small>收容處所，${esc(r[1] + r[2])}。官方座標有誤，請用地址找。</small></p>`).join('')
-    || `<p>找不到。${db.air.size ? '避難點只找得到附近縣市的。' : '要找避難點的名稱，先定位或搜尋鄉鎮，再搜尋一次。'}緊急時打 119。</p>`;
+    + (none && !guide.absent ? `<p><small>${db.air.size ? '避難點只找得到附近縣市的。' : '要找避難點的名稱，先定位或搜尋鄉鎮，再搜尋一次。'}</small></p>` : '');
 }
 function choose(i) {
   const h = hits[i];

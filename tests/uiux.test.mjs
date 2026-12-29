@@ -31,7 +31,7 @@ test('每個「第一個動作」都搜尋得到，而且用的是手冊原句',
   const { ctx, page } = await open();
   const wrong = await page.evaluate(async () => {
     const { db } = await import('/js/data.js'), { findGuide } = await import('/js/find.js');
-    return Object.values(db.handbook.scenarios).flatMap((s) => s.first).filter(([when, act]) => { const h = findGuide(db.handbook, when)[0]; return h?.title !== when || h.sub !== act; });
+    return Object.values(db.handbook.scenarios).flatMap((s) => s.first).filter(([when, act]) => { const h = findGuide(db.handbook, when).hits[0]; return h?.title !== when || h.sub !== act; });
   });
   assert.deepEqual(wrong, []);
   await ctx.close();
@@ -41,10 +41,48 @@ test('錯誤做法只列標題，不摘句子；手冊沒有的就說找不到',
   const { ctx, page } = await open();
   const got = await page.evaluate(async () => {
     const { db } = await import('/js/data.js'), { findGuide } = await import('/js/find.js');
-    return ['蛇咬', '溺水', '失溫', '酒', '112', '尿', '冰敷', '吸'].flatMap((q) => findGuide(db.handbook, q, 30)).filter((h) => h.title === '常見但錯誤的做法').map((h) => h.sub);
+    return ['蛇咬', '溺水', '失溫', '酒', '112', '尿', '冰敷', '吸'].flatMap((q) => findGuide(db.handbook, q, 30).hits).filter((h) => h.title === '常見但錯誤的做法').map((h) => h.sub);
   });
   assert.ok(got.length > 2 && got.every((s) => s === '手冊'), JSON.stringify(got));
-  await page.fill('#q', '骨折'); assert.match(await page.locator('#results').innerText(), /找不到[\s\S]*打 119/);
+await page.fill('#q', 'aaaa'); assert.match(await page.locator('#results').innerText(), /找不到[\s\S]*打 119/);
+  await ctx.close();
+});
+
+// 常見說法：第一條要對。[說法, 第一條的標題, 內容要有的字, 要不要先給 119]
+const ASK = [
+  ['空襲警報', '警報 1 長 2 短，或看到閃光、聽到爆炸', '進建築往地下'], ['飛彈來了', '警報 1 長 2 短，或看到閃光、聽到爆炸', '進建築往地下'],
+  ['喝溪水', '處理', '煮沸'], ['溪水可以喝嗎', '處理', '煮沸'], ['海水突然退了', '海邊強烈搖晃、海水急退', '高處'], ['溪水變濁', '溪水變濁、漂來枝葉', '高處'], ['海水', '不能喝', ''],
+  ['打雷', '打雷', '進建築或汽車'], ['被雷打', '打雷', '進建築或汽車', true], ['吃到毒菇', '食物：不採、不食', '儘快就醫'], ['有人被蛇咬', '蛇咬', '送醫'], ['瓦斯味', '出門前', '離開到戶外再打 119'],
+  ['割傷', '大量出血', '打 119'], ['貓咬', '動物抓咬', '至少 15 分鐘'], ['海嘯警報', '海邊強烈搖晃、海水急退', '高處'],
+  ['中毒', '食物：不採、不食', '儘快就醫', true], ['地震', '海邊強烈搖晃、海水急退', '高處', true], ['沒有呼吸', '溺水者沒有呼吸', '打 119', true],
+  ...['骨折', '燒燙傷', '觸電', '昏倒', '火災'].map((q) => [q, undefined, '', true]),
+];
+test('常見說法先給對的做法；手冊沒有的，第一眼是可以直接撥的 119', async () => {
+  const { ctx, page, errors } = await open();
+  const box = page.locator('#results');
+  for (const [q, title, has, sos] of ASK) {
+    await page.fill('#q', q);
+    const got = await box.evaluate((e) => ({ sos: e.firstElementChild?.querySelector('a[href="tel:119"]') ? 1 : 0, all: e.querySelectorAll('a[href="tel:119"]').length, text: e.innerText, first: e.querySelector('button')?.childNodes[0].textContent, sub: e.querySelector('button small')?.textContent ?? '' }));
+    assert.equal(got.first, title, q); assert.ok(got.sub.includes(has), `${q}：${got.sub}`);
+    assert.equal(got.sos, sos ? 1 : 0, `${q} 的 119`); assert.equal(got.all, got.sos, q);
+    if (sos) assert.match(got.text, new RegExp(`手冊沒有.*「${q}」`));
+  }
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test('對照表指到的地方手冊都有，摘出來的句子和手冊一字不差', async () => {
+  const { ctx, page } = await open();
+  const bad = await page.evaluate(async () => {
+    const { db } = await import('/js/data.js'), { ROUTES } = await import('/js/find.js');
+    const whens = new Set(Object.values(db.handbook.scenarios).flatMap((s) => s.first.map(([w]) => w)));
+    return ROUTES.flatMap(([re, to]) => to.map((t) => {
+      if (t.when) return whens.has(t.when) ? null : t.when;
+      const [c, s] = t.path.split('/'), ch = db.handbook.chapters.find((x) => x.title === c), sec = s ? ch?.sections.find((x) => x.title === s) : ch;
+      return sec && (!t.item || sec.html.replace(/<[^>]+>/g, '').includes(t.item)) ? null : `${re} ${t.path} ${t.item ?? ''}`;
+    })).filter(Boolean);
+  });
+  assert.deepEqual(bad, []);
   await ctx.close();
 });
 
