@@ -23,7 +23,7 @@ for (const lang of ['zh', 'en']) for (const [name, o, large] of [['320', { width
     await page.locator('[data-option]').nth(pick).click(); await fits('說明'); await snap();
     assert.equal(await page.locator('.verdict.right').count(), good ? 1 : 0);
     const said = await page.locator('.ifthen').innerText(); assert.match(said, lang === 'zh' ? /不要迎著走。進最近的建築/ : /walk into it\. Go into the nearest building/); assert.ok(!/往上風處離開|into the wind/.test(said));
-    await page.click('details > summary'); await fits('來源'); assert.ok(await page.locator('.why li').count() === 2); await snap();
+    await page.click('#drill-body details > summary'); await fits('來源'); assert.ok(await page.locator('#drill-body .why li').count() === 2); await snap();
     await page.click('[data-act=next]'); assert.deepEqual(errors, []); await ctx.close();
   }
   console.log(`ok ${lang} ${name}`);
