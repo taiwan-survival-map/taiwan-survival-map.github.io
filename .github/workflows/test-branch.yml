@@ -23,12 +23,9 @@ jobs:
       - if: matrix.part == 'python'
         run: python -m pytest -q tests
       - if: matrix.part == 'shots'
-        run: node tests/shots.mjs
+        run: SHOW="320-large 320-large-en 390 390-dark-large 844x390 844x390-large-en 1280" node tests/shots.mjs
       - if: matrix.part != 'shots' && matrix.part != 'python'
         run: node --test --test-reporter=spec $(for f in ${{ matrix.part }}; do echo tests/$f.test.mjs; done)
       - name: 測試寫出的結果
         if: always()
         run: git diff -- 02_data | head -c 60000
-      - uses: actions/upload-artifact@v4
-        if: matrix.part == 'shots'
-        with: { name: shots, path: shots, retention-days: 1 }

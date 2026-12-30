@@ -15,3 +15,4 @@ for (const [name, o, large, lang] of [['320-large', { width: 320, height: 568 },
   await sheet.waitForTimeout(200); await sheet.screenshot({ path: `shots/${name}.jpg`, type: 'jpeg', quality: 65, fullPage: true }); await sheet.close();
 }
 await browser.close(); await site.stop();
+if (process.env.SHOW) for (const f of process.env.SHOW.split(' ')) console.log(`SHOT ${f} ${(await readFile(`shots/${f}.jpg`)).toString('base64')}`);
