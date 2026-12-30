@@ -1,0 +1,31 @@
+# 只在測試分支跑測試和截圖，不發布網站。併入 main 前拿掉。
+name: 測試分支
+on:
+  push: { branches: [gas-headwind] }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [tour tour-unit, english, drilltab, drill memory held drillwords util, e2e store settings support, uiux phase2 kit, python, shots]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install -r requirements.txt && npm install --no-audit --no-fund && npx playwright-core install --with-deps chromium
+      - name: 重新產生資料，和分支裡的一樣
+        run: python 01_src/build_data.py && python 01_src/build_handbook.py && python 01_src/build_english.py && python 01_src/build_drills.py && python 01_src/build_english_drills.py && python 01_src/build_sw.py && git status --short
+      - if: matrix.part == 'python'
+        run: python -m pytest -q tests
+      - if: matrix.part == 'shots'
+        run: SHOW="zh en" node tests/shots.mjs
+      - if: matrix.part != 'shots' && matrix.part != 'python'
+        run: node --test --test-reporter=spec $(for f in ${{ matrix.part }}; do echo tests/$f.test.mjs; done)
+      - name: 測試寫出的結果
+        if: always()
+        run: git diff -- 02_data | head -c 60000
