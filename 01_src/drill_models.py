@@ -101,6 +101,7 @@ class Card(Strict):
 
 
 class DrillFile(Strict):
+    held: dict[str, str] = {}  # 題目編號和原因。先收起來的題目，同一座和相反的一座會跟著收
     known_conflicts: list[str]  # 已經看過、歸類好的分歧主題。手冊多出新的主題，演練就先關閉
     homework: dict[Scenario, str]  # 平時功課，編寫時的建議，不是官方原文
     drills: list[Drill] = Field(min_length=1)
@@ -115,6 +116,8 @@ class DrillFile(Strict):
         for d in self.drills:
             if d.pair_with and next((x.pair_with for x in self.drills if x.id == d.pair_with), None) != d.id:
                 raise ValueError(f"{d.id} 的配對題沒有互相指到")
+        if missing := set(self.held) - set(ids):
+            raise ValueError(f"要收起來的題目不存在：{missing}")
         by = {d.id: d for d in self.drills}
         used = [i for s in self.skills for i in (*s.practice, s.test)]
         if len(used) != len(set(used)) or set(used) != {d.id for d in self.drills if d.kind == "choose"}:

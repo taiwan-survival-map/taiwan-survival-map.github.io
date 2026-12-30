@@ -46,6 +46,8 @@ function refreshSave() {
   const kept = read(now);
   if (kept) { save = kept; keep = true; } else if (keep) { save = empty(); keep = null; } else save = normalize(save, now);
 }
+// 題目收起來的那幾座，進度留著不動，但不算進「該練的」
+const live = () => ({ ...save, skills: Object.fromEntries(Object.entries(save.skills).filter(([id]) => bank.skills.some((s) => s.id === id))) });
 const store = () => { if (keep && !write(save)) keep = null; };
 
 // 樣式沒載入就沒有「演練」字樣，這時不能開始
@@ -117,8 +119,8 @@ const tired = () => save.day === now && save.rounds >= ROUNDS;
 
 // 今天沒有該練的：說下次哪天回來
 function resting() {
-  const v = nextVisit(save, now);
-  return v && Object.keys(save.skills).length === bank.skills.length ? `今天不用練，${v.days === 1 ? '明天' : `${v.days} 天後`}再來。` : '';
+  const v = nextVisit(live(), now);
+  return v && bank.skills.every((s) => save.skills[s.id]) ? `今天不用練，${v.days === 1 ? '明天' : `${v.days} 天後`}再來。` : '';
 }
 
 function home() {
@@ -128,6 +130,7 @@ function home() {
   const lit = bank.skills.filter((s) => level(save.skills[s.id])).length, due = bank.skills.filter((s) => isDue(save.skills[s.id], now)).length;
   draw(`<h2>點亮烽火台</h2>
     <p class="lead">${!lit && !due ? '一座代表一個救命動作。答對就點亮，隔幾天換個情境再考。' : `亮了 ${lit} 座，共 ${bank.skills.length} 座。${due ? `<b>今天有 ${due} 座該添柴火。</b>` : resting()}`}</p>
+    ${bank.paused ? `<p class="quiet" id="paused">${bank.paused.map(esc).join('、')}的題目正在修正，先收起來，改好再放回來。</p>` : ''}
     ${board()}
     <div class="only"><span id="only">只練一種</span><div role="group" aria-labelledby="only">${Object.entries(api.scenarios).filter(([k]) => bank.homework[k]).map(([k, v]) => `<button type="button" data-scenario="${k}">${esc(v.label)}</button>`).join('')}</div></div>
     ${save.cards.length ? `<details><summary>求生小卡，翻過 ${save.cards.length} 張，共 ${bank.cards.length} 張</summary><ul class="deck">${bank.cards.filter((c) => save.cards.includes(c.id)).map((c) => `<li>${esc(c.question)}<b>${esc(c.answer.quote)}</b></li>`).join('')}</ul></details>` : ''}
@@ -256,7 +259,7 @@ function end() {
   const scored = picks.filter((p) => p.skill), right = scored.filter((p) => p.picked.result === 'right').length;
   const worst = scored.find((p) => p.picked.result === 'harm') || scored.find((p) => p.picked.result === 'partial');
   const learn = worst || scored[0], ref = learn.skill.then, up = bank.skills.filter((s) => level(save.skills[s.id]) > before[s.id]);
-  const visit = nextVisit(save, now), done = tired();
+  const visit = nextVisit(live(), now), done = tired();
   const won = card && DIALS.find(([k]) => k === save.cards.length);
   const back = visit && visit.days > 0 ? `${visit.days === 1 ? '明天' : `${visit.days} 天後`}有 ${visit.n} 座要添柴火。` : '';
   draw(`<h2>演練結束：計分的 ${scored.length} 題對了 ${right} 題</h2>

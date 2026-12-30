@@ -17,7 +17,8 @@ import build_handbook  # noqa: E402
 from drill_models import DrillFile  # noqa: E402
 
 MD = (ROOT / "02_data" / "snapshot" / "handbook.md").read_text(encoding="utf-8")
-SOURCE = build_drills.load()
+SHIPPED = build_drills.load()  # 網站真正用的，可能有先收起來的題目
+SOURCE = SHIPPED.model_copy(update={"held": {}})  # 完整題庫，用來測規則
 RAW: dict[str, Any] = json.loads(build_drills.SRC.read_text(encoding="utf-8"))
 
 
@@ -32,8 +33,9 @@ def test_memory_refs_match_handbook() -> None:
     ids = {d["id"] for d in bank["drills"]}
     for s in bank["skills"]:
         assert len(s["practice"]) == 2 and {*s["practice"], s["test"]} <= ids
+    bank = build_drills.build(MD, SHIPPED)[0]  # 報告寫網站真正有的數量
     out = {"說明": "由 tests/test_memory.py 產生", "手冊版本": bank["handbook"], "烽火台": len(bank["skills"]), "練習題": sum(len(s["practice"]) for s in bank["skills"]),
-           "重測題": len(bank["skills"]), "小卡": len(bank["cards"]), "逐字對過的烽火台和小卡引文": len(refs)}
+           "重測題": len(bank["skills"]), "小卡": len(bank["cards"]), "逐字對過的烽火台和小卡引文": len(bank["skills"]) + len(bank["cards"])}
     (ROOT / "02_data" / "memory_check.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 

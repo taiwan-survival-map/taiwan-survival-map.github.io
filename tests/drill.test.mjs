@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import test, { after, before } from 'node:test';
 import { launch } from './browser.mjs';
-import { SITE, open as openIn, serve } from './site.mjs';
+import { FULL_BANK, open as openIn, serve } from './site.mjs';
 
 const save = (name, body) => writeFile(new URL(`../02_data/${name}`, import.meta.url), `${JSON.stringify({ 說明: '由 tests/drill.test.mjs 產生', ...body }, null, 1)}\n`);
-const BANK = JSON.parse(await readFile(`${SITE}/drill/bank.json`, 'utf8'));
+const BANK = JSON.parse(await readFile(FULL_BANK, 'utf8'));
 const BANNED = (await readFile(new URL('../01_src/build_drills.py', import.meta.url), 'utf8')).match(/BANNED = \((.*?)\)/)[1].match(/"([^"]+)"/g).map((s) => s.slice(1, -1));
 let browser, site;
 before(async () => { browser = await launch(); site = await serve(); });

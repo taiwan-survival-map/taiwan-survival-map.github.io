@@ -8,11 +8,13 @@ export const SITE = fileURLToPath(new URL('../site', import.meta.url));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 
-export async function serve() {
+// 有題目先收起來時，玩法的測試改用完整題庫，才測得到戰時和地圖那幾題。網站真正用的題庫在 held.test.mjs 測
+export const FULL_BANK = fileURLToPath(new URL('../02_data/drill_bank_full.json', import.meta.url));
+export async function serve({ full = true } = {}) {
   const server = createServer(async (req, res) => {
     const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     try {
-      const file = join(SITE, normalize(path.endsWith('/') ? `${path}index.html` : path));
+      const file = full && path === '/drill/bank.json' ? FULL_BANK : join(SITE, normalize(path.endsWith('/') ? `${path}index.html` : path));
       const body = await readFile(file);
       res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream' }).end(body);
     } catch { res.writeHead(404).end(); }
