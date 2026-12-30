@@ -78,3 +78,5 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 :is(#drill,.drill-tab):lang(en) .one div{grid-template-columns:repeat(auto-fit,minmax(6.4em,1fr))}
 #drill .src{color:var(--soft);font-size:.9375rem}#drill .more{padding:0 2px}
 #drill:lang(en) .setup{font-size:1.3125rem;line-height:1.4}#drill:lang(en) .ifthen p b{font-size:1.1875rem}
+/* 小螢幕加大字：上排的 DRILL 和兩個按鈕不能疊在一起 */
+#drill:lang(en) #drill-bar b{min-width:max-content;font-size:min(1.125rem,5.4vw)}#drill:lang(en) #drill-bar button{padding:0 10px;font-size:min(1em,4.2vw)}

@@ -262,9 +262,11 @@ for (const [width, height] of [[320, 568], [390, 844], [844, 390], [1280, 800]])
     await english(page);
     if (wide) await page.addStyleTag({ content: '*{font-family:"DejaVu Sans",Verdana,sans-serif!important}' });
     const fits = async (where) => assert.deepEqual(await page.evaluate(() => {
+      // 上排的字和按鈕：量字真正的範圍，不能疊到，也不能超出畫面
+      const bar = [...document.querySelectorAll('#drill-bar b, #drill-bar button')].map((e) => { const r = document.createRange(); r.selectNodeContents(e); const t = r.getBoundingClientRect(), x = e.getBoundingClientRect(); return [Math.min(t.left, x.left), Math.max(t.right, x.right)]; });
       const box = document.querySelector('#drill-body') ?? document.querySelector('#panel');
-      return { over: Math.max(0, document.documentElement.scrollWidth - innerWidth, box.scrollWidth - box.clientWidth), bad: [...box.querySelectorAll('button'), ...document.querySelectorAll('#drill-bar button')].filter((b) => b.offsetParent && (b.offsetHeight < 43.5 || b.scrollWidth > b.clientWidth + 1)).map((b) => b.textContent) };
-    }), { over: 0, bad: [] }, where);
+      return { over: Math.max(0, document.documentElement.scrollWidth - innerWidth, box.scrollWidth - box.clientWidth), bad: [...box.querySelectorAll('button'), ...document.querySelectorAll('#drill-bar button')].filter((b) => b.offsetParent && (b.offsetHeight < 43.5 || b.scrollWidth > b.clientWidth + 1)).map((b) => b.textContent), hit: bar.some(([, r], i) => r > (bar[i + 1]?.[0] ?? innerWidth) + 0.5) };
+    }), { over: 0, bad: [], hit: false }, where);
     await page.click('#t-drill'); await page.waitForSelector('.drill-tab .board'); await fits('分頁');
     await page.click('.drill-tab .one button >> nth=0'); await page.waitForSelector('#drill h2'); await fits('說明'); await page.click('[data-act=safe]');
     if (await page.locator('[data-act=nomap]').count()) { await fits('選地點'); await page.click('[data-act=nomap]'); }
