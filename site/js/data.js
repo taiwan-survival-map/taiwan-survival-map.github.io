@@ -77,7 +77,7 @@ export async function dropKept() {
 }
 // 全部清除：連離線網頁也拿掉，下次連上網會重新存
 export async function dropAll() {
-  try { localStorage.removeItem('survival-drill.v1'); } catch { /* 無痕模式沒有東西可刪 */ } // 演練進度
+  try { for (const k of ['survival-drill.v1', 'survival-tour.v1']) localStorage.removeItem(k); } catch { /* 無痕模式沒有東西可刪 */ } // 演練進度、看過操作教學沒有
   if ('caches' in window) await Promise.all((await caches.keys()).filter((n) => n.startsWith('survival-')).map((n) => caches.delete(n)));
   if ('serviceWorker' in navigator) await (await navigator.serviceWorker.getRegistration())?.unregister();
 }

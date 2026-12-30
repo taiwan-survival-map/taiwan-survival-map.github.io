@@ -140,7 +140,7 @@ test('個人約定留在手機：重開還在，而且從來沒有送出去', as
   await section(page, 'privacy');
   await page.click('[data-wipe=family]'); await page.click('[data-wipe=family]');
   await page.waitForFunction(() => document.querySelector('#f-phone').value === '');
-  assert.equal(await page.evaluate(() => localStorage.length), 0);
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ['survival-tour.v1']);
   await ctx.close();
 });
 

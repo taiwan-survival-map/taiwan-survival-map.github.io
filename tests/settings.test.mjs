@@ -54,7 +54,7 @@ test('匯出、清除、匯入以後，所有約定都相同；全程沒有送�
   await page.fill('#b-open', PASSWORD); await page.click('[data-do=open]');
   await page.waitForSelector('[data-do=restore]');
   assert.match(await page.locator('#backup-box').innerText(), /國小門口[\s\S]*測試聯絡人乙/);
-  assert.equal(await page.evaluate(() => localStorage.length), 0, '還沒按「用這份取代」就先寫入了');
+  assert.equal(await page.evaluate(() => Object.keys(localStorage).filter((k) => k !== 'survival-tour.v1').length), 0, '還沒按「用這份取代」就先寫入了');
   await page.click('[data-do=restore]');
   await page.waitForFunction(() => document.querySelector('#c-1-name').value !== '');
   const got = agreement(await stored(page));
@@ -192,7 +192,7 @@ test('三種清除各自只刪該刪的；全部清除後什麼都不剩', async
   assert.ok(!(await left()).caches.includes('survival-county') && (await left()).caches.includes('survival-shell'));
   await prepare();
   await wipe('family', '約定已清除。');
-  assert.deepEqual((await left()).keys, []); assert.ok((await left()).caches.includes('survival-county'));
+  assert.deepEqual((await left()).keys, ['survival-tour.v1']); assert.ok((await left()).caches.includes('survival-county'));
   await prepare();
   await wipe('all', '全部清除了。');
   assert.deepEqual((await left()).keys, []);
