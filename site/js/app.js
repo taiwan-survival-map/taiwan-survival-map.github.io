@@ -24,6 +24,7 @@ let opened = false; // 「做法」裡有打開的章節
 let picking = null; // 正在選第幾個會合點
 let frameNext = false; // 剛定位，等最近的點算出來再調整畫面
 let urgent = false; // 從演練按「真的出事」回來
+let moves = 0; // 換過幾次畫面。定位晚到時，拿來判斷人是不是已經去看別的了
 
 /* ---------- 共用 ---------- */
 const townName = (lat, lng) => { const at = data.townAt(lat, lng); return at ? at.county + at.name : ''; };
@@ -82,8 +83,8 @@ function detailPanel() {
 }
 
 /* ---------- 參考位置 ---------- */
-function setHere(lat, lng, source, accuracy = 0, go = true) {
-  here = { lat, lng, source, accuracy, time: new Date() };
+function setHere(lat, lng, source, accuracy = 0, go = true, time = new Date()) {
+  here = { lat, lng, source, accuracy, time };
   view.setHere(lat, lng, accuracy);
   frameNext = source !== 'tap';
   if (go) view.go(lat, lng, source === 'gps' ? 15 : undefined);
@@ -94,20 +95,27 @@ function setHere(lat, lng, source, accuracy = 0, go = true) {
 // 顯示時才翻譯
 const POSITION_ERRORS = { 1: '手機沒有允許定位。可以在地圖上點你的位置。', 2: '收不到定位訊號。到空曠處再試，或在地圖上點你的位置。', 3: '定位太久沒有回應。請再試一次，或在地圖上點你的位置。' };
 const position = (options) => new Promise((ok, fail) => navigator.geolocation.getCurrentPosition(ok, fail, options));
-async function locate() {
+// 演練中不動真實地圖，等演練結束再補上位置
+const afterDrill = [];
+// toNear：在「做法」這類沒有用到位置的畫面按定位，定位好就打開「附近」。
+// 等的時候人已經換到別的畫面（例如打 119 後按了返回），就只更新位置，不把人帶走
+async function locate(toNear = ['guide', 'detail', 'drill'].includes(tab)) {
   if (!navigator.geolocation) return notice(t('這個瀏覽器不能定位。請在地圖上點你的位置。'));
   const button = $('#locate');
   button.setAttribute('aria-busy', 'true');
   notice(t('正在定位…'), true);
+  const from = moves;
   try {
     // 山區沒有網路時只剩衛星，第一次定位會比較久
     const p = await position({ enableHighAccuracy: true, timeout: 30000, maximumAge: 15000 })
       .catch((e) => (e.code === 1 ? Promise.reject(e) : position({ enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 })));
-    const { latitude: lat, longitude: lng, accuracy } = p.coords;
+    const { latitude: lat, longitude: lng, accuracy } = p.coords, time = new Date();
+    if (drill?.active()) await new Promise((ok) => { afterDrill.push(ok); });
+    const stayed = moves === from;
     if (lat < 21.5 || lat > 26.6 || lng < 118 || lng > 122.3) return notice(t('你的位置不在台灣範圍內。可以在地圖上點一個地方。'));
-    setHere(lat, lng, 'gps', accuracy);
+    setHere(lat, lng, 'gps', accuracy, stayed || (tab !== 'detail' && picking === null), time);
     notice(t('已定位，誤差約 {n} 公尺。', { n: Math.round(accuracy) }));
-    if (['guide', 'detail', 'drill'].includes(tab)) show('near');
+    if (toNear && stayed) show('near');
   } catch (e) { notice(t(POSITION_ERRORS[e.code] || '沒辦法定位。請在地圖上點你的位置。')); } finally { button.removeAttribute('aria-busy'); }
 }
 
@@ -116,7 +124,7 @@ const askPlace = (why) => `<h2>${t('先告訴地圖你在哪裡')}</h2><p>${why}
 // 允許過定位的人，打開「附近」「報位置」就直接定位，少按一次
 async function locateIfAllowed() {
   if (here) return;
-  try { if ((await navigator.permissions.query({ name: 'geolocation' })).state === 'granted') locate(); } catch { /* 舊瀏覽器不能查，照樣可以自己按 */ }
+  try { if ((await navigator.permissions.query({ name: 'geolocation' })).state === 'granted') locate(false); } catch { /* 舊瀏覽器不能查，照樣可以自己按 */ }
 }
 const NEAREST = { war: '找最近避難點', quake: '搖完找收容所', mountain: '找最近通訊點', river: '找最近收容所', coast: '找最近收容所' };
 function drawLocate() {
@@ -309,18 +317,20 @@ function openTour(first = false) {
   tour.open({
     lang: () => switchLang(en() ? 'zh' : 'en'),
     close: (reason, byBack) => {
-      // 打 119 時不能退回上一頁，會把正在叫出的撥號畫面取消。多出來的那一筆改成「報位置」用
-      if (reason === 'call') { if (pushed) history.replaceState({ d: 1 }, ''); } else if (pushed && !byBack) stepBack(1);
+      // 打 119 時不退回上一頁，多出來的那一筆留給「報位置」用，見 afterCall
+      if (reason !== 'call' && pushed && !byBack) stepBack(1);
       if (reason === 'call') afterCall();
       else if (reason === 'urgent') { realEmergency(); notice(t('先在上面選你遇到的情況，或直接搜尋。')); } else if (first && reason !== 'use') { if (foreign()) offerEnglish(); else if (reason === 'skip') notice(t('要看操作教學，到「我的」。')); }
     },
   });
   try { history.pushState({ d: (history.state?.d ?? 0) + 1 }, ''); pushed = true; } catch { /* 同 remember */ }
 }
-// 撥號交給手機；同時把座標準備好，撥號時切回來就能念
-function afterCall() { if (snapTo === 'low') snap('half'); show('report'); locateIfAllowed(); }
+// 撥號交給手機；同時把座標準備好，撥號時切回來就能念。
+// 這時退回上一頁會把正在叫出的撥號畫面取消，所以「報位置」直接用現在的深度，按一次返回就回「做法」
+function afterCall() { if (snapTo === 'low') snap('half'); show('report', Math.max(1, history.state?.d ?? 0)); locateIfAllowed(); }
 function realEmergency() { urgent = true; snap('full'); show('guide'); panel.focus(); }
 function endDrill(reason, target) {
+  afterDrill.splice(0).forEach((ok) => ok());
   view.setMine(store.get().places);
   urgent = reason === 'real';
   if (reason === 'real') return realEmergency();
@@ -366,7 +376,8 @@ async function render(mode) {
 }
 /* ---------- 手機的返回鍵 ---------- */
 // 深度 0 是「做法」首頁，1 是其他分頁或打開的章節，2 是點開的地點或手冊段落
-const depth = (name) => (name === 'detail' ? (detail.back === 'guide' ? 1 : 2) : name === 'read' ? (reading.back === 'guide' ? 1 : 2) : name === 'guide' ? Number(opened) : 1);
+let reportDepth = 1;
+const depth = (name) => (name === 'report' ? reportDepth : name === 'detail' ? (detail.back === 'guide' ? 1 : 2) : name === 'read' ? (reading.back === 'guide' ? 1 : 2) : name === 'guide' ? Number(opened) : 1);
 // 退回是非同步的。還沒退完就再退一次，會直接離開網站，所以等退完再對一次深度
 let going = 0;
 function stepBack(n) { going = setTimeout(() => { going = 0; }, 1000); history.go(-n); }
@@ -393,7 +404,8 @@ function goBack() {
   show(back);
 }
 
-function show(name) {
+function show(name, at = 1) {
+  moves++; reportDepth = at;
   if (picking !== null && name !== 'mine') { picking = null; notice(''); }
   if (tab === 'mine' && name !== 'mine') mine.leave();
   if (name !== 'guide') urgent = false;
@@ -642,6 +654,7 @@ async function start() {
   panel.addEventListener('toggle', (e) => {
     if (tab !== 'guide' || !e.target.matches('details')) return;
     opened = !!panel.querySelector('details[open]');
+    if (e.target.open) moves++;
     if (e.target.open && snapTo !== 'full') { snap('full'); e.target.scrollIntoView(); }
     remember();
   }, true);
@@ -653,7 +666,7 @@ async function start() {
     store.load(); if (!drill?.active()) view.setMine(store.get().places); applySize(); if (!drill?.active() && !kit?.active()) showLang(); // 另一個分頁改過約定
     if (tab === 'mine') render(document.activeElement.matches('input, textarea') ? undefined : 'reset');
   });
-  $('#locate').addEventListener('click', locate);
+  $('#locate').addEventListener('click', () => locate());
   $('#sos').addEventListener('click', () => setTimeout(afterCall));
   $('#layers').addEventListener('click', () => { const box = $('#layer-box'); box.hidden = !box.hidden; $('#layers').setAttribute('aria-expanded', String(!box.hidden)); });
   $('#layer-box').addEventListener('change', (e) => setLayer(e.target.dataset.layer, e.target.checked));
