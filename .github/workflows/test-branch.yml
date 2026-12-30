@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [shots]
+        part: [drilltab, drill memory, held kit, phase2, english, uiux, shots]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,7 +21,7 @@ jobs:
       - name: 重新產生資料，和分支裡的一樣
         run: python 01_src/build_data.py && python 01_src/build_handbook.py && python 01_src/build_english.py && python 01_src/build_drills.py && python 01_src/build_sw.py && git status --short
       - if: matrix.part == 'shots'
-        run: python -m pytest -q tests && SHOW='390-0home 390-1tab 390-kept-1tab 320-large-1tab 320-large-en-1tab 360-large-dark-1tab 844x390-1tab 390-kept-2end q1 q1-after q3-after 1280-1tab' node tests/shots.mjs
+        run: python -m pytest -q tests && SHOW='390-1tab 390-kept-1tab 390-kept-2end 320-large-1tab 844x390-1tab 1280-1tab 360-large-dark-2end 320-large-2end' node tests/shots.mjs
       - if: matrix.part != 'shots'
         run: node --test --test-reporter=spec $(for f in ${{ matrix.part }}; do echo tests/$f.test.mjs; done)
       - name: 測試寫出的結果
