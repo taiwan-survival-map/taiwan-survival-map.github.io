@@ -274,6 +274,19 @@ for (const [width, height] of [[320, 568], [390, 844], [844, 390], [1280, 800]])
   });
 }
 
+test('英文演練：只用中文開過一次，斷網後切英文也練得到；返回鍵先結束演練', async () => {
+  const { ctx, page, errors } = await open({ sw: 'allow' });
+  await page.waitForFunction(() => navigator.serviceWorker.controller); await page.reload(); await page.waitForSelector('html[data-ready]');
+  await page.click('#t-drill'); await page.waitForSelector('.drill-tab .board'); await settle(page);
+  await ctx.setOffline(true); await page.reload(); await page.waitForSelector('html[data-ready]');
+  await english(page); await page.click('#t-drill'); await page.waitForSelector('.drill-tab .board');
+  assert.match(await panel(page), /light the beacons/i); assert.deepEqual(await stray(page), []);
+  await page.click('.drill-tab .dock .btn'); await page.click('[data-act=safe]'); assert.match(await page.locator('#drill h2').innerText(), /^Drill question 1 of/);
+  await page.goBack(); await page.waitForSelector('#drill', { state: 'detached' }); assert.equal(await page.locator('#t-drill').getAttribute('aria-selected'), 'true');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('手機沒有設中文：先看到英文提示，按了就換；設中文的人看不到', async () => {
   const other = await open({ locale: 'en-US' });
   assert.equal(await other.page.evaluate(() => document.documentElement.lang), 'zh-Hant');
