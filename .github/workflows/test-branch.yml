@@ -1,0 +1,32 @@
+# 只在測試分支跑測試和截圖，不發布網站。併入 main 前拿掉。
+name: 測試分支
+on:
+  push: { branches: [drill-tab] }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [drilltab, drill, memory, held kit, phase2, english, uiux, e2e settings store support util, shots]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install -r requirements.txt && npm install --no-audit --no-fund && npx playwright-core install --with-deps chromium
+      - name: 重新產生資料，和分支裡的一樣
+        run: python 01_src/build_data.py && python 01_src/build_handbook.py && python 01_src/build_english.py && python 01_src/build_drills.py && python 01_src/build_sw.py && git status --short
+      - if: matrix.part == 'shots'
+        run: python -m pytest -q tests && node tests/shots.mjs
+      - if: matrix.part != 'shots'
+        run: node --test --test-reporter=spec $(for f in ${{ matrix.part }}; do echo tests/$f.test.mjs; done)
+      - name: 測試寫出的結果
+        if: always()
+        run: fc-match sans-serif; fc-match "PingFang TC"; git diff -- 02_data | head -c 60000; cat 02_data/drill_tab.json || true
+      - uses: actions/upload-artifact@v4
+        if: matrix.part == 'shots'
+        with: { name: shots, path: shots, retention-days: 1 }
