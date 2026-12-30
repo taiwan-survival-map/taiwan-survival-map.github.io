@@ -21,7 +21,7 @@
 | 看到未爆彈 | 不碰，循原路離開。50 公尺內不用手機，走遠再報警 |
 | 懷疑站在雷區 | 停下，雙腳不動，警告別人，等專業人員 |
 | 大量出血 | 打 119，直接用力壓住。手腳壓不住才綁止血帶，記下時間，不自己鬆開 |
-| 化學物質 | 濕布遮口鼻，往上風處離開，不躲地下室。到安全處脫外衣、沖水 |
+| 化學物質 | 濕布遮口鼻，往上風處離開，不躲地下室。煙或氣味朝你飄來時，不要迎著走。進最近的建築，關門窗和空調，往樓上去；進不去就往側邊離開。到安全處脫外衣、沖水 |
 | 核爆或輻射落塵 | 進混凝土或磚造建築的地下室或正中央，至少 24 小時 |
 
 解除警報是一長聲 90 秒。
@@ -495,6 +495,7 @@
 ### 化學與核災害
 
 - **化學物質：** 濕布遮口鼻，往上風處離開。到安全處脫外衣，先擦再用大量清水沖，保暖並就醫（[全民安全指引傷患處理](https://prepare.mnd.gov.tw/casualty-care-procedures)）。
+- **煙或氣味朝你飄來時，不要迎著走。** 進最近的建築，關門窗和空調，往樓上去；進不去就往側邊離開（[美國環保署](https://www.epa.gov/system/files/documents/2022-01/appendix-l-what-to-do-in-a-chemical-emergency.pdf)、[美國疾管中心](https://cdc.gov/chemical-emergencies/response/shelter-in-place.html)）。
 - **有毒氣時不要躲地下室：** 毒氣可能比空氣重，會積在低處（[禁止化學武器組織](https://opcw.org/resources/assistance-and-protection/what-do-chemical-emergency)）。這和躲空襲相反，所以有官方通報、聞到異味或看到不明煙霧時，以這一條為準。
 - **出不去就關起來：** 關門窗、空調和風扇（[禁止化學武器組織](https://opcw.org/resources/assistance-and-protection/what-do-chemical-emergency)），待在樓層較高的房間（[美國疾管中心](https://cdc.gov/chemical-emergencies/response/shelter-in-place.html)）。
 - **核爆或輻射落塵：** 儘快進磚造或混凝土建築，待在地下室或正中央，至少 24 小時。進門前脫外衣，洗淨露出的皮膚（[美國疾管中心](https://www.cdc.gov/radiation-emergencies/response/get-inside.html)）。

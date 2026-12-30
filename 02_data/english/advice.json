@@ -378,6 +378,18 @@
    "name": "If you are taken hostage, Security Service of Ukraine",
    "url": "https://ssu.gov.ua/en/yak-diiaty-yakshcho-vas-zakhopyly-zaruchnykom",
    "taiwan": false
+  },
+  "epa-chem": {
+   "label": "US EPA",
+   "name": "What to Do in a Chemical Emergency, Environmental Protection Agency",
+   "url": "https://www.epa.gov/system/files/documents/2022-01/appendix-l-what-to-do-in-a-chemical-emergency.pdf",
+   "taiwan": false
+  },
+  "uscdc-sip": {
+   "label": "US CDC",
+   "name": "What to Do: Shelter in Place, chemical emergencies",
+   "url": "https://cdc.gov/chemical-emergencies/response/shelter-in-place.html",
+   "taiwan": false
   }
  },
  "calls": [
@@ -764,6 +776,27 @@
       {
        "src": "mnd25",
        "quote": "Cover your mouth and nose with a handkerchief or piece of damp cloth, and move upwind away from the area."
+      }
+     ]
+    },
+    {
+     "en": "If smoke or a smell is drifting towards you, don't walk into it. Go into the nearest building, shut the doors and windows, turn off the air conditioning and go upstairs. If you can't get inside, move sideways, out of its path.",
+     "basis": [
+      {
+       "src": "epa-chem",
+       "quote": "if you are outside, you should go into your house or nearby public building"
+      },
+      {
+       "src": "epa-chem",
+       "quote": "close off all outside ventilation, such as the air conditioner or windows."
+      },
+      {
+       "src": "epa-chem",
+       "quote": "move crosswind (in a direction so the wind is blowing from your left to right or vice versa, but not into your face or from behind)."
+      },
+      {
+       "src": "uscdc-sip",
+       "quote": "Is on the highest floor possible"
       }
      ]
     },
