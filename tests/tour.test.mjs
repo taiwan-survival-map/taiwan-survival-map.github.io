@@ -54,7 +54,7 @@ test('教學裡的 119 和後面原本的 119 都能撥，並打開「報位置�
     const { ctx, page } = await first(); await quiet(page);
     if (how === 'card') await page.click('#tour a[href="tel:119"]');
     else { const r = await page.locator('#sos').boundingBox(); await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2); }
-    await page.waitForFunction(() => /北緯|先告訴地圖/.test(document.querySelector('#panel').innerText));
+    await page.waitForFunction(() => /北緯/.test(document.querySelector('#panel').innerText));
     assert.equal(await page.evaluate(() => window.dialed), 1, how); assert.ok(!(await shown(page)));
     await page.goBack(); await page.waitForFunction(() => /第一個動作/.test(document.querySelector('#panel').innerText));
     await ctx.close();
@@ -110,10 +110,10 @@ for (const [width, height] of [[320, 568], [360, 640], [390, 844], [844, 390], [
         const on = [['#sos'], ['#search', '#scenarios'], ['#sos'], ['#locate'], ['#t-mine', '#t-drill']][n].map(box);
         const plain = document.querySelector('#tour').classList.contains('plain');
         return { out: c.left < 0 || c.top < 0 || c.right > innerWidth + .5 || c.bottom > innerHeight + .5, over: !plain && on.some((h) => c.left < h.right && c.right > h.left && c.top < h.bottom && c.bottom > h.top), plain,
-          cut: [...document.querySelectorAll('#tour .btn')].filter((b) => { const q = b.getBoundingClientRect(); return b.scrollWidth > b.clientWidth + 1 || q.height < 44 || q.right > c.right || q.bottom > c.bottom; }).map((b) => b.textContent), hidden: text.scrollHeight - text.clientHeight, room: text.clientHeight };
+          para: Math.min(document.querySelector('#tour .text').getBoundingClientRect().bottom, document.querySelector('#tour-text').getBoundingClientRect().bottom) - document.querySelector('#tour-text').getBoundingClientRect().top, line: parseFloat(getComputedStyle(document.querySelector('#tour-text')).lineHeight), cut: [...document.querySelectorAll('#tour .btn')].filter((b) => { const q = b.getBoundingClientRect(); return b.scrollWidth > b.clientWidth + 1 || q.height < 44 || q.right > c.right || q.bottom > c.bottom; }).map((b) => b.textContent), hidden: text.scrollHeight - text.clientHeight, room: text.clientHeight };
       }, i);
       assert.ok(!r.out && !r.over, `第 ${i} 步 ${JSON.stringify(r)}`); assert.deepEqual(r.cut, [], `第 ${i} 步`);
-      assert.ok(r.hidden <= 1 || r.room >= 70, `第 ${i} 步字看不到 ${JSON.stringify(r)}`);
+      assert.ok(r.hidden <= 1 || r.para >= 1.9 * r.line, `第 ${i} 步字看不到 ${JSON.stringify(r)}`);
       if (height >= 568) assert.ok(!r.plain, `第 ${i} 步沒有亮起來`);
       if (i < 4) await page.click('[data-tour=next]');
     }

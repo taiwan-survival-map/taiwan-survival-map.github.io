@@ -80,7 +80,7 @@ export function draw() {
   if (!on) return;
   const step = STEPS[at], last = at === COUNT - 1;
   const button = (act, text, main) => `<button class="btn${main ? ' main' : ''}" type="button" data-tour="${act}"${act === 'lang' ? ` lang="${en() ? 'zh-Hant' : 'en'}"` : ''}>${text}</button>`;
-  box.querySelector('.card').innerHTML = `<div class="bar"><a class="btn sos" href="tel:119" data-tour="call">${t('打 119')}</a>${at ? `<span>${at}/${COUNT - 1}</span>` : button('lang', en() ? '中文' : 'English')}${last ? '' : button('skip', t('跳過'))}</div>
+  box.querySelector('.card').innerHTML = `<div class="bar"><a class="btn sos" href="tel:119" data-tour="call">${t('打 119')}</a>${at ? `<span>${at}/${COUNT - 1}</span>` : button('lang', en() ? '中文' : 'EN')}${last ? '' : button('skip', t('跳過'))}</div>
     <div class="text"><h2 id="tour-title" tabindex="-1">${step.title()}</h2><p id="tour-text">${step.text()}</p></div>
     <div class="foot">${at ? button('back', t('上一步')) : button('urgent', t('現在出事了'))}${last ? button('done', t('開始使用'), true) : button('next', at ? t('下一步') : t('看怎麼用'), true)}</div>`;
   place();
