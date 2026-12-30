@@ -28,6 +28,7 @@ python 01_src/import_handbook.py 匯出檔.md  # 手冊改版時才需要
 python 01_src/build_handbook.py
 python 01_src/build_english.py       # 英文做法對照手冊，手冊改過的條目自動改顯示中文，結果在 02_data/english_check.json
 python 01_src/build_drills.py        # 演練題目對照手冊，對不上的自動下架，結果在 02_data/drill_check.json
+python 01_src/build_english_drills.py  # 演練英文題目對照中文題目，中文改過的英文自動收起來，結果在 02_data/english_drills_check.json
 python 01_src/build_sw.py            # 一定要最後執行，離線版本號才會更新
 ```
 
@@ -58,8 +59,9 @@ python -m pytest -q tests && npm run test:e2e
 ## 英文版
 - **介面文字：** 程式裡寫中文，英文對照在 `site/js/en.js`。新增或改中文時要一起改，有測試檢查缺漏。
 - **急救和避難做法：** 寫在 `02_data/english/advice.json`，每句都要有來源網址和原句，英文是我們寫的，不是官方翻譯。查不到依據的句子保留中文並標明。
+- **演練題目：** 寫在 `02_data/english/drills.json`，每個選項、理由和小卡都有來源網址和原句；畫面文字在 `site/drill/en.js`。英文由 AI 編寫，另外的 AI 獨立審過三輪，沒有急救、山域專業的人或英語母語者審過，畫面上有寫明。中文題目改了要重看英文，再跑 `python 01_src/build_english_drills.py --reviewed`。
 - **手冊改過以後：** 對應的英文會自動收起來，改顯示中文。看過新的中文、確認英文還成立，再跑 `python 01_src/build_english.py --reviewed`。
-- **還沒翻：** 完整手冊、演練題目、家庭卡內容和資料集說明。
+- **還沒翻：** 完整手冊、家庭卡內容和資料集說明。
 
 ## 演練
 題目在 `02_data/drills.json`，格式在 `01_src/drill_models.py`，規格在 `03_docs/spec_drill.md`。「演練」是主地圖的第五個分頁，第一次打開才下載程式和題目。正確答案只能引用手冊原句；手冊「來源互相矛盾」或「地震的官方說法不同」多一個主題時，演練會先關閉，看過後把主題加進 `known_conflicts` 才會再開。

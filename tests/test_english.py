@@ -93,4 +93,4 @@ def test_no_claim_about_english_service_on_119() -> None:
 @pytest.mark.parametrize("name", ["pages.yml", "update-data.yml"])
 def test_workflows_build_english_before_the_offline_list(name: str) -> None:
     text = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
-    assert text.index("build_handbook.py") < text.index("build_english.py") < text.index("build_sw.py")
+    assert text.index("build_handbook.py") < text.index("build_english.py") < text.index("build_drills.py") < text.index("build_english_drills.py") < text.index("build_sw.py")

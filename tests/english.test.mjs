@@ -22,7 +22,7 @@ const holes = (s) => [...s.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort().join();
 /* ---------- 文字 ---------- */
 // 不經過 t() 的中文：手冊裡的章節名稱、固定印中文的家庭卡、給人看的中文、只在中文介面用的整段
 const SKIP = new Set(['en.js', 'english.js', 'find.js']);
-const NOT_UI = ['打雷', '來源互相矛盾', '和家人失散', '臺', '公尺', '公里', '假設你在這裡', 'A 點', '四', '三', 'DRILL 演練中', '工具畫面沒有載入', ' 下載', '連線時即時取得', '內政部國土測繪中心', '關閉'];
+const NOT_UI = ['打雷', '來源互相矛盾', '和家人失散', '臺', '公尺', '公里', '假設你在這裡', 'A 點', '四', '三', '工具畫面沒有載入', ' 下載', '連線時即時取得', '內政部國土測繪中心', '關閉'];
 test('程式和網頁裡的介面文字都有英文，填空一樣，英文裡沒有夾中文，也沒有多餘的項目', async () => {
   const js = [...(await readdir(join(SITE, 'js'))).filter((f) => !SKIP.has(f)).map((f) => join(SITE, 'js', f)), join(SITE, 'kit/kit.js')];
   const used = new Set(), missing = [];
@@ -227,17 +227,52 @@ test('手冊改過、英文收起來的條目，改顯示中文並標明', async
   await ctx.close();
 });
 
-test('英文介面的演練：看得懂怎麼離開，「真的出事」回到英文的做法和 119', async () => {
-  const { ctx, page } = await open();
+test('英文介面的演練：分頁、整輪題目、小卡和結果都是英文，「真的出事」回到英文的做法和 119', async () => {
+  const { ctx, page, errors } = await open();
   await english(page);
-  await page.click('[data-do=drill]'); await page.waitForSelector('#drill-bar');
-  assert.match(await page.locator('#drill-bar').innerText(), /DRILL[\s\S]*Leave[\s\S]*Real emergency/);
-  assert.deepEqual(await stray(page).then((x) => x.filter((t) => !/演練/.test(t))), []);
-  assert.ok(!(await page.locator('#lang').isVisible()));
+  const clean = async (where) => assert.deepEqual(await stray(page), [], where);
+  await page.click('#t-drill'); await page.waitForSelector('.drill-tab .board'); await clean('演練分頁');
+  assert.match(await panel(page), /Light the beacons|Drill: light the beacons/i); assert.match(await panel(page), /No first aid or rescue professional/);
+  await page.click('.drill-tab .dock .btn'); await page.waitForSelector('#drill h2');
+  assert.match(await page.locator('#drill-bar').innerText(), /DRILL[\s\S]*Leave[\s\S]*Real emergency/); assert.equal(await page.locator('#drill').getAttribute('lang'), 'en');
+  await clean('說明頁'); assert.ok(!(await page.locator('#lang').isVisible()));
+  await page.click('[data-act=safe]');
+  for (let n = 1; n <= 3; n++) {
+    assert.match(await page.locator('#drill h2').innerText(), new RegExp(`^Drill question ${n} of 3`)); await page.click('[data-act=think]'); await clean(`第 ${n} 題`);
+    await page.locator('[data-option]').first().click(); await page.evaluate(() => document.querySelectorAll('#drill details').forEach((d) => { d.open = true; }));
+    await clean(`第 ${n} 題的說明`); assert.ok(await page.locator('#drill-body a[href^="https://"]').count() >= 1); await page.click('[data-act=next]');
+  }
+  await clean('小卡'); await page.click('[data-act=flip]'); await clean('翻開小卡'); await page.click('[data-act=result]'); await clean('結果');
+  assert.match(await page.locator('#drill h2').innerText(), /^Drill over: \d right out of \d/);
+  // 答應記住後，切回中文還是同一份進度
+  await page.click('[data-act=keep]'); const lit = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('survival-drill.v1')).skills).sort().join());
+  await page.click('#drill-body .dock [data-act=quit]'); await page.click('#lang [data-lang=zh]'); await page.waitForSelector('.drill-tab .board');
+  assert.match(await panel(page), /演練：點亮烽火台/); assert.equal(await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('survival-drill.v1')).skills).sort().join()), lit);
+  await english(page); await page.click('#t-guide'); await page.click('[data-do=drill]'); await page.waitForSelector('#drill-bar');
   await page.click('#drill-bar [data-act=real]'); await settle(page);
-  assert.match(await panel(page), /^War: what to do first[\s\S]*Call 119[\s\S]*Location/);
+  assert.match(await panel(page), /what to do first[\s\S]*Call 119[\s\S]*Location/);
+  assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+for (const [width, height] of [[320, 568], [390, 844], [844, 390], [1280, 800]]) for (const large of [false, true]) for (const wide of [false, true]) {
+  test(`英文演練 ${width}×${height}${large ? ' 大字' : ''}${wide ? ' 寬字型' : ''}：每一步都不超出畫面，按鈕按得到、字沒切到`, async () => {
+    const { ctx, page } = await open({ width, height });
+    if (large) await page.click('#panel [data-size=large]');
+    await english(page);
+    if (wide) await page.addStyleTag({ content: '*{font-family:"DejaVu Sans",Verdana,sans-serif!important}' });
+    const fits = async (where) => assert.deepEqual(await page.evaluate(() => {
+      const box = document.querySelector('#drill-body') ?? document.querySelector('#panel');
+      return { over: Math.max(0, document.documentElement.scrollWidth - innerWidth, box.scrollWidth - box.clientWidth), bad: [...box.querySelectorAll('button'), ...document.querySelectorAll('#drill-bar button')].filter((b) => b.offsetParent && (b.offsetHeight < 43.5 || b.scrollWidth > b.clientWidth + 1)).map((b) => b.textContent) };
+    }), { over: 0, bad: [] }, where);
+    await page.click('#t-drill'); await page.waitForSelector('.drill-tab .board'); await fits('分頁');
+    await page.click('.drill-tab .one button >> nth=0'); await page.waitForSelector('#drill h2'); await fits('說明'); await page.click('[data-act=safe]');
+    if (await page.locator('[data-act=nomap]').count()) { await fits('選地點'); await page.click('[data-act=nomap]'); }
+    for (let n = 1; n <= 3; n++) { await page.click('[data-act=think]'); await fits(`第 ${n} 題`); await page.locator('[data-option]').first().click(); await page.evaluate(() => document.querySelectorAll('#drill details').forEach((d) => { d.open = true; })); await fits(`說明 ${n}`); await page.click('[data-act=next]'); }
+    await fits('小卡'); await page.click('[data-act=flip]'); await fits('翻開'); await page.click('[data-act=result]'); await fits('結果');
+    await ctx.close();
+  });
+}
 
 test('手機沒有設中文：先看到英文提示，按了就換；設中文的人看不到', async () => {
   const other = await open({ locale: 'en-US' });

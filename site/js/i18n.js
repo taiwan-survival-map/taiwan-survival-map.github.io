@@ -4,6 +4,8 @@ import { EN } from './en.js';
 import { esc, formatDistance } from './util.js';
 
 let now = 'zh';
+/** 晚點才下載的部分（演練）把自己的英文加進來 */
+export const add = (more) => Object.assign(EN, more);
 export const en = () => now === 'en';
 export const setLang = (v) => { now = v === 'en' ? 'en' : 'zh'; };
 export const locale = () => (en() ? 'en-GB' : 'zh-TW');

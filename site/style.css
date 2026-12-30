@@ -177,7 +177,7 @@ body.drilling #lang{display:none}
 #tools{pointer-events:none}#tools>*{pointer-events:auto}
 :root:lang(en) #scenarios button,:root:lang(en) #tabs button{padding:0 2px;font-size:.9375rem;letter-spacing:-.01em}
 /* 五個英文情境要放進一排，字寬的手機也不能切掉，所以跟著螢幕寬度縮 */
-:root:lang(en) #scenarios button{font-size:min(.9375rem,3.7vw)}:root:lang(en) #tabs button{font-size:min(.9375rem,4.6vw)}:root:lang(en) .drill-tab .dock{display:none}
+:root:lang(en) #scenarios button{font-size:min(.9375rem,3.7vw)}:root:lang(en) #tabs button{font-size:min(.9375rem,4.6vw)}
 :root:lang(en) .offline-base .leaflet-control-attribution::before{content:"Offline map, no roads. "}
 :root:lang(en) .leaflet-control-attribution{max-width:calc(100vw - 24px)}
 :root:lang(en) .area-label{line-height:14px}:root:lang(en) .area-label.county{display:block;min-height:0;border:0}

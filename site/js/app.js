@@ -266,8 +266,7 @@ async function drillPanel() {
   if (!drill) panel.innerHTML = `<p>${t('正在載入演練。')}</p>`;
   try {
     await loadDrill();
-    const board = `<div class="drill-tab" lang="zh-Hant">${await drill.overview({ scenarios: db.handbook.scenarios, version: db.handbook.version })}</div>`;
-    return en() ? `<h2>${t('演練')}</h2><p class="warn">${t('演練題目目前只有中文。')}</p><div class="row"><button class="btn main" type="button" data-do="drill" data-only="">${t('開始演練')}</button></div>${board}` : board;
+    return `<div class="drill-tab">${await drill.overview({ scenarios: db.handbook.scenarios, version: db.handbook.version })}</div>`;
   } catch { return `<h2>${t('演練')}</h2><p>${t('演練還沒下載。連上網路再按一次「演練」，之後沒有網路也能練。')}</p>`; }
 }
 async function startDrill(b) {
@@ -276,7 +275,7 @@ async function startDrill(b) {
     await loadDrill();
     drillFrom = tab === 'drill' ? 'drill' : 'guide';
     // 從分頁開始的，烽火台已經看過了，說明頁之後直接出題
-    await drill.open({ begin: tab === 'drill' ? { only: b.dataset.only || null } : null, view, data, db, scenarios: db.handbook.scenarios, version: db.handbook.version, onExit: endDrill, openKit, words: en() ? { on: 'DRILL 演練中', quit: t('離開'), real: t('真的出事') } : null });
+    await drill.open({ begin: tab === 'drill' ? { only: b.dataset.only || null } : null, view, data, db, scenarios: db.handbook.scenarios, version: db.handbook.version, onExit: endDrill, openKit });
     try { history.pushState({ d: (history.state?.d ?? 0) + 1 }, ''); } catch { /* 同 remember */ } // 按返回鍵先結束演練
   } catch { notice(t('演練沒有載入。連上網路再試一次。')); } finally { b.disabled = false; }
 }

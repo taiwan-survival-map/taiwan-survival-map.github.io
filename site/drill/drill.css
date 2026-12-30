@@ -73,3 +73,8 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 #drill.map #drill-body{flex:none;height:var(--sheet);max-width:none;margin:auto 0 0;background:light-dark(#d9dbd8,#2a2d2a)}
 .drill-pin{display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#111;color:#fff;font-weight:700;box-shadow:0 1px 4px #0006}
 @media (min-width:900px){#drill.map #drill-body{height:auto;flex:1;width:400px;margin:0}}
+/* 英文介面：浮水印兩種語言都有，按鈕字比較長，來源跟在句子後面 */
+#drill:lang(en)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Ctext x='75' y='75' text-anchor='middle' dominant-baseline='central' transform='rotate(-28 75 75)' font-family='PingFang TC,Noto Sans TC,Microsoft JhengHei,sans-serif' font-size='27' font-weight='700' fill='%23e0463a' fill-opacity='.27'%3EDRILL 演練%3C/text%3E%3C/svg%3E");background-size:150px 150px}
+:is(#drill,.drill-tab):lang(en) .one div{grid-template-columns:repeat(auto-fit,minmax(6.4em,1fr))}
+#drill .src{color:var(--soft);font-size:.9375rem}#drill .more{padding:0 2px}
+#drill:lang(en) .setup{font-size:1.3125rem;line-height:1.4}#drill:lang(en) .ifthen p b{font-size:1.1875rem}

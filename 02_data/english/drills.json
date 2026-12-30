@@ -1,0 +1,2544 @@
+{
+ "checked": "2026-12-30",
+ "sources": {
+  "mnd25": {
+   "label": "Taiwan MND 2025",
+   "name": "In Case of Crisis: Taiwan's National Public Safety Guide, Ministry of National Defense",
+   "url": "https://prepare.mnd.gov.tw/assets/pdf/manual.en.pdf",
+   "taiwan": true
+  },
+  "mnd23": {
+   "label": "Taiwan MND 2023",
+   "name": "All-Out Defense Contingency Handbook, Ministry of National Defense",
+   "url": "https://adma.mnd.gov.tw/files/web/191/file_up/100004/1392/All-Out%20Defense%20Contingency%20Handbook.pdf",
+   "taiwan": true
+  },
+  "opcw": {
+   "label": "OPCW",
+   "name": "What to do in a chemical emergency",
+   "url": "https://www.opcw.org/resources/assistance-and-protection/what-do-chemical-emergency",
+   "taiwan": false
+  },
+  "nps-lost": {
+   "label": "National Park Service of Taiwan",
+   "name": "What Should You Do if You Are Lost During a Hike in a National Park?",
+   "url": "https://www.taiwan.nps.gov.tw/home/en-us/ThemedArticles/31601.html",
+   "taiwan": true
+  },
+  "ysnp-survival": {
+   "label": "Yushan National Park",
+   "name": "Principles for Life Support and Waiting for Rescue, Yushan National Park Headquarters",
+   "url": "https://www.ysnp.gov.tw/En/StaticPage/SurvivalEn",
+   "taiwan": true
+  },
+  "uscdc-altitude": {
+   "label": "US CDC",
+   "name": "Yellow Book: High-Altitude Travel and Altitude Illness",
+   "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+   "taiwan": false
+  },
+  "ardswc": {
+   "label": "Taiwan ARDSWC",
+   "name": "Public Disaster Preparedness Guide (debris flows), Agency of Rural Development and Soil and Water Conservation",
+   "url": "https://246.ardswc.gov.tw/EN/SelfPreparedness/Guide",
+   "taiwan": true
+  },
+  "cwa": {
+   "label": "Taiwan CWA",
+   "name": "Precautions for Tsunami, Central Weather Administration Seismological Center",
+   "url": "https://scweb.cwa.gov.tw/en-us/page/intro/39",
+   "taiwan": true
+  },
+  "nws-tsunami": {
+   "label": "US NWS",
+   "name": "During a Tsunami, National Weather Service",
+   "url": "https://www.weather.gov/safety/tsunami-during",
+   "taiwan": false
+  },
+  "nfa-coast": {
+   "label": "Taiwan NFA",
+   "name": "In an outdoor space after the earthquake, National Fire Agency",
+   "url": "https://www.nfa.gov.tw/eng/index.php?code=list&flag=detail&ids=1371&article_id=9006",
+   "taiwan": true
+  },
+  "nws-rip": {
+   "label": "US NWS",
+   "name": "Rip currents, National Weather Service",
+   "url": "https://www.weather.gov/ilm/ripcurrents",
+   "taiwan": false
+  },
+  "tcdc-snake": {
+   "label": "Taiwan CDC 2016",
+   "name": "Press release on snake bites, Taiwan Centers for Disease Control",
+   "url": "https://www.cdc.gov.tw/En/Bulletin/Detail/NW1_1NPInTrsCbtXuMyBVw?typeid=158",
+   "taiwan": true
+  },
+  "tcdc-bite": {
+   "label": "Taiwan CDC 2018",
+   "name": "Press release on animal bites, Taiwan Centers for Disease Control",
+   "url": "https://www.cdc.gov.tw/En/Bulletin/Detail/m40DWCVtpy1UVtJg8wqf4w?typeid=158",
+   "taiwan": true
+  },
+  "uscdc-snake": {
+   "label": "US CDC",
+   "name": "Venomous Snakes at Work, NIOSH",
+   "url": "https://www.cdc.gov/niosh/outdoor-workers/about/venomous-snakes.html",
+   "taiwan": false
+  },
+  "who-snake": {
+   "label": "WHO",
+   "name": "First aid for snake bites, WHO webinar slides, 2025",
+   "url": "https://cdn.who.int/media/docs/default-source/searo/ntd/4---david-williams-sbe-webinar-24-july-2025.pdf?sfvrsn=e2cc2b93_3",
+   "taiwan": false
+  },
+  "rc-tq": {
+   "label": "American Red Cross",
+   "name": "How to Apply a Tourniquet",
+   "url": "https://www.redcross.org/take-a-class/resources/articles/how-to-apply-a-tourniquet",
+   "taiwan": false
+  },
+  "rc-bleed": {
+   "label": "American Red Cross",
+   "name": "Bleeding (Life-Threatening External)",
+   "url": "https://www.redcross.org/take-a-class/resources/learn-first-aid/bleeding-life-threatening-external",
+   "taiwan": false
+  },
+  "tfd-call": {
+   "label": "Taipei Fire Department",
+   "name": "Notification of calling 119 for help, Taipei City Fire Department",
+   "url": "https://english.119.gov.taipei/News_Content.aspx?n=FBF398AC09FF3D6B&s=40EE96225F34B0E5",
+   "taiwan": true
+  },
+  "nws-lightning": {
+   "label": "US NWS",
+   "name": "Lightning safety outdoors, National Weather Service",
+   "url": "https://www.weather.gov/safety/lightning-outdoors",
+   "taiwan": false
+  },
+  "uscdc-cold": {
+   "label": "US CDC",
+   "name": "Cold-related Illnesses in Workers, NIOSH",
+   "url": "https://www.cdc.gov/niosh/cold-stress/about/related-illness.html",
+   "taiwan": false
+  },
+  "nhs": {
+   "label": "NHS",
+   "name": "Jellyfish and other sea creature stings, NHS (UK)",
+   "url": "https://www.nhs.uk/conditions/jellyfish-and-other-sea-creature-stings/treatment/",
+   "taiwan": false
+  },
+  "unmas": {
+   "label": "UNMAS",
+   "name": "Landmine and explosive hazards safety handbook, UN Mine Action Service",
+   "url": "https://unmas.org/sites/default/files/handbook_english.pdf",
+   "taiwan": false
+  },
+  "nfa-home": {
+   "label": "Taiwan NFA",
+   "name": "When you are at home, National Fire Agency",
+   "url": "https://www.nfa.gov.tw/eng/index.php?code=list&flag=detail&ids=1371&article_id=8967",
+   "taiwan": true
+  },
+  "nfa-indoor": {
+   "label": "Taiwan NFA",
+   "name": "General Indoor Situation (office and home), National Fire Agency",
+   "url": "https://www.nfa.gov.tw/eng/index.php?code=list&flag=detail&ids=1371&article_id=8964",
+   "taiwan": true
+  },
+  "nfa-after": {
+   "label": "Taiwan NFA",
+   "name": "Precautions for aftershocks, National Fire Agency",
+   "url": "https://www.nfa.gov.tw/eng/index.php?code=list&flag=detail&ids=1371&article_id=9007",
+   "taiwan": true
+  },
+  "nfa-outdoor": {
+   "label": "Taiwan NFA",
+   "name": "When you are in an outdoor space, National Fire Agency",
+   "url": "https://www.nfa.gov.tw/eng/index.php?code=list&flag=detail&ids=1371&article_id=8965",
+   "taiwan": true
+  },
+  "uscdc-quake": {
+   "label": "US CDC",
+   "name": "Safety Guidelines: During an Earthquake",
+   "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+   "taiwan": false
+  },
+  "uscdc-after": {
+   "label": "US CDC",
+   "name": "Stay Safe After an Earthquake",
+   "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+   "taiwan": false
+  },
+  "ready-quake": {
+   "label": "Ready.gov",
+   "name": "Earthquakes, US FEMA",
+   "url": "https://www.ready.gov/earthquakes",
+   "taiwan": false
+  },
+  "usgs-quake": {
+   "label": "USGS",
+   "name": "What should I do during an earthquake?, US Geological Survey",
+   "url": "https://www.usgs.gov/faqs/what-should-i-do-during-earthquake?page=1",
+   "taiwan": false
+  },
+  "usgs-alert": {
+   "label": "USGS",
+   "name": "Be ShakeAlert Safe, US Geological Survey",
+   "url": "https://www.usgs.gov/programs/earthquake-hazards/be-shakealertr-safe",
+   "taiwan": false
+  },
+  "ysnp-accident": {
+   "label": "Yushan National Park",
+   "name": "Biological Accidental Injury, Yushan National Park Headquarters",
+   "url": "https://www.ysnp.gov.tw/En/StaticPage/CommonAccidentEn",
+   "taiwan": true
+  },
+  "moi-tt": {
+   "label": "Taipei Times on MOI guide",
+   "name": "Report on the Ministry of the Interior air raid guide, Taipei Times, July 2025",
+   "url": "https://www.taipeitimes.com/News/taiwan/archives/2025/07/13/2003840218",
+   "taiwan": true
+  },
+  "uscdc-sip": {
+   "label": "US CDC",
+   "name": "What to Do: Shelter in Place, chemical emergencies",
+   "url": "https://cdc.gov/chemical-emergencies/response/shelter-in-place.html",
+   "taiwan": false
+  },
+  "ready-hazmat": {
+   "label": "Ready.gov",
+   "name": "Hazardous Materials Incidents, US FEMA",
+   "url": "https://ready.gov/hazmat",
+   "taiwan": false
+  },
+  "ukhsa": {
+   "label": "UK government",
+   "name": "What to do in a chemical emergency",
+   "url": "https://www.gov.uk/government/publications/chemical-emergencies-information-for-the-public/what-to-do-in-a-chemical-emergency",
+   "taiwan": false
+  },
+  "mnd-care": {
+   "label": "Taiwan MND (in Chinese)",
+   "name": "Casualty care procedures, National Public Safety Guide, Ministry of National Defense",
+   "url": "https://prepare.mnd.gov.tw/casualty-care-procedures",
+   "taiwan": true
+  },
+  "usfs-lost": {
+   "label": "US Forest Service",
+   "name": "If You Get Lost",
+   "url": "https://www.fs.usda.gov/visit/know-before-you-go/if-you-get-lost",
+   "taiwan": false
+  },
+  "yose": {
+   "label": "US National Park Service",
+   "name": "Wilderness Safety, Yosemite National Park",
+   "url": "https://www.nps.gov/yose/planyourvisit/wilderness_safety.htm?fullweb=1",
+   "taiwan": false
+  },
+  "hk-altitude": {
+   "label": "Hong Kong Travel Health Service",
+   "name": "High Altitude Syndrome",
+   "url": "https://www.travelhealth.gov.hk/english/environmental_health_risk/high_altitude.html",
+   "taiwan": false
+  },
+  "vic-altitude": {
+   "label": "Better Health, Victoria",
+   "name": "Altitude sickness, State Government of Victoria, Australia",
+   "url": "https://www.betterhealth.vic.gov.au/health/HealthyLiving/altitude-sickness",
+   "taiwan": false
+  },
+  "uk-altitude": {
+   "label": "TravelHealthPro (UK)",
+   "name": "Altitude illness, National Travel Health Network and Centre",
+   "url": "https://travelhealthpro.org.uk/disease/12/altitude-illness",
+   "taiwan": false
+  },
+  "tcdc-altitude": {
+   "label": "Taiwan CDC (in Chinese)",
+   "name": "High altitude illness, Taiwan Centers for Disease Control",
+   "url": "https://www.cdc.gov.tw/Category/ListContent/wL-8Abm9o5_5l4gSOR8M5g?uaid=Csksrnww6dJKa8if66If5g",
+   "taiwan": true
+  },
+  "zion": {
+   "label": "US National Park Service",
+   "name": "Flash Floods, Zion National Park",
+   "url": "https://www.nps.gov/zion/planyourvisit/flash-flood.htm",
+   "taiwan": false
+  },
+  "narrows": {
+   "label": "US National Park Service",
+   "name": "Virgin River Narrows Safety, Zion National Park",
+   "url": "https://www.nps.gov/zion/planyourvisit/narrowssafety.htm",
+   "taiwan": false
+  },
+  "nws-flood": {
+   "label": "US NWS",
+   "name": "Flooding and outdoor recreation, National Weather Service",
+   "url": "https://www.weather.gov/rnk/outdoorsflooding",
+   "taiwan": false
+  },
+  "tainan-flood": {
+   "label": "Tainan City (in Chinese)",
+   "name": "Flash flood self-rescue, Tainan City Government Water Resources Bureau",
+   "url": "https://wrb1.tainan.gov.tw/News_Content.aspx?n=5272&s=22285",
+   "taiwan": true
+  },
+  "nfa-river": {
+   "label": "Taiwan NFA (in Chinese)",
+   "name": "River safety, National Fire Agency",
+   "url": "https://www.nfa.gov.tw/pro/index.php?code=list&ids=484",
+   "taiwan": true
+  },
+  "cwa-river": {
+   "label": "Taiwan CWA",
+   "name": "Flash flood alert after heavy rain in mountains: questions and answers, Central Weather Administration",
+   "url": "https://www.cwa.gov.tw/V8/assets/pdf/MountainStorm_QA_enus.pdf",
+   "taiwan": true
+  },
+  "cwa-faq107": {
+   "label": "Taiwan CWA (in Chinese)",
+   "name": "What to do in a tsunami, Central Weather Administration Seismological Center",
+   "url": "https://scweb.cwa.gov.tw/zh-tw/guidance/faqdetail/107",
+   "taiwan": true
+  },
+  "ready-tsunami": {
+   "label": "Ready.gov",
+   "name": "Tsunamis, US FEMA",
+   "url": "https://ready.gov/tsunamis",
+   "taiwan": false
+  },
+  "noaa-tsunami": {
+   "label": "US NWS",
+   "name": "Tsunami safety brochure, National Weather Service",
+   "url": "https://www.weather.gov/media/safety/Tsunami-brochure17.pdf",
+   "taiwan": false
+  },
+  "rnli": {
+   "label": "RNLI (UK)",
+   "name": "Rip currents, Royal National Lifeboat Institution",
+   "url": "https://rnli.org/safety/know-the-risks/rip-currents",
+   "taiwan": false
+  },
+  "mohw-snake": {
+   "label": "Taiwan MOHW 2013 (in Chinese)",
+   "name": "Snake bite first aid, Ministry of Health and Welfare",
+   "url": "https://mohw.gov.tw/cp-16-23592-1.html",
+   "taiwan": true
+  },
+  "vgh-snake": {
+   "label": "Taipei Veterans General (in Chinese)",
+   "name": "Snake bite first aid, Taipei Veterans General Hospital",
+   "url": "https://wd.vghtpe.gov.tw/CT/Fpage.action?muid=14452&fid=13253",
+   "taiwan": true
+  },
+  "forest-sign": {
+   "label": "Taiwan Forestry Agency 2025",
+   "name": "Signs in the Mountains to Show You the Way, Forestry and Nature Conservation Agency",
+   "url": "https://www.forest.gov.tw/en/news/0076226",
+   "taiwan": true
+  },
+  "forest-bear": {
+   "label": "Taiwan Forestry Agency 2021",
+   "name": "Bear sighting in Guguan, Forestry Bureau (now Forestry and Nature Conservation Agency)",
+   "url": "https://www.forest.gov.tw/en/news/0068732",
+   "taiwan": true
+  },
+  "hkfsd": {
+   "label": "Hong Kong Fire Services",
+   "name": "Jellyfish Stings, Hong Kong Fire Services Department",
+   "url": "https://hkfsd.gov.hk/eng/education/ambulance_knowledge/jellyfish_stings.html",
+   "taiwan": false
+  },
+  "cleveland": {
+   "label": "Cleveland Clinic",
+   "name": "Should you pee on a jellyfish sting?",
+   "url": "https://health.clevelandclinic.org/pee-jellyfish-sting",
+   "taiwan": false
+  },
+  "tainan-1991": {
+   "label": "Tainan Fire Bureau",
+   "name": "1991 Message Board, Tainan City Government Fire Bureau",
+   "url": "https://119.tainan.gov.tw/en/cp.aspx?n=25718",
+   "taiwan": true
+  },
+  "taipei-1991": {
+   "label": "Taipei City Government",
+   "name": "Service Hotline page, Taipei City Government",
+   "url": "https://english.gov.taipei/News_Content.aspx?n=8C75E1A61A484762&s=445A075E491FB97D",
+   "taiwan": true
+  },
+  "cwa-faq110": {
+   "label": "Taiwan CWA (in Chinese)",
+   "name": "What to do in a large earthquake, 100 questions on earthquakes, Central Weather Administration",
+   "url": "https://scweb.cwa.gov.tw/zh-tw/guidance/faqdetail/110",
+   "taiwan": true
+  },
+  "tfc": {
+   "label": "Taiwan FactCheck Center (in Chinese)",
+   "name": "Fact check quoting the disaster science center and the Taipei fire department, 2020",
+   "url": "https://tfc-taiwan.org.tw/?p=108668",
+   "taiwan": true
+  },
+  "moe-car": {
+   "label": "Taiwan quake procedures (in Chinese)",
+   "name": "Public earthquake response reference procedures, on the Kaohsiung City Government site",
+   "url": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/326/relfile/69028/63407/4fa3d109-a407-4a56-97f4-3550cff42eec.pdf",
+   "taiwan": true
+  },
+  "nfa-cwa": {
+   "label": "Taiwan NFA (in Chinese)",
+   "name": "Earthquake precautions, National Fire Agency, posted by the Central Weather Administration",
+   "url": "https://scweb.cwa.gov.tw/webdata/PDF/Earthquake_precautions/index.html",
+   "taiwan": true
+  },
+  "epa-chem": {
+   "label": "US EPA",
+   "name": "What to Do in a Chemical Emergency, Environmental Protection Agency",
+   "url": "https://www.epa.gov/system/files/documents/2022-01/appendix-l-what-to-do-in-a-chemical-emergency.pdf",
+   "taiwan": false
+  },
+  "nws-trapped": {
+   "label": "US NWS",
+   "name": "During a Flood, National Weather Service",
+   "url": "https://www.weather.gov/safety/flood-during?os=app",
+   "taiwan": false
+  },
+  "mohw-snake25": {
+   "label": "Taiwan MOHW 2025 (in Chinese)",
+   "name": "Snake bite advice from Taiwan CDC, Ministry of Health and Welfare, April 2025",
+   "url": "https://mohw.gov.tw/cp-16-82064-1.html",
+   "taiwan": true
+  },
+  "nhs-cold": {
+   "label": "NHS (UK)",
+   "name": "Hypothermia, National Health Service",
+   "url": "https://www.nhs.uk/conditions/hypothermia",
+   "taiwan": false
+  },
+  "dnd": {
+   "label": "Canada DND",
+   "name": "UXO safety tips, Department of National Defence",
+   "url": "https://www.canada.ca/en/department-national-defence/services/uxo/uxo-safety-tips.html",
+   "taiwan": false
+  }
+ },
+ "skills": {
+  "war-alarm": {
+   "name": "Air raid",
+   "if": "you hear an air raid siren and there is a building nearby",
+   "then": "Go inside right away and head down to the basement.",
+   "basis": [
+    {
+     "src": "mnd25",
+     "quote": "When an air raid siren sounds, seek shelter in a basement or an air raid shelter."
+    },
+    {
+     "src": "mnd23",
+     "quote": "Individuals indoors should immediately go to the shelter or basement of the premises"
+    },
+    {
+     "src": "moi-tt",
+     "quote": "people caught outdoors should seek shelter immediately in the nearest building or take cover in underpasses or tunnels"
+    }
+   ],
+   "more": {
+    "text": "No basement? Go to a lower floor and stay away from windows and outer walls.",
+    "basis": [
+     {
+      "src": "moi-tt",
+      "quote": "The guide advises staying away from exterior walls and windows, protecting the head and moving to lower floors for safety,"
+     },
+     {
+      "src": "mnd25",
+      "quote": "Stay away from doors, windows, and exterior walls to avoid injury from shockwaves and debris."
+     }
+    ]
+   }
+  },
+  "war-gas": {
+   "name": "Poison gas",
+   "if": "people around you are coughing, there is a strange smell, or you see smoke you can’t identify",
+   "then": "Cover your mouth and nose with a cloth, damp if you can, and walk away from the gas into the wind. If the gas is blowing towards you, never walk into it: go inside and shut everything.",
+   "basis": [
+    {
+     "src": "mnd25",
+     "quote": "Cover your mouth and nose with a handkerchief or piece of damp cloth, and move upwind away from the area."
+    },
+    {
+     "src": "ready-hazmat",
+     "quote": "Move away immediately, in a direction upwind of the source."
+    },
+    {
+     "src": "epa-chem",
+     "quote": "In any event, staying inside is safer than trying to outrun a release."
+    },
+    {
+     "src": "opcw",
+     "quote": "Close all doors and windows and turn off all ventilation, including furnaces, air conditioners and fans."
+    }
+   ],
+   "more": {
+    "text": "Inside, shut the doors and windows, turn off the air conditioning and fans, and go upstairs, not down. Can’t get inside? Move sideways, out of the path of the smoke.",
+    "basis": [
+     {
+      "src": "epa-chem",
+      "quote": "In any event, staying inside is safer than trying to outrun a release."
+     },
+     {
+      "src": "epa-chem",
+      "quote": "move crosswind (in a direction so the wind is blowing from your left to right or vice versa, but not into your face or from behind)."
+     },
+     {
+      "src": "opcw",
+      "quote": "Close all doors and windows and turn off all ventilation, including furnaces, air conditioners and fans."
+     },
+     {
+      "src": "uscdc-sip",
+      "quote": "Is on the highest floor possible"
+     }
+    ]
+   }
+  },
+  "mountain-lost": {
+   "name": "Lost",
+   "if": "you are in the mountains and the trail has disappeared",
+   "then": "Go back the way you came only if you are sure of it. If not, stay where you are.",
+   "basis": [
+    {
+     "src": "nps-lost",
+     "quote": "When a hiker believes that he/she is lost, the best thing to do is not to panic, stay put,"
+    },
+    {
+     "src": "usfs-lost",
+     "quote": "If you are not very, very confident in the route, then it's always better to stay put."
+    }
+   ],
+   "more": {
+    "text": "Call 119 or 112 while your phone still has power, and blow a whistle. Never go down into a valley.",
+    "basis": [
+     {
+      "src": "nps-lost",
+      "quote": "not to try going down to a valley, and call 110, 119 or 112 for help."
+     },
+     {
+      "src": "nps-lost",
+      "quote": "blow a whistle or yell for help"
+     }
+    ]
+   }
+  },
+  "mountain-sick": {
+   "name": "Altitude",
+   "if": "someone high in the mountains can’t walk straight or talks nonsense",
+   "then": "Take them down right away, at least 500 to 1,000 metres lower, and call for help.",
+   "basis": [
+    {
+     "src": "uscdc-altitude",
+     "quote": "initiate descent for anyone suspected of having HACE"
+    },
+    {
+     "src": "hk-altitude",
+     "quote": "A drop in altitude of 500 to 1,000 metres is usually effective."
+    },
+    {
+     "src": "vic-altitude",
+     "quote": "descend immediately. Aim for a descent of around 500 m to 1,000 m."
+    }
+   ],
+   "more": {
+    "text": "Give oxygen if you have it, but it doesn’t replace going down. If you can’t get them down safely, tell 119, keep giving oxygen and stay with them.",
+    "basis": [
+     {
+      "src": "tcdc-altitude",
+      "quote": "藥物、供應氧氣等可以當作替患者爭取救援時間的方法，但一定要立刻下降至少海拔500~1000公尺。"
+     },
+     {
+      "src": "uscdc-altitude",
+      "quote": "If descent is not feasible, supplemental oxygen or a portable hyperbaric device"
+     },
+     {
+      "src": "uk-altitude",
+      "quote": "Never leave an individual with altitude illness alone."
+     }
+    ]
+   }
+  },
+  "river-rise": {
+   "name": "Flash flood",
+   "if": "a stream turns muddy, carries branches, starts to rumble or suddenly stops flowing",
+   "then": "Get out of the water right away, on the nearest side you can climb, and go up to high ground.",
+   "basis": [
+    {
+     "src": "ardswc",
+     "quote": "Evacuate towards high ground on both sides of the stream."
+    },
+    {
+     "src": "zion",
+     "quote": "Reach higher ground as quickly as possible."
+    },
+    {
+     "src": "ardswc",
+     "quote": "Stream water turns turbid, water level rises or suddenly stops flowing, and abnormal sounds are heard."
+    }
+   ],
+   "more": {
+    "text": "Use the bank you can reach without crossing the stream.",
+    "basis": [
+     {
+      "src": "zion",
+      "quote": "Do not attempt to cross or enter floodwaters."
+     }
+    ]
+   }
+  },
+  "river-stuck": {
+   "name": "Cut off",
+   "if": "you are stuck on a big rock and the stream is rising around it",
+   "then": "Stay calm on the highest part of the rock, shout for help and wait to be rescued.",
+   "basis": [
+    {
+     "src": "nfa-river",
+     "quote": "遇到溪水暴漲而被困在岩石或沙洲上時，應保持冷靜等待救援，大聲呼叫請求支援。"
+    },
+    {
+     "src": "zion",
+     "quote": "Stay as high up as you can and be patient."
+    },
+    {
+     "src": "nws-trapped",
+     "quote": "If you are trapped by moving water, move to the highest possible point and call 911 if possible."
+    }
+   ],
+   "more": {
+    "text": "If your phone works, call 119.",
+    "basis": [
+     {
+      "src": "tfd-call",
+      "quote": "It’s a hot line for fires and other emergencies."
+     },
+     {
+      "src": "nws-trapped",
+      "quote": "If you are trapped by moving water, move to the highest possible point and call 911 if possible."
+     }
+    ]
+   }
+  },
+  "coast-tsunami": {
+   "name": "Tsunami",
+   "if": "the ground has shaken hard on the coast, or the sea pulls far back",
+   "then": "Go on foot to high ground or inland right away, and stay there until officials say it is safe.",
+   "basis": [
+    {
+     "src": "cwa",
+     "quote": "the public should move to uphill place and inland."
+    },
+    {
+     "src": "nws-tsunami",
+     "quote": "move quickly off the beach to high ground or inland (away from the water)"
+    },
+    {
+     "src": "ready-tsunami",
+     "quote": "Be alert to signs of a tsunami, such as a sudden rise or draining of ocean waters."
+    },
+    {
+     "src": "noaa-tsunami",
+     "quote": "Plan to evacuate on foot if you can; roads may be impassable due to damage, closures, or traffic jams."
+    },
+    {
+     "src": "noaa-tsunami",
+     "quote": "Stay out of the tsunami hazard zone until officials say it is safe."
+    }
+   ],
+   "more": {
+    "text": "While it is still shaking, get down and protect your head, then go as soon as it stops. No high ground close by? Go up to the 3rd floor or higher of a strong building. If you are already that high, stay up there and don’t run down.",
+    "basis": [
+     {
+      "src": "nfa-indoor",
+      "quote": "During the earthquake, the most important thing is to protect your head and neck from harm."
+     },
+     {
+      "src": "ready-quake",
+      "quote": "If you are in an area that may experience tsunamis, go inland or to higher ground immediately after the shaking stops."
+     },
+     {
+      "src": "nfa-coast",
+      "quote": "Abide by the principles of vertical evacuation and the recommended height is at least 3 floors."
+     },
+     {
+      "src": "cwa-faq107",
+      "quote": "若無法及時前往遠處高地，優先尋找附近 3 樓以上的堅固建築。"
+     },
+     {
+      "src": "cwa-faq107",
+      "quote": "如果您已經在 3 樓以上，請留在原地，不要往下跑。"
+     }
+    ]
+   }
+  },
+  "coast-rip": {
+   "name": "Rip current",
+   "if": "a current keeps carrying you out to sea",
+   "then": "Swim sideways, along the beach and not towards it, until you are out of the current. Then swim back in.",
+   "basis": [
+    {
+     "src": "nws-rip",
+     "quote": "Swim across the current in a direction parallel to/following the shoreline."
+    },
+    {
+     "src": "nws-rip",
+     "quote": "Once out of the current, swim back towards shore."
+    }
+   ],
+   "more": {
+    "text": "Too tired? Float, face the shore, wave and shout.",
+    "basis": [
+     {
+      "src": "nws-rip",
+      "quote": "If you can't escape the current, try to float or calmly tread water."
+     },
+     {
+      "src": "nws-rip",
+      "quote": "face the shore, wave your arms and yell for help."
+     }
+    ]
+   }
+  },
+  "quake-indoor": {
+   "name": "Quake indoors",
+   "if": "you are indoors, it starts to shake, and there is a sturdy table",
+   "then": "Get under the table, unless it is glass, and hold on to its legs.",
+   "basis": [
+    {
+     "src": "nfa-home",
+     "quote": "(dining table and desk are also workable, except for those that have a glass top), drop, cover and hold on."
+    },
+    {
+     "src": "nfa-home",
+     "quote": "Please hold on to the legs to protect yourself."
+    }
+   ],
+   "more": {
+    "text": "No sturdy table? Move away from windows, hanging lamps and tall cupboards. Get low and cover your head and neck with both hands.",
+    "basis": [
+     {
+      "src": "nfa-home",
+      "quote": "If there is no table nearby the place, please keep yourself away from glass windows, chandelier, ceiling fan,"
+     },
+     {
+      "src": "nfa-home",
+      "quote": "Keep yourself low and embrace your arm and neck with both hands."
+     }
+    ]
+   }
+  },
+  "quake-bed": {
+   "name": "Quake in bed",
+   "if": "you are lying in bed and it starts to shake",
+   "then": "Stay on the bed, turn face down and cover your head and neck with a pillow.",
+   "basis": [
+    {
+     "src": "nfa-home",
+     "quote": "If you are on a bed, please turn around your body, keep your face down and protect your head and neck with a pillow."
+    },
+    {
+     "src": "uscdc-quake",
+     "quote": "If you are in bed, hold on and stay there, protecting your head with a pillow."
+    }
+   ]
+  },
+  "quake-after": {
+   "name": "After a quake",
+   "if": "the shaking has stopped, and walls are badly cracked or concrete has fallen",
+   "then": "Cover your head and leave quickly by the stairs, not the lift (elevator). Then keep well away from buildings.",
+   "basis": [
+    {
+     "src": "ready-quake",
+     "quote": "If in a damaged building, go outside and quickly move away from the building."
+    },
+    {
+     "src": "nfa-after",
+     "quote": "Do not take the elevator and evacuate yourself by stairs."
+    },
+    {
+     "src": "nfa-indoor",
+     "quote": "During the earthquake, the most important thing is to protect your head and neck from harm."
+    }
+   ]
+  }
+ },
+ "drills": {
+  "war-01": {
+   "title": "Siren in the street",
+   "setup": "You are walking down a street when the air raid siren sounds. There are tall buildings right beside you.",
+   "options": [
+    {},
+    {
+     "text": "Walk to point A on the map, {distance} away in a straight line",
+     "breaks": "That is about {minutes} more minutes out in the open, and it may not be unlocked.",
+     "text_plain": "Walk to the shelter you noted before, more than ten minutes away",
+     "breaks_plain": "That is more than ten minutes out in the open, and it may not be unlocked.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "proceed to the nearest and most accessible shelter as quickly as possible."
+      },
+      {
+       "src": "moi-tt",
+       "quote": "people caught outdoors should seek shelter immediately in the nearest building or take cover in underpasses or tunnels"
+      }
+     ]
+    },
+    {
+     "text": "Crouch at the side of the road and cover your head",
+     "breaks": "You stay outside although there is a building right next to you. Crouching by the road doesn’t protect you from flying debris.",
+     "basis": [
+      {
+       "src": "mnd23",
+       "quote": "If you are in an open area, you can take shelter in the surrounding terrain, culverts, underpasses,"
+      },
+      {
+       "src": "mnd25",
+       "quote": "When an air raid siren sounds, seek shelter in a basement or an air raid shelter."
+      }
+     ]
+    }
+   ]
+  },
+  "war-02": {
+   "title": "Strange smoke after a blast",
+   "setup": "You are walking down a street. There is an explosion at the crossing ahead and smoke you can’t identify starts to spread. The wind is blowing from behind you towards the smoke.",
+   "options": [
+    {
+     "text": "Cover your mouth and nose with a cloth and turn back, with the wind in your face"
+    },
+    {
+     "text": "Hide in the basement, as you would in an air raid",
+     "breaks": "Poison gas can sink and collect in low places like basements.",
+     "basis": [
+      {
+       "src": "opcw",
+       "quote": "Avoid basements or cellars. Toxic gasses may be heavier than air and accumulate in low areas."
+      }
+     ]
+    },
+    {
+     "text": "Go into a shop and open the windows to clear the smoke",
+     "breaks": "That lets the gas in. If you go inside, do the opposite and close everything.",
+     "basis": [
+      {
+       "src": "opcw",
+       "quote": "Close all doors and windows and turn off all ventilation, including furnaces, air conditioners and fans."
+      },
+      {
+       "src": "uscdc-sip",
+       "quote": "Close and lock all windows and doors."
+      }
+     ]
+    }
+   ]
+  },
+  "war-03": {
+   "title": "When to use a tourniquet",
+   "setup": "Someone’s lower leg is cut and blood is spurting out. You are trained, you have clean cloth and a tourniquet, and 119 is on the line.",
+   "options": [
+    {
+     "text": "Press hard first. Use the tourniquet only if that fails",
+     "breaks": "",
+     "basis": [
+      {
+       "src": "mnd-care",
+       "quote": "先用乾淨布料壓住傷口，用手或綁帶持續加壓，減少血流"
+      },
+      {
+       "src": "mnd-care",
+       "quote": "如果止不住，使用「止血帶」綁在傷口上方 5 到 8 公分處"
+      }
+     ]
+    },
+    {
+     "text": "Put the tourniquet on straight away",
+     "breaks": "",
+     "basis": [
+      {
+       "src": "rc-tq",
+       "quote": "For life-threatening bleeding on an arm or leg, use a tourniquet."
+      }
+     ]
+    },
+    {
+     "text": "Keep pressing and do what the 119 dispatcher says",
+     "breaks": "",
+     "basis": []
+    }
+   ],
+   "sides": [
+    {
+     "text": "Taiwan’s Ministry of National Defense says to press on the wound first, and to use a tourniquet only if the bleeding won’t stop, 5 to 8 cm above the wound.",
+     "basis": [
+      {
+       "src": "mnd-care",
+       "quote": "先用乾淨布料壓住傷口，用手或綁帶持續加壓，減少血流"
+      },
+      {
+       "src": "mnd-care",
+       "quote": "如果止不住，使用「止血帶」綁在傷口上方 5 到 8 公分處"
+      }
+     ]
+    },
+    {
+     "text": "A newer American Red Cross article says to use a tourniquet for life-threatening bleeding on an arm or leg, and to press on the wound while you wait for one.",
+     "basis": [
+      {
+       "src": "rc-tq",
+       "quote": "For life-threatening bleeding on an arm or leg, use a tourniquet."
+      },
+      {
+       "src": "rc-tq",
+       "quote": "While waiting for a tourniquet, or if a tourniquet is not available, use direct pressure."
+      }
+     ]
+    },
+    {
+     "text": "Our Chinese handbook follows the ministry’s order. What the 119 dispatcher says comes first.",
+     "basis": []
+    }
+   ],
+   "agree": [
+    {
+     "text": "Press hard on the wound right now. Never wait while it is bleeding.",
+     "basis": [
+      {
+       "src": "rc-bleed",
+       "quote": "Apply steady, firm pressure directly over wound."
+      }
+     ]
+    },
+    {
+     "text": "Don’t put the tourniquet on a joint or on the wound.",
+     "basis": [
+      {
+       "src": "rc-tq",
+       "quote": "Avoid placing the tourniquet on top of the wound or on a joint."
+      }
+     ]
+    },
+    {
+     "text": "Once the tourniquet is on, don’t loosen it yourself.",
+     "basis": [
+      {
+       "src": "rc-tq",
+       "quote": "don't loosen or remove it—this should only be done by a medical professional."
+      }
+     ]
+    },
+    {
+     "text": "Never use one on the head, neck, chest or belly.",
+     "basis": [
+      {
+       "src": "mnd-care",
+       "quote": "不可用止血帶"
+      }
+     ]
+    },
+    {
+     "text": "Don’t pull out anything stuck in the wound. Press around it, not on it.",
+     "basis": [
+      {
+       "src": "rc-bleed",
+       "quote": "Do not attempt to remove it."
+      },
+      {
+       "src": "rc-bleed",
+       "quote": "Apply pressure around the object."
+      }
+     ]
+    }
+   ]
+  },
+  "mountain-01": {
+   "title": "You took a wrong turn",
+   "setup": "You and your friends are in the mountains. The trail has disappeared and nobody remembers where you went wrong. It will be dark in two hours.",
+   "options": [
+    {},
+    {
+     "text": "Follow the stream valley down to find people",
+     "breaks": "The valley may have waterfalls and cliffs. You may get down and not be able to climb back up.",
+     "basis": [
+      {
+       "src": "nps-lost",
+       "quote": "not to try going down to a valley, and call 110, 119 or 112 for help."
+      }
+     ]
+    },
+    {
+     "text": "Split up to look for the trail, then call the others",
+     "breaks": "One lost group becomes several people lost on their own.",
+     "basis": [
+      {
+       "src": "nps-lost",
+       "quote": "splitting up can easily lead to getting lost"
+      },
+      {
+       "src": "ysnp-survival",
+       "quote": "Team members should stay together."
+      }
+     ]
+    }
+   ]
+  },
+  "mountain-02": {
+   "title": "Unsteady at high altitude",
+   "setup": "You are in a mountain cabin at 3,000 metres. A friend is staggering and not making sense. You have oxygen and medicine.",
+   "options": [
+    {},
+    {
+     "text": "Give oxygen and medicine, sleep, then decide",
+     "breaks": "Oxygen and medicine only buy time. They could be worse by morning, and much harder to bring down.",
+     "basis": [
+      {
+       "src": "tcdc-altitude",
+       "quote": "藥物、供應氧氣等可以當作替患者爭取救援時間的方法，但一定要立刻下降至少海拔500~1000公尺。"
+      },
+      {
+       "src": "hk-altitude",
+       "quote": "there are specific drugs available, but their effectiveness cannot match that of immediate descent."
+      }
+     ]
+    },
+    {
+     "text": "Let them rest in the cabin while the others climb on",
+     "breaks": "Nobody will be there to notice if they get worse.",
+     "basis": [
+      {
+       "src": "uk-altitude",
+       "quote": "Never leave an individual with altitude illness alone."
+      },
+      {
+       "src": "tcdc-altitude",
+       "quote": "千萬不能落單在營地休息或獨自下撤"
+      }
+     ]
+    }
+   ]
+  },
+  "mountain-03": {
+   "title": "Should you wrap a snake bite?",
+   "setup": "A snake has bitten your friend’s lower leg on the trail. Your phone works. One person says to wrap it in a bandage, another says not to.",
+   "options": [
+    {
+     "text": "Wrap it, then get to a hospital",
+     "breaks": "",
+     "basis": [
+      {
+       "src": "mohw-snake",
+       "quote": "使用彈性繃帶或絲襪包紮患肢（鬆緊度以能插入一根手指為原則）"
+      }
+     ]
+    },
+    {
+     "text": "Don’t wrap it, get straight to a hospital",
+     "breaks": "",
+     "basis": [
+      {
+       "src": "vgh-snake",
+       "quote": "傷口不綑綁、不冰敷，以免影響循環反造成組織壞死。"
+      }
+     ]
+    },
+    {
+     "text": "Call 119, keep still and do what they say",
+     "breaks": "",
+     "basis": []
+    }
+   ],
+   "sides": [
+    {
+     "text": "Taiwan’s CDC said in 2016 to put a bandage or soft cloth over the bite. In 2025 it said to bandage above it.",
+     "basis": [
+      {
+       "src": "tcdc-snake",
+       "quote": "apply a bandage or any flexible material such as clothing, towel and stocking over the bite site"
+      },
+      {
+       "src": "mohw-snake25",
+       "quote": "要包紮傷口上緣，減緩毒液擴散"
+      }
+     ]
+    },
+    {
+     "text": "In 2013 the Ministry of Health and Welfare said to wrap an elastic bandage 5 to 10 cm above the bite, on the side nearer the heart, loose enough to slip a finger under.",
+     "basis": [
+      {
+       "src": "mohw-snake",
+       "quote": "在離傷口5至10公分近心臟處，使用彈性繃帶或絲襪包紮患肢（鬆緊度以能插入一根手指為原則）"
+      }
+     ]
+    },
+    {
+     "text": "Taipei Veterans General Hospital says not to bind it.",
+     "basis": [
+      {
+       "src": "vgh-snake",
+       "quote": "傷口不綑綁、不冰敷，以免影響循環反造成組織壞死。"
+      }
+     ]
+    },
+    {
+     "text": "We don’t pick a side. Ask 119, whichever you chose.",
+     "basis": []
+    }
+   ],
+   "agree": [
+    {
+     "text": "Take off rings and watches.",
+     "basis": [
+      {
+       "src": "uscdc-snake",
+       "quote": "Remove rings and watches before swelling starts."
+      },
+      {
+       "src": "ysnp-accident",
+       "quote": "Remove your rings and bracelets"
+      }
+     ]
+    },
+    {
+     "text": "Don’t cut it, suck it, put ice on it or drink alcohol.",
+     "basis": [
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not slash the wound with a knife or cut it in any way."
+      },
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not try to suck out the venom."
+      },
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not apply ice or immerse the wound in water."
+      },
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not drink alcohol as a painkiller"
+      }
+     ]
+    },
+    {
+     "text": "Don’t use a tourniquet or tie it tightly.",
+     "basis": [
+      {
+       "src": "uscdc-snake",
+       "quote": "Do not apply a tourniquet, electric shock, or folk therapies."
+      },
+      {
+       "src": "who-snake",
+       "quote": "Tourniquet use should be actively discouraged."
+      }
+     ]
+    },
+    {
+     "text": "Keep the bite below the level of the heart.",
+     "basis": [
+      {
+       "src": "tcdc-snake",
+       "quote": "keep the bite site below the level of the heart"
+      }
+     ]
+    },
+    {
+     "text": "Get to a hospital as soon as possible.",
+     "basis": [
+      {
+       "src": "tcdc-snake",
+       "quote": "seek medical attention at a hospital as soon as possible"
+      }
+     ]
+    }
+   ]
+  },
+  "river-01": {
+   "title": "The stream turns muddy",
+   "setup": "You are playing in a stream. The clear water suddenly turns muddy and branches come floating down. The sky is blue.",
+   "options": [
+    {
+     "text": "Get out on the nearest side right away and go up to high ground"
+    },
+    {
+     "text": "Run downstream along the bank to the car park",
+     "breaks": "You would be running the same way as the water, and it can catch up with you.",
+     "basis": [
+      {
+       "src": "tainan-flood",
+       "quote": "山洪暴發時，不要沿著行洪道方向跑，而要向兩側快速躲避。"
+      },
+      {
+       "src": "ardswc",
+       "quote": "avoid descending towards the stream channel!"
+      }
+     ]
+    },
+    {
+     "text": "Wade across first to get your backpack",
+     "breaks": "You would be walking into the water while it is rising.",
+     "basis": [
+      {
+       "src": "zion",
+       "quote": "Do not attempt to cross or enter floodwaters."
+      },
+      {
+       "src": "zion",
+       "quote": "Do not waste time picking up gear or packing up tents/equipment."
+      }
+     ]
+    }
+   ]
+  },
+  "river-02": {
+   "title": "Stuck in the middle of a stream",
+   "setup": "The stream has risen fast. You and a friend are stuck on a big rock in the middle. Its top is well above the water, and the bank is about ten metres away.",
+   "options": [
+    {},
+    {
+     "text": "Jump in and swim ashore before it gets any higher",
+     "breaks": "The flood carries rocks and logs, and it can sweep you away.",
+     "basis": [
+      {
+       "src": "nws-flood",
+       "quote": "Avoid walking, swimming, or driving in flood waters"
+      },
+      {
+       "src": "zion",
+       "quote": "Do not attempt to cross or enter floodwaters."
+      }
+     ]
+    },
+    {
+     "text": "Hold hands and wade back to the bank together",
+     "breaks": "If one person slips, everyone is pulled into the water.",
+     "basis": [
+      {
+       "src": "zion",
+       "quote": "Do not attempt to cross or enter floodwaters."
+      },
+      {
+       "src": "nws-flood",
+       "quote": "Six inches of fast-moving water can knock you off your feet"
+      }
+     ]
+    }
+   ]
+  },
+  "coast-01": {
+   "title": "The sea pulls far back",
+   "setup": "You are at the seaside. A violent earthquake has just stopped, and the sea is pulling a long way back. You haven’t heard any warning.",
+   "options": [
+    {
+     "text": "Go on foot to high ground or inland right away"
+    },
+    {
+     "text": "Check your phone and wait for a tsunami warning",
+     "breaks": "You use up your escape time waiting for news.",
+     "basis": [
+      {
+       "src": "nws-tsunami",
+       "quote": "Do not wait for an official tsunami warning or for instructions from local officials."
+      },
+      {
+       "src": "noaa-tsunami",
+       "quote": "There may not be time to wait for an official warning."
+      }
+     ]
+    },
+    {
+     "text": "Go back to the car park and drive away",
+     "breaks": "If the traffic jams, you are trapped on low ground.",
+     "basis": [
+      {
+       "src": "noaa-tsunami",
+       "quote": "Plan to evacuate on foot if you can; roads may be impassable due to damage, closures, or traffic jams."
+      },
+      {
+       "src": "nfa-coast",
+       "quote": "If the evacuation route is within a short distance, avoid using a vehicle."
+      },
+      {
+       "src": "cwa-faq107",
+       "quote": "千萬不要試圖開車逃離！"
+      }
+     ]
+    }
+   ]
+  },
+  "coast-02": {
+   "title": "Carried out to sea",
+   "setup": "You are swimming in the sea and notice you are being carried out, further and further from shore. You still have strength.",
+   "options": [
+    {},
+    {
+     "text": "Aim for the beach and swim as hard as you can",
+     "breaks": "Against the current, your strength runs out first.",
+     "basis": [
+      {
+       "src": "nws-rip",
+       "quote": "Do not fight the current"
+      },
+      {
+       "src": "rnli",
+       "quote": "Don’t try to swim against it or you’ll get exhausted."
+      }
+     ]
+    },
+    {
+     "text": "Dive under and wait for the current to pass",
+     "breaks": "Holding your breath tires you, and people on shore can’t see you.",
+     "basis": [
+      {
+       "src": "nws-rip",
+       "quote": "If you can't escape the current, try to float or calmly tread water."
+      },
+      {
+       "src": "nws-rip",
+       "quote": "face the shore, wave your arms and yell for help."
+      }
+     ]
+    }
+   ]
+  },
+  "war-11": {
+   "title": "A siren at night",
+   "setup": "You are asleep at home at night when the air raid siren sounds. You live on the fifth floor. The building has a basement.",
+   "options": [
+    {
+     "text": "Take the stairs down to the basement"
+    },
+    {
+     "text": "Go out on the balcony to see what is happening",
+     "breaks": "You are right by the glass. In an explosion the splinters hit you first.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "Stay away from doors, windows, and exterior walls to avoid injury from shockwaves and debris."
+      }
+     ]
+    },
+    {
+     "text": "Drive your family out of the city",
+     "breaks": "You would still be on the road during the raid, with no cover.",
+     "basis": [
+      {
+       "src": "mnd23",
+       "quote": "Individuals indoors should immediately go to the shelter or basement of the premises"
+      },
+      {
+       "src": "mnd25",
+       "quote": "proceed to the nearest and most accessible shelter as quickly as possible."
+      }
+     ]
+    }
+   ]
+  },
+  "war-12": {
+   "title": "A siren while you are with a child",
+   "setup": "You are walking along the street holding a child’s hand when the air raid siren sounds. People just stand there looking at their phones. The entrance to an underground metro station is right behind you.",
+   "options": [
+    {
+     "text": "Go down into the station right away with the child"
+    },
+    {
+     "text": "Check your phone first to see if it is real",
+     "breaks": "Other people standing still doesn’t mean it is safe. You lose time waiting for news.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "When an air raid siren sounds, seek shelter in a basement or an air raid shelter."
+      },
+      {
+       "src": "mnd25",
+       "quote": "proceed to the nearest and most accessible shelter as quickly as possible."
+      }
+     ]
+    },
+    {
+     "text": "Run home with the child",
+     "breaks": "You are outdoors all the way, although there is shelter right here.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "proceed to the nearest and most accessible shelter as quickly as possible."
+      }
+     ]
+    }
+   ]
+  },
+  "war-21": {
+   "title": "People coughing outside the metro",
+   "setup": "You are outside a metro station exit. A group of people ahead are coughing with streaming eyes. You can’t smell anything yet. The wind is blowing from behind you towards them.",
+   "options": [
+    {
+     "text": "Cover your mouth and nose with a cloth and turn back, with the wind in your face"
+    },
+    {
+     "text": "Run down into the station to hide",
+     "breaks": "Gas that is heavier than air sinks. Underground is more dangerous.",
+     "basis": [
+      {
+       "src": "opcw",
+       "quote": "Avoid basements or cellars. Toxic gasses may be heavier than air and accumulate in low areas."
+      }
+     ]
+    },
+    {
+     "text": "Walk over and ask what they need",
+     "breaks": "You would walk into poisoned air, and then one more person needs help.",
+     "basis": [
+      {
+       "src": "ready-hazmat",
+       "quote": "Move away immediately, in a direction upwind of the source."
+      },
+      {
+       "src": "opcw",
+       "quote": "Do not leave the safety of a shelter to go outdoors to help others until authorities say it is safe to do so."
+      }
+     ]
+    }
+   ]
+  },
+  "war-22": {
+   "title": "Smoke as you come out of the shelter",
+   "setup": "The all-clear has sounded and you have just come out of an underground car park. Smoke you can’t identify is drifting out of an alley ahead. The wind is blowing from behind you towards it. Someone says, “It’s safer to go back down.”",
+   "options": [
+    {
+     "text": "Cover your mouth and nose with a cloth and turn back, with the wind in your face"
+    },
+    {
+     "text": "Go back down to the basement with them",
+     "breaks": "Going down is right in an air raid. With poison gas, low places are the most dangerous.",
+     "basis": [
+      {
+       "src": "opcw",
+       "quote": "Avoid basements or cellars. Toxic gasses may be heavier than air and accumulate in low areas."
+      }
+     ]
+    },
+    {
+     "text": "Stop here, take off your outer clothes and look for water",
+     "breaks": "You would stay close to the gas. Get to a safe place first, then take off your outer clothes and wash.",
+     "basis": [
+      {
+       "src": "mnd25",
+       "quote": "Remove outer clothing and any other coverings upon reaching a safe area."
+      },
+      {
+       "src": "ukhsa",
+       "quote": "If you are close to a chemical release, move away as quickly as possible."
+      }
+     ]
+    }
+   ]
+  },
+  "mountain-11": {
+   "title": "The trail ends and you are alone",
+   "setup": "You are hiking alone on a low mountain. Twenty minutes after a fork the trail gets narrower and narrower, then it ends. Your phone is at 10%.",
+   "options": [
+    {},
+    {
+     "text": "Cut straight downhill until you hit a road",
+     "breaks": "It is easy to fall or get stuck above a cliff, with no way back up.",
+     "basis": [
+      {
+       "src": "nps-lost",
+       "quote": "not to try going down to a valley, and call 110, 119 or 112 for help."
+      },
+      {
+       "src": "nps-lost",
+       "quote": "When a hiker believes that he/she is lost, the best thing to do is not to panic, stay put,"
+      }
+     ]
+    },
+    {
+     "text": "Keep going, it should join the trail again",
+     "breaks": "You get further away, and harder for rescuers to find.",
+     "basis": [
+      {
+       "src": "nps-lost",
+       "quote": "When a hiker believes that he/she is lost, the best thing to do is not to panic, stay put,"
+      },
+      {
+       "src": "usfs-lost",
+       "quote": "Do not move at all until you have a specific reason to take a step."
+      }
+     ]
+    }
+   ]
+  },
+  "mountain-12": {
+   "title": "A friend says it’s this way",
+   "setup": "Fog hides the signposts. Your friend says, “I remember it’s this way. If we hurry we’ll be down before dark.” Neither of you is sure.",
+   "options": [
+    {},
+    {
+     "text": "Trust them and hurry down",
+     "breaks": "Nobody is sure of the way. The faster you walk, the further off you go.",
+     "basis": [
+      {
+       "src": "usfs-lost",
+       "quote": "If you are not very, very confident in the route, then it's always better to stay put."
+      },
+      {
+       "src": "nps-lost",
+       "quote": "When a hiker believes that he/she is lost, the best thing to do is not to panic, stay put,"
+      }
+     ]
+    },
+    {
+     "text": "Let them scout ahead while you wait here",
+     "breaks": "If you separate in fog, you may not find each other again.",
+     "basis": [
+      {
+       "src": "nps-lost",
+       "quote": "splitting up can easily lead to getting lost"
+      },
+      {
+       "src": "ysnp-survival",
+       "quote": "Team members should stay together."
+      }
+     ]
+    }
+   ]
+  },
+  "mountain-21": {
+   "title": "Hard to wake in the morning",
+   "setup": "You are camping high in the mountains. In the morning a friend is hard to wake, then walks as if drunk and says, “I just slept badly.”",
+   "options": [
+    {},
+    {
+     "text": "Let them sleep more and check again at noon",
+     "breaks": "It may be swelling of the brain. The longer you wait, the harder it is for them to walk down.",
+     "basis": [
+      {
+       "src": "uscdc-altitude",
+       "quote": "HACE presents with neurological findings, particularly altered mental status, ataxia, confusion, and drowsiness"
+      },
+      {
+       "src": "hk-altitude",
+       "quote": "Once present, it can progress rapidly and can be fatal in a matter of a few hours."
+      }
+     ]
+    },
+    {
+     "text": "Give them a painkiller and keep climbing as planned",
+     "breaks": "A painkiller doesn’t treat this, and they would still be climbing higher.",
+     "basis": [
+      {
+       "src": "uscdc-altitude",
+       "quote": "initiate descent for anyone suspected of having HACE"
+      },
+      {
+       "src": "uk-altitude",
+       "quote": "Always attempt to descend if symptoms of altitude illness worsen at a given altitude or if symptoms are severe."
+      }
+     ]
+    }
+   ]
+  },
+  "mountain-22": {
+   "title": "The leader says it will pass",
+   "setup": "In the afternoon you reach a cabin at 3,200 metres. A friend can’t walk in a straight line and gives answers that make no sense. The leader says, “That’s just altitude. It’ll be fine tomorrow.”",
+   "options": [
+    {},
+    {
+     "text": "Use the cabin’s oxygen and decide tomorrow",
+     "breaks": "Oxygen only buys time. When it stops they may be worse.",
+     "basis": [
+      {
+       "src": "tcdc-altitude",
+       "quote": "藥物、供應氧氣等可以當作替患者爭取救援時間的方法，但一定要立刻下降至少海拔500~1000公尺。"
+      },
+      {
+       "src": "hk-altitude",
+       "quote": "Breathing oxygen at altitude lessen symptoms but is not advisable if one stay at altitude for long."
+      },
+      {
+       "src": "hk-altitude",
+       "quote": "you should descend immediately and seek treatment."
+      }
+     ]
+    },
+    {
+     "text": "Let them walk down slowly on their own",
+     "breaks": "They are confused. If they collapse on the way, nobody will know.",
+     "basis": [
+      {
+       "src": "uk-altitude",
+       "quote": "Never leave an individual with altitude illness alone."
+      },
+      {
+       "src": "tcdc-altitude",
+       "quote": "千萬不能落單在營地休息或獨自下撤"
+      }
+     ]
+    }
+   ]
+  },
+  "river-11": {
+   "title": "A rumble from upstream",
+   "setup": "You are standing in a shallow stream taking photos. The water is still clear, but you hear a low rumble from upstream.",
+   "options": [
+    {
+     "text": "Get out on the nearest side right away and go up to high ground"
+    },
+    {
+     "text": "The water is clear, so finish these photos first",
+     "breaks": "The sound can arrive before the water. Once you see it, it may be too late.",
+     "basis": [
+      {
+       "src": "zion",
+       "quote": "Increasing roar of water upstream"
+      },
+      {
+       "src": "narrows",
+       "quote": "If you observe any of these signs, seek higher ground immediately."
+      }
+     ]
+    },
+    {
+     "text": "Walk down the stream bed to the car",
+     "breaks": "You would be going the same way as the water, and it can catch up with you.",
+     "basis": [
+      {
+       "src": "tainan-flood",
+       "quote": "山洪暴發時，不要沿著行洪道方向跑，而要向兩側快速躲避。"
+      },
+      {
+       "src": "ardswc",
+       "quote": "avoid descending towards the stream channel!"
+      }
+     ]
+    }
+   ]
+  },
+  "river-12": {
+   "title": "Five more minutes",
+   "setup": "The stream is starting to turn muddy. Your friend says, “It’s only up to our ankles. Five more minutes, then we’ll go.” Nobody has had an alert on their phone.",
+   "options": [
+    {
+     "text": "Get out on the nearest side right away and go up to high ground"
+    },
+    {
+     "text": "No alert came, so stay five more minutes",
+     "breaks": "Alerts don’t cover every stream. No alert doesn’t mean it is safe.",
+     "basis": [
+      {
+       "src": "cwa-river",
+       "quote": "expanding the trial this summer to cover 26 high-risk mountain areas and riverside recreational areas."
+      },
+      {
+       "src": "narrows",
+       "quote": "flash floods can still occur during periods when they are not expected."
+      }
+     ]
+    },
+    {
+     "text": "Wade across first and pack your things",
+     "breaks": "You would be walking into the water while it is rising.",
+     "basis": [
+      {
+       "src": "zion",
+       "quote": "Do not attempt to cross or enter floodwaters."
+      },
+      {
+       "src": "zion",
+       "quote": "Do not waste time picking up gear or packing up tents/equipment."
+      }
+     ]
+    }
+   ]
+  },
+  "river-21": {
+   "title": "Alone on a rock in the stream",
+   "setup": "You are fishing alone when the stream rises fast. You climb onto a big rock well above the water. There is fast water on both sides and it is getting dark.",
+   "options": [
+    {},
+    {
+     "text": "Wade to the bank quickly before dark",
+     "breaks": "You can’t see how deep or fast it is. A few steps in, you may not be able to stand.",
+     "basis": [
+      {
+       "src": "zion",
+       "quote": "Do not attempt to cross or enter floodwaters."
+      },
+      {
+       "src": "nws-flood",
+       "quote": "Six inches of fast-moving water can knock you off your feet"
+      }
+     ]
+    },
+    {
+     "text": "Float downstream holding your backpack",
+     "breaks": "The current throws you against rocks, and nobody on the bank can keep up.",
+     "basis": [
+      {
+       "src": "nws-flood",
+       "quote": "Avoid walking, swimming, or driving in flood waters"
+      },
+      {
+       "src": "zion",
+       "quote": "Do not attempt to cross or enter floodwaters."
+      }
+     ]
+    }
+   ]
+  },
+  "river-22": {
+   "title": "Someone throws you a rope",
+   "setup": "You and your family are stuck on a big rock in the stream, well above the water. A hiker on the bank throws you a rope and shouts to tie it round your waist and walk across.",
+   "options": [
+    {
+     "text": "Stay on the rock and shout to the hiker to call 119"
+    },
+    {
+     "text": "Tie it on and cross one at a time",
+     "breaks": "The rope can hold you under the water so you can’t get up.",
+     "basis": [
+      {
+       "src": "yose",
+       "quote": "Never tie yourself in to safety ropes--they can drown you."
+      }
+     ]
+    },
+    {
+     "text": "An adult swims over first, then comes back for the children",
+     "breaks": "If the adult is swept away, the children are left alone on the rock.",
+     "basis": [
+      {
+       "src": "nws-flood",
+       "quote": "Avoid walking, swimming, or driving in flood waters"
+      },
+      {
+       "src": "zion",
+       "quote": "Do not attempt to cross or enter floodwaters."
+      }
+     ]
+    }
+   ]
+  },
+  "coast-11": {
+   "title": "A long, strong quake at the harbour",
+   "setup": "You are eating at a ground-floor restaurant at a harbour. An earthquake shakes hard, and for a long time. It has just stopped. The waiter says, “There’s no warning. Just carry on eating.”",
+   "options": [
+    {
+     "text": "Go on foot to high ground or inland right away"
+    },
+    {
+     "text": "Finish the meal and wait for a phone alert",
+     "breaks": "The sea can arrive before any alert is sent.",
+     "basis": [
+      {
+       "src": "nws-tsunami",
+       "quote": "Do not wait for an official tsunami warning or for instructions from local officials."
+      },
+      {
+       "src": "noaa-tsunami",
+       "quote": "There may not be time to wait for an official warning."
+      }
+     ]
+    },
+    {
+     "text": "Go to the sea wall to see if the water has gone out",
+     "breaks": "You would be walking towards the sea. By the time you see something, it may be too late to run.",
+     "basis": [
+      {
+       "src": "nws-tsunami",
+       "quote": "move quickly off the beach to high ground or inland (away from the water)"
+      },
+      {
+       "src": "nfa-coast",
+       "quote": "Even if the ocean looks calm after the earthquake, it does not mean that all risks are gone!"
+      }
+     ]
+    }
+   ]
+  },
+  "coast-12": {
+   "title": "Everyone goes to collect shells",
+   "setup": "The sea suddenly pulls far back and uncovers a wide stretch of reef. Many people walk down to collect shells. You didn’t feel an earthquake.",
+   "options": [
+    {
+     "text": "Go on foot to high ground or inland right away"
+    },
+    {
+     "text": "Go down too, just for a minute",
+     "breaks": "When the sea comes back, you are at the lowest point.",
+     "basis": [
+      {
+       "src": "ready-tsunami",
+       "quote": "Be alert to signs of a tsunami, such as a sudden rise or draining of ocean waters."
+      },
+      {
+       "src": "nws-tsunami",
+       "quote": "move quickly off the beach to high ground or inland (away from the water)"
+      }
+     ]
+    },
+    {
+     "text": "Get your things from the car, then drive off",
+     "breaks": "Fetching things takes time, and the car can get stuck in traffic on low ground.",
+     "basis": [
+      {
+       "src": "noaa-tsunami",
+       "quote": "Plan to evacuate on foot if you can; roads may be impassable due to damage, closures, or traffic jams."
+      },
+      {
+       "src": "cwa-faq107",
+       "quote": "千萬不要試圖開車逃離！"
+      }
+     ]
+    }
+   ]
+  },
+  "coast-21": {
+   "title": "Swimming but getting nowhere",
+   "setup": "You can’t touch the bottom. You keep swimming towards the beach but get further away. You still have strength.",
+   "options": [
+    {},
+    {
+     "text": "Swim even harder and don’t stop",
+     "breaks": "The current can be faster than you. You use up your strength and still don’t get in.",
+     "basis": [
+      {
+       "src": "nws-rip",
+       "quote": "Do not fight the current"
+      },
+      {
+       "src": "rnli",
+       "quote": "Don’t try to swim against it or you’ll get exhausted."
+      }
+     ]
+    },
+    {
+     "text": "Swim towards the darker water that looks calm",
+     "breaks": "That calm strip may be the rip current itself.",
+     "basis": [
+      {
+       "src": "nws-rip",
+       "quote": "A narrow gap of darker, seemingly calmer, water between areas of breaking waves and whitewater"
+      }
+     ]
+    }
+   ]
+  },
+  "coast-22": {
+   "title": "People shout to swim back",
+   "setup": "You are holding a bodyboard and being carried away from the shore. People on the beach keep shouting, “Swim back, quick!” You still have strength.",
+   "options": [
+    {
+     "text": "Keep the board and kick sideways until you are out of the current, then head in"
+    },
+    {
+     "text": "Do as they say and swim straight back",
+     "breaks": "They may not see the current. Straight back means straight against it.",
+     "basis": [
+      {
+       "src": "nws-rip",
+       "quote": "Do not fight the current"
+      },
+      {
+       "src": "rnli",
+       "quote": "Don’t try to swim against it or you’ll get exhausted."
+      }
+     ]
+    },
+    {
+     "text": "Let go of the board so you can swim faster",
+     "breaks": "Without it, you have nothing to hold you up when you get tired.",
+     "basis": [
+      {
+       "src": "rnli",
+       "quote": "Stay with your board if you have one"
+      }
+     ]
+    }
+   ]
+  },
+  "quake-01": {
+   "title": "A quake during dinner",
+   "setup": "You live on the seventh floor and are having dinner at a sturdy wooden table. Suddenly it shakes hard.",
+   "options": [
+    {
+     "text": "Get under the table and hold on to its legs"
+    },
+    {
+     "text": "Stand at the window to see if other buildings shake",
+     "breaks": "If the glass breaks, the splinters hit you first.",
+     "basis": [
+      {
+       "src": "uscdc-quake",
+       "quote": "Move away from windows and outside walls."
+      },
+      {
+       "src": "usgs-quake",
+       "quote": "STAY CLEAR of windows, fireplaces, and heavy furniture or appliances."
+      }
+     ]
+    },
+    {
+     "text": "Hold up the cupboard and the fridge",
+     "breaks": "When something that tall and heavy falls, you are underneath it.",
+     "basis": [
+      {
+       "src": "usgs-quake",
+       "quote": "STAY CLEAR of windows, fireplaces, and heavy furniture or appliances."
+      }
+     ]
+    }
+   ]
+  },
+  "quake-02": {
+   "title": "Shaken awake at night",
+   "setup": "You are asleep on the eighth floor when violent shaking wakes you. The room is dark.",
+   "options": [
+    {},
+    {
+     "text": "Get up in the dark to find your phone and glasses",
+     "breaks": "You can’t see what is on the floor, and it is easy to fall while it shakes.",
+     "basis": [
+      {
+       "src": "ready-quake",
+       "quote": "If in bed, stay there."
+      },
+      {
+       "src": "uscdc-quake",
+       "quote": "If you are in bed, hold on and stay there, protecting your head with a pillow."
+      }
+     ]
+    },
+    {
+     "text": "Run to the bathroom and crouch in a corner",
+     "breaks": "You would cross the room while it shakes, and the bathroom is small and slippery.",
+     "basis": [
+      {
+       "src": "uscdc-quake",
+       "quote": "DO NOT run outside or to other rooms during an earthquake."
+      },
+      {
+       "src": "ready-quake",
+       "quote": "If in bed, stay there."
+      }
+     ]
+    }
+   ]
+  },
+  "quake-03": {
+   "title": "A quake on the ground floor",
+   "setup": "You are sitting at a table in a ground-floor shop, right by the exit. Outside is a wide open square. Suddenly it shakes hard.",
+   "options": [
+    {
+     "text": "Get under the table and go out when it stops",
+     "breaks": "",
+     "basis": [
+      {
+       "src": "nfa-indoor",
+       "quote": "Do not get panic and run outdoors."
+      }
+     ]
+    },
+    {
+     "text": "Run out to the open square at once",
+     "breaks": "",
+     "basis": [
+      {
+       "src": "tfc",
+       "quote": "地震發生時，如果是在一樓且能快速逃出建築外，可以盡量往外跑。"
+      }
+     ]
+    }
+   ],
+   "sides": [
+    {
+     "text": "One Central Weather Administration page says to put out flames, switch off the power and then run outside, and to take cover only if you can’t get out.",
+     "basis": [
+      {
+       "src": "cwa-faq110",
+       "quote": "在室內者應立即熄滅火源，關閉電源以防火災，然後奔逃至室外空曠地方"
+      },
+      {
+       "src": "cwa-faq110",
+       "quote": "如一時無法逃至室外，應選一堅固、高度較矮而重心穩定之家具下（旁）躲避"
+      }
+     ]
+    },
+    {
+     "text": "The National Fire Agency says not to panic and run outdoors.",
+     "basis": [
+      {
+       "src": "nfa-indoor",
+       "quote": "Do not get panic and run outdoors."
+      }
+     ]
+    },
+    {
+     "text": "Taiwan’s disaster science center says you can run out if you are on the ground floor and can get out quickly. The Taipei fire department calls running out a mistake.",
+     "basis": [
+      {
+       "src": "tfc",
+       "quote": "地震發生時，如果是在一樓且能快速逃出建築外，可以盡量往外跑。"
+      },
+      {
+       "src": "tfc",
+       "quote": "往外跑、往樓上跑都是錯誤的"
+      }
+     ]
+    },
+    {
+     "text": "Our Chinese handbook says to take cover where you are. On any upper floor, never run out while it shakes.",
+     "basis": [
+      {
+       "src": "usgs-quake",
+       "quote": "DON'T run downstairs or rush outside while the building is shaking"
+      }
+     ]
+    }
+   ],
+   "agree": [
+    {
+     "text": "Move away from windows, hanging lamps, cupboards and fridges.",
+     "basis": [
+      {
+       "src": "usgs-quake",
+       "quote": "STAY CLEAR of windows, fireplaces, and heavy furniture or appliances."
+      },
+      {
+       "src": "uscdc-quake",
+       "quote": "Move away from windows and outside walls."
+      }
+     ]
+    },
+    {
+     "text": "Protect your head and neck with your hands.",
+     "basis": [
+      {
+       "src": "nfa-indoor",
+       "quote": "During the earthquake, the most important thing is to protect your head and neck from harm."
+      }
+     ]
+    },
+    {
+     "text": "Never get into a lift (elevator).",
+     "basis": [
+      {
+       "src": "uscdc-quake",
+       "quote": "DO NOT use the elevators. The electricity may go out, and the sprinkler systems may come on."
+      }
+     ]
+    }
+   ]
+  },
+  "quake-04": {
+   "title": "Stay in the car or get out?",
+   "setup": "You are driving in the city when an earthquake starts. You have pulled over in an open place and it is still shaking. You are nowhere near the sea.",
+   "options": [
+    {
+     "text": "Stay in the car until it stops",
+     "breaks": "",
+     "basis": [
+      {
+       "src": "usgs-quake",
+       "quote": "STAY INSIDE your car until the shaking stops."
+      }
+     ]
+    },
+    {
+     "text": "Switch off the engine and stand beside the car, where other cars can’t hit you",
+     "breaks": "",
+     "basis": [
+      {
+       "src": "moe-car",
+       "quote": "熄火後人在車旁不會被他車撞擊之處，並需注意墜落物。"
+      }
+     ]
+    }
+   ],
+   "sides": [
+    {
+     "text": "Taiwan’s National Fire Agency and the US Geological Survey say to stay in the car.",
+     "basis": [
+      {
+       "src": "nfa-cwa",
+       "quote": "留在車內，確認地震停止後再繼續前進。"
+      },
+      {
+       "src": "usgs-quake",
+       "quote": "STAY INSIDE your car until the shaking stops."
+      }
+     ]
+    },
+    {
+     "text": "A set of Taiwanese earthquake procedures says to switch off the engine and stand beside the car, where other cars can’t hit you.",
+     "basis": [
+      {
+       "src": "moe-car",
+       "quote": "應減速後靠右側路邊停車，或停在空曠地，熄火後人在車旁不會被他車撞擊之處，並需注意墜落物。"
+      }
+     ]
+    },
+    {
+     "text": "Most current advice is to stay in the car. Our Chinese handbook says so too, except on the coast.",
+     "basis": []
+    }
+   ],
+   "agree": [
+    {
+     "text": "Slow down, turn on your hazard lights and stop at the roadside in an open place.",
+     "basis": [
+      {
+       "src": "nfa-outdoor",
+       "quote": "please slow down your vehicle, turn on the hazard warning light, pull over to a vacant place,"
+      }
+     ]
+    },
+    {
+     "text": "Keep away from buildings, trees and overpasses.",
+     "basis": [
+      {
+       "src": "nfa-outdoor",
+       "quote": "If you can choose where to park your vehicle, please do not park next to a building, under a tree,"
+      },
+      {
+       "src": "nfa-outdoor",
+       "quote": "under a viaduct or nearby any other high-risk areas."
+      }
+     ]
+    }
+   ]
+  },
+  "quake-05": {
+   "title": "A big crack in the wall",
+   "setup": "The earthquake has just stopped. You live on the sixth floor and nobody at home is hurt. There is a big crack in the wall and lumps of concrete lie on the floor. You can still use the stairs.",
+   "options": [
+    {
+     "text": "Cover your head and leave quickly. Take the stairs, not the lift (elevator)"
+    },
+    {
+     "text": "Take the lift (elevator), it’s quicker",
+     "breaks": "If there is an aftershock or a power cut, you are trapped inside.",
+     "basis": [
+      {
+       "src": "nfa-after",
+       "quote": "Do not take the elevator and evacuate yourself by stairs."
+      },
+      {
+       "src": "uscdc-quake",
+       "quote": "DO NOT use the elevators. The electricity may go out, and the sprinkler systems may come on."
+      }
+     ]
+    },
+    {
+     "text": "Stay home until the aftershocks are over",
+     "breaks": "The building is already damaged, and aftershocks can go on for months.",
+     "basis": [
+      {
+       "src": "ready-quake",
+       "quote": "If in a damaged building, go outside and quickly move away from the building."
+      },
+      {
+       "src": "uscdc-after",
+       "quote": "These can happen minutes, days, weeks, or even months after an earthquake."
+      }
+     ]
+    }
+   ]
+  },
+  "quake-11": {
+   "title": "The office starts to shake",
+   "setup": "You are at your sturdy desk on the tenth floor. The lamps start to swing hard. Your colleagues stand up and head for the lift (elevator).",
+   "options": [
+    {
+     "text": "Get under the desk and hold on to its legs"
+    },
+    {
+     "text": "Take the lift down with them",
+     "breaks": "It can stop halfway, and you are trapped inside.",
+     "basis": [
+      {
+       "src": "uscdc-quake",
+       "quote": "DO NOT use the elevators. The electricity may go out, and the sprinkler systems may come on."
+      }
+     ]
+    },
+    {
+     "text": "Run down to the basement, it’s safest there",
+     "breaks": "That is for air raids. If you run while it shakes you can easily fall, and nothing protects your head.",
+     "basis": [
+      {
+       "src": "uscdc-quake",
+       "quote": "DO NOT run outside or to other rooms during an earthquake."
+      },
+      {
+       "src": "usgs-quake",
+       "quote": "DON'T run downstairs or rush outside while the building is shaking"
+      }
+     ]
+    }
+   ]
+  },
+  "quake-12": {
+   "title": "The alert comes before the shaking",
+   "setup": "You are sitting at a sturdy desk in a fifth-floor classroom. Your phone shows an earthquake alert, but you don’t feel anything yet. Someone next to you says, “Wait until it shakes.”",
+   "options": [
+    {
+     "text": "Get under the desk and hold on to its legs"
+    },
+    {
+     "text": "Do as they say and take cover once it shakes",
+     "breaks": "You may have only a few seconds. Once it shakes it is too late to take cover properly.",
+     "basis": [
+      {
+       "src": "usgs-alert",
+       "quote": "If you feel shaking or get an alert, immediately Drop, Cover, and Hold On,"
+      }
+     ]
+    },
+    {
+     "text": "Call home first to check on your family",
+     "breaks": "You spend the only seconds you have on a phone call.",
+     "basis": [
+      {
+       "src": "usgs-alert",
+       "quote": "If you feel shaking or get an alert, immediately Drop, Cover, and Hold On,"
+      }
+     ]
+    }
+   ]
+  },
+  "quake-21": {
+   "title": "Shaking while you lie in bed",
+   "setup": "You are lying in bed in the morning, looking at your phone. The bed starts to sway. The wardrobe is too far away to fall on the bed, but its door swings open.",
+   "options": [
+    {},
+    {
+     "text": "Jump up and hold the wardrobe door shut",
+     "breaks": "If the wardrobe falls, you are standing right in front of it.",
+     "basis": [
+      {
+       "src": "usgs-quake",
+       "quote": "STAY CLEAR of windows, fireplaces, and heavy furniture or appliances."
+      },
+      {
+       "src": "ready-quake",
+       "quote": "If in bed, stay there."
+      }
+     ]
+    },
+    {
+     "text": "Sit up and look up how strong the quake is",
+     "breaks": "You are still on the bed, but your head and neck are not protected.",
+     "basis": [
+      {
+       "src": "nfa-home",
+       "quote": "If you are on a bed, please turn around your body, keep your face down and protect your head and neck with a pillow."
+      },
+      {
+       "src": "uscdc-quake",
+       "quote": "If you are in bed, hold on and stay there, protecting your head with a pillow."
+      }
+     ]
+    }
+   ]
+  },
+  "quake-22": {
+   "title": "A quake in a hotel room",
+   "setup": "You are staying on the twelfth floor of a hotel. You have just got into bed when the room starts to shake. You remember there is an escape plan on the back of the door.",
+   "options": [
+    {},
+    {
+     "text": "Go to the door and read the escape plan first",
+     "breaks": "It is easy to fall if you get up and walk while it shakes. Read it when the shaking stops.",
+     "basis": [
+      {
+       "src": "ready-quake",
+       "quote": "If in bed, stay there."
+      },
+      {
+       "src": "uscdc-quake",
+       "quote": "DO NOT run outside or to other rooms during an earthquake."
+      }
+     ]
+    },
+    {
+     "text": "Take cover beside the sofa at the window",
+     "breaks": "The window may break, and the splinters hit you first.",
+     "basis": [
+      {
+       "src": "uscdc-quake",
+       "quote": "Move away from windows and outside walls."
+      },
+      {
+       "src": "ready-quake",
+       "quote": "If in bed, stay there."
+      }
+     ]
+    }
+   ]
+  },
+  "quake-31": {
+   "title": "Let’s pack first",
+   "setup": "A big earthquake has just stopped and your family is unhurt. The living room wall has split open and lumps of concrete cover the floor. You can still use the stairs. Someone says, “Let’s get the bank books and some clothes first.”",
+   "options": [
+    {
+     "text": "Cover your head and leave quickly. Take the stairs, not the lift (elevator)"
+    },
+    {
+     "text": "Spend ten minutes packing first",
+     "breaks": "For those ten minutes you are still inside if an aftershock comes.",
+     "basis": [
+      {
+       "src": "ready-quake",
+       "quote": "If in a damaged building, go outside and quickly move away from the building."
+      },
+      {
+       "src": "ready-quake",
+       "quote": "Expect aftershocks to follow the largest shock of an earthquake."
+      }
+     ]
+    },
+    {
+     "text": "Test the lights and the gas stove",
+     "breaks": "If gas is leaking, a spark can set it off.",
+     "basis": [
+      {
+       "src": "uscdc-after",
+       "quote": "Do not use matches, lighters, appliances, or light switches until you are sure there are no gas leaks."
+      },
+      {
+       "src": "uscdc-after",
+       "quote": "Sparks from electrical switches could ignite gas, causing an explosion."
+      }
+     ]
+    }
+   ]
+  },
+  "quake-32": {
+   "title": "The lift still has its lights on",
+   "setup": "You are in your office on the ninth floor. A big earthquake has stopped and nobody is hurt. Lumps of concrete have fallen from the wall. You can still use the stairs, and the lift (elevator) still has its lights on.",
+   "options": [
+    {
+     "text": "Cover your head and leave quickly. Take the stairs, not the lift (elevator)"
+    },
+    {
+     "text": "Take the lift down while it still has power",
+     "breaks": "Lights don’t mean it is safe. If it shakes again it can stop halfway.",
+     "basis": [
+      {
+       "src": "nfa-after",
+       "quote": "Do not take the elevator and evacuate yourself by stairs."
+      },
+      {
+       "src": "uscdc-quake",
+       "quote": "DO NOT use the elevators. The electricity may go out, and the sprinkler systems may come on."
+      }
+     ]
+    },
+    {
+     "text": "Go back to your desk and wait to be told",
+     "breaks": "While you wait to be told, an aftershock can come and you are still inside.",
+     "basis": [
+      {
+       "src": "ready-quake",
+       "quote": "If in a damaged building, go outside and quickly move away from the building."
+      },
+      {
+       "src": "ready-quake",
+       "quote": "Expect aftershocks to follow the largest shock of an earthquake."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "cards": {
+  "card-01": {
+   "question": "119 doesn’t connect, so you call 112. Which key gets you the fire service?",
+   "answer": "Press 9 for fire and ambulance, or 0 for police.",
+   "basis": [
+    {
+     "src": "tfd-call",
+     "quote": "Call 112 directly for emergencies, and dial 0 for 110 or 9 for 119 following the voice instructions."
+    }
+   ]
+  },
+  "card-02": {
+   "question": "Small signs along Taiwan’s forest trails show the route and position. How far apart are they?",
+   "answer": "As a rule, one every 100 metres.",
+   "basis": [
+    {
+     "src": "forest-sign",
+     "quote": "Simple trail markers are placed every 100 meters as a general rule."
+    }
+   ]
+  },
+  "card-03": {
+   "question": "The thunder has stopped. How long do you wait before you set out?",
+   "answer": "Wait 30 minutes after the last thunder.",
+   "basis": [
+    {
+     "src": "nws-lightning",
+     "quote": "Wait 30 minutes after the last rumble of thunder"
+    }
+   ]
+  },
+  "card-04": {
+   "question": "Someone is dangerously cold (hypothermia). Can they drink alcohol to warm up?",
+   "answer": "No alcohol. Don’t rub their arms or legs, and don’t put them in a hot bath.",
+   "basis": [
+    {
+     "src": "nhs-cold",
+     "quote": "do not give them alcohol to drink"
+    },
+    {
+     "src": "nhs-cold",
+     "quote": "do not rub their arms, legs, feet or hands"
+    },
+    {
+     "src": "nhs-cold",
+     "quote": "do not use a hot bath, hot water bottle or heat lamp to warm them up"
+    },
+    {
+     "src": "uscdc-cold",
+     "quote": "Do not give the victim alcoholic beverages."
+    }
+   ]
+  },
+  "card-05": {
+   "question": "A snake bites your hand or foot. Do you raise it or keep it low?",
+   "answer": "Taiwan’s CDC says to keep the bite below the level of the heart.",
+   "basis": [
+    {
+     "src": "tcdc-snake",
+     "quote": "keep the bite site below the level of the heart"
+    }
+   ]
+  },
+  "card-06": {
+   "question": "You see a black bear in the distance. Can you turn and run?",
+   "answer": "No. Don’t run and don’t startle it. Stay calm, face the bear and back away slowly.",
+   "basis": [
+    {
+     "src": "forest-bear",
+     "quote": "Don't turn your back or run away from a black bear, and don't surround or attempt to catch or startle it."
+    },
+    {
+     "src": "forest-bear",
+     "quote": "If you have an unexpected encounter with a bear, please stay calm and slowly back away."
+    }
+   ]
+  },
+  "card-07": {
+   "question": "A wild animal scratches you. How long do you wash the wound?",
+   "answer": "15 minutes, with soap and plenty of clean water. Then see a doctor right away about rabies.",
+   "basis": [
+    {
+     "src": "tcdc-bite",
+     "quote": "Seek prompt medical attention for proper evaluation and treatment"
+    },
+    {
+     "src": "tcdc-bite",
+     "quote": "Immediately wash the wound with soap and an ample amount of clean water for 15 minutes"
+    }
+   ]
+  },
+  "card-08": {
+   "question": "A jellyfish stings you. Can you rinse it with fresh water?",
+   "answer": "No. Use seawater. Don’t rub it, and don’t pee on it.",
+   "basis": [
+    {
+     "src": "nhs",
+     "quote": "rinse the affected area with seawater (not fresh water)"
+    },
+    {
+     "src": "nhs",
+     "quote": "do not pee on the sting"
+    },
+    {
+     "src": "cleveland",
+     "quote": "Rubbing can cause the jellyfish’s stinging cells to fire."
+    },
+    {
+     "src": "hkfsd",
+     "quote": "Do not use fresh water or distilled water because it may trigger the nematocysts"
+    }
+   ]
+  },
+  "card-09": {
+   "question": "What does the all-clear after an air raid sound like?",
+   "answer": "One steady sound for 90 seconds. The warning also starts with a long sound, but only 15 seconds, so stay in the shelter until the full 90 seconds is over.",
+   "basis": [
+    {
+     "src": "mnd25",
+     "quote": "The long sound lasts 15 seconds and the short sound lasts 5 seconds."
+    },
+    {
+     "src": "mnd25",
+     "quote": "A continuous 90-second sound indicates the all-clear."
+    }
+   ]
+  },
+  "card-10": {
+   "question": "You see something that may be an unexploded bomb. How far away must you be before you use a phone?",
+   "answer": "At least 50 metres. That is only for phone signals, not a safe distance from a blast. Don’t touch it. Go back the way you came, get much further away, then call the police.",
+   "basis": [
+    {
+     "src": "dnd",
+     "quote": "Go back the way that you came."
+    },
+    {
+     "src": "dnd",
+     "quote": "As soon as possible, call 911 or contact the local police."
+    },
+    {
+     "src": "unmas",
+     "quote": "Avoid making radio or cellular phone transmissions around UXO, booby traps or IEDs in a distance closer than 50 metres"
+    }
+   ]
+  },
+  "card-11": {
+   "question": "How much drinking water should you store at home for each person?",
+   "answer": "At least 3 litres per person per day, for at least a week.",
+   "basis": [
+    {
+     "src": "mnd25",
+     "quote": "One week's supply minimum recommended"
+    },
+    {
+     "src": "mnd25",
+     "quote": "Each person should have at least 3 liters of drinking water per day"
+    }
+   ]
+  },
+  "card-12": {
+   "question": "You are separated from your family. Which number lets you leave a message?",
+   "answer": "Call 1991, follow the voice instructions and enter the phone number your family agreed on. You can leave a message or hear theirs.",
+   "basis": [
+    {
+     "src": "tainan-1991",
+     "quote": "follow the instructions to key in the “designated phone number” and leave a message."
+    },
+    {
+     "src": "tainan-1991",
+     "quote": "Their family and friends can dial 1991 and key in the “designated phone number” to listen to the message."
+    },
+    {
+     "src": "taipei-1991",
+     "quote": "To let your family and friends know that you are safe in the event of disasters."
+    }
+   ]
+  }
+ },
+ "homework": {
+  "war": "Open the Nearby page and find the two shelters closest to your home. Go and ask whether they are normally open.",
+  "quake": "Tonight, choose where to take cover in each room, and practise drop, cover and hold on together.",
+  "mountain": "Before your next hike, copy the phone signal points near your route onto a paper map.",
+  "river": "Next time you are at a stream, look for the way up to high ground on both sides before you go in.",
+  "coast": "Next time you are at the coast, first find the way to high ground, and a strong building with at least three floors."
+ },
+ "held": {}
+}
