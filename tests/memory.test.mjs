@@ -4,9 +4,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import test, { after, before } from 'node:test';
 import { KEY, answer, between, empty, level, makeRound, nextVisit, normalize, plus, variant } from '../site/drill/progress.js';
 import { launch } from './browser.mjs';
-import { SITE, open as openIn, section, serve } from './site.mjs';
+import { FULL_BANK, open as openIn, section, serve } from './site.mjs';
 
-const BANK = JSON.parse(await readFile(`${SITE}/drill/bank.json`, 'utf8'));
+const BANK = JSON.parse(await readFile(FULL_BANK, 'utf8'));
 const D0 = '2027-01-05', S = BANK.skills.find((s) => s.id === 'river-rise');
 let browser, site;
 before(async () => { browser = await launch(); site = await serve(); });

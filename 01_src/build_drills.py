@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HANDBOOK = ROOT / "02_data" / "snapshot" / "handbook.md"
 SRC = ROOT / "02_data" / "drills.json"
 OUT = ROOT / "site" / "drill" / "bank.json"
+FULL = ROOT / "02_data" / "drill_bank_full.json"  # 沒有收題目的完整版，只給測試用，不會放上網站
 REPORT = ROOT / "02_data" / "drill_check.json"
 # 手冊列出官方說法不同的兩張表。這些主題都不能出計分題
 CONFLICTS = (("來源互相矛盾", ""), ("地震", "地震的官方說法不同"))
@@ -88,6 +89,8 @@ def build(md: str, source: DrillFile) -> tuple[dict[str, Any], dict[str, Any]]:
     links = {u: label for label, u in reversed(LINK.findall(md))}
     new = [t for t in topics if t not in source.known_conflicts]
     dropped = {d.id: p for d in source.drills if (p := problems(d, sections, topics, links))}
+    for i, why in source.held.items():
+        dropped.setdefault(i, []).append(f"先收起來：{why}")
     for d in source.drills:  # 答案相反的兩題要一起練，少一題就都不出
         if d.pair_with in dropped and d.id not in dropped:
             dropped[d.id] = [f"配對的 {d.pair_with} 下架了"]
@@ -115,7 +118,8 @@ def build(md: str, source: DrillFile) -> tuple[dict[str, Any], dict[str, Any]]:
     live = [] if new else [d for d in source.drills if d.id in keep or (d.kind == "discuss" and d.id not in dropped)]
     bank = {"handbook": version(md), "format": 2, "closed": bool(new) or not skills, "homework": source.homework, "drills": [pack(d) for d in live],
             "skills": [{"id": s.id, "name": s.name, "if": s.if_, "then": ref(s.then), "practice": s.practice, "test": s.test, **({"opposite": s.opposite} if s.opposite else {})} for s in skills],
-            "cards": [{"id": c.id, "question": c.question, "answer": ref(c.answer)} for c in source.cards if not new and c.id not in cards]}
+            "cards": [{"id": c.id, "question": c.question, "answer": ref(c.answer)} for c in source.cards if not new and c.id not in cards],
+            **({"paused": [s.name for s in source.skills if s.id in weak]} if source.held and weak and not new else {})}
     report = {"說明": "由 01_src/build_drills.py 產生", "手冊版本": version(md), "題目數": len(source.drills), "上架": [d.id for d in live],
               "下架": dropped, "烽火台": [s.id for s in skills], "收起來的烽火台": weak, "小卡": len(bank["cards"]), "下架的小卡": cards, "沒歸類的分歧主題": new}
     return bank, report
@@ -141,8 +145,10 @@ def load() -> DrillFile:
 
 
 if __name__ == "__main__":
-    bank, report = build(HANDBOOK.read_text(encoding="utf-8"), load())
+    md, source = HANDBOOK.read_text(encoding="utf-8"), load()
+    bank, report = build(md, source)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(bank, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    FULL.write_text(json.dumps(build(md, source.model_copy(update={"held": {}}))[0], ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"演練 {len(report['上架'])} 題上架，{len(report['下架'])} 題下架，{len(report['烽火台'])} 座烽火台，{report['小卡']} 張小卡" + ("，有沒歸類的分歧主題，演練先關閉" if report["沒歸類的分歧主題"] else ""))

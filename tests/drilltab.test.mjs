@@ -4,9 +4,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import test, { after, before } from 'node:test';
 import { KEY, empty, plus } from '../site/drill/progress.js';
 import { launch } from './browser.mjs';
-import { SITE, open as openIn, serve } from './site.mjs';
+import { FULL_BANK, open as openIn, serve } from './site.mjs';
 
-const BANK = JSON.parse(await readFile(`${SITE}/drill/bank.json`, 'utf8'));
+const BANK = JSON.parse(await readFile(FULL_BANK, 'utf8'));
 const D0 = '2027-01-05', OLD = BANK.skills.filter((s) => !s.id.startsWith('quake-'));
 let browser, site;
 before(async () => { browser = await launch(); site = await serve(); });

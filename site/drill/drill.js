@@ -49,6 +49,8 @@ function refreshSave() {
   const kept = read(now);
   if (kept) { save = kept; keep = true; } else if (keep) { save = empty(); keep = null; } else save = normalize(save, now);
 }
+// 題目收起來的那幾座，進度留著不動，但不算進「該練的」
+const live = () => ({ ...save, skills: Object.fromEntries(Object.entries(save.skills).filter(([id]) => bank.skills.some((s) => s.id === id))) });
 const store = () => { if (keep && !write(save)) keep = null; };
 
 // 樣式沒載入就沒有「演練」字樣，這時不能開始
@@ -124,7 +126,7 @@ const tired = () => save.day === now && save.rounds >= ROUNDS;
 
 // 今天沒有該練的：說下次哪天回來
 function resting() {
-  const v = nextVisit(save, now);
+  const v = nextVisit(live(), now);
   return v && bank.skills.every((s) => save.skills[s.id]) ? `今天不用練，${v.days === 1 ? '明天' : `${v.days} 天後`}再來。` : '';
 }
 
@@ -136,6 +138,7 @@ function menu(inTab) {
   const only = (k) => (inTab ? `data-do="drill" data-only="${k}"` : `data-scenario="${k}"`);
   return `<h2>${inTab ? '演練：' : ''}點亮烽火台</h2>
     <p class="lead">${!lit && !due.length ? '一座代表一個救命動作。答對就點亮，隔幾天換個情境再考。' : `亮了 ${lit} 座，共 ${bank.skills.length} 座。${due.length ? `<b>今天有 ${due.length} 座該添柴火：</b>${due.slice(0, 3).map((s) => esc(s.name)).join('、')}${more}。` : resting()}`}</p>
+    ${bank.paused ? `<p class="quiet"${inTab ? '' : ' id="paused"'}>${bank.paused.map(esc).join('、')}的題目正在修正，先收起來，改好再放回來。</p>` : ''}
     ${inTab ? '<p class="quiet">這裡是練習，一輪最多三題，約兩分鐘。真的出事，看「做法」或打 119。</p>' : ''}
     ${board()}
     <div class="only"><span>只練一種</span><div role="group" aria-label="只練一種">${Object.entries(api.scenarios).filter(([k]) => bank.homework[k]).map(([k, v]) => `<button type="button" ${only(k)}>${esc(v.label)}</button>`).join('')}</div></div>
@@ -288,7 +291,7 @@ function end() {
   const scored = picks.filter((p) => p.skill), right = scored.filter((p) => p.picked.result === 'right').length;
   const worst = scored.find((p) => p.picked.result === 'harm') || scored.find((p) => p.picked.result === 'partial');
   const learn = worst || scored[0], ref = learn.skill.then, up = bank.skills.filter((s) => level(save.skills[s.id]) > before[s.id]);
-  const visit = nextVisit(save, now), done = tired();
+  const visit = nextVisit(live(), now), done = tired();
   const won = card && DIALS.find(([k]) => k === save.cards.length);
   const back = visit && visit.days > 0 ? `${visit.days === 1 ? '明天' : `${visit.days} 天後`}有 ${visit.n} 座要添柴火。` : '';
   draw(`<h2>演練結束：計分的 ${scored.length} 題對了 ${right} 題</h2>

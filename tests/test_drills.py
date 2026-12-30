@@ -18,15 +18,18 @@ import build_handbook  # noqa: E402
 from drill_models import Drill, DrillFile  # noqa: E402
 
 MD = (ROOT / "02_data" / "snapshot" / "handbook.md").read_text(encoding="utf-8")
-SOURCE = build_drills.load()
+SHIPPED = build_drills.load()  # 網站真正用的，可能有先收起來的題目
+SOURCE = SHIPPED.model_copy(update={"held": {}})  # 完整題庫，用來測規則
 RAW: dict[str, dict[str, Any]] = {d["id"]: d for d in json.loads(build_drills.SRC.read_text(encoding="utf-8"))["drills"]}
 
 
 def test_drill_refs_match_handbook() -> None:
     bank, report = build_drills.build(MD, SOURCE)
     assert report["下架"] == {} and report["沒歸類的分歧主題"] == []
-    assert json.loads(build_drills.OUT.read_text(encoding="utf-8")) == bank, "題庫不是最新的，重跑 build_drills.py"
-    assert json.loads(build_drills.REPORT.read_text(encoding="utf-8")) == report
+    shipped, shipped_report = build_drills.build(MD, SHIPPED)
+    assert json.loads(build_drills.OUT.read_text(encoding="utf-8")) == shipped, "題庫不是最新的，重跑 build_drills.py"
+    assert json.loads(build_drills.REPORT.read_text(encoding="utf-8")) == shipped_report
+    assert json.loads(build_drills.FULL.read_text(encoding="utf-8")) == bank
     assert bank["handbook"] == json.loads((ROOT / "site/data/handbook.json").read_text(encoding="utf-8"))["version"]
     text = build_drills.plain(MD)
     for d in bank["drills"]:
@@ -37,6 +40,20 @@ def test_drill_refs_match_handbook() -> None:
         assert d["sources"] and all(f"]({s['url']})" in MD for s in d["sources"])
     kinds = [(d["scenario"], d["kind"]) for d in bank["drills"]]
     assert all(kinds.count((s, "choose")) == 6 for s in ("war", "mountain", "river", "coast")) and kinds.count(("quake", "choose")) == 9 and len(kinds) == 37
+
+
+def test_drill_held_questions_never_reach_the_site() -> None:
+    """收起來的題目，同一座和動作相反的一座都不出，其他的照常。"""
+    bank, report = build_drills.build(MD, SHIPPED)
+    ids, names = {d["id"] for d in bank["drills"]}, {s["id"] for s in bank["skills"]}
+    assert not set(SHIPPED.held) & ids and not bank["closed"]
+    if SHIPPED.held:
+        away = {i for s in SOURCE.skills if s.id in report["收起來的烽火台"] for i in (*s.practice, s.test)}
+        assert set(SHIPPED.held) <= away and not away & ids and len(ids) == 37 - len(away)
+        assert bank["paused"] == [s.name for s in SOURCE.skills if s.id not in names]
+    raw = json.loads(build_drills.SRC.read_text(encoding="utf-8"))
+    with pytest.raises(ValidationError):
+        DrillFile.model_validate({**raw, "held": {"war-99": "沒有這一題"}})
 
 
 def broken(id: str, change: Callable[[dict[str, Any]], Any]) -> dict[str, Any]:
