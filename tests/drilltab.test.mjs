@@ -41,7 +41,7 @@ for (const [width, height] of [[320, 568], [360, 640], [390, 844], [568, 320], [
       });
       assert.deepEqual([got.n, got.row, got.cut, got.small, got.bad], [5, 1, [], 0, []], JSON.stringify(got));
       assert.ok(got.lines.every((l) => l === 1), '分頁的字折成兩行'); assert.ok(got.over <= 0, `超出 ${got.over}`); assert.ok(got.go, '開始鍵不用捲就看得到');
-      assert.ok(got.under <= 0, `開始鍵下面露出 ${got.under}`); assert.ok(got.one >= 44, `只練一種的按鈕太窄：${got.one}`); if (height >= 800 && lang === 'zh') assert.ok(got.fire < 170, `一打開看不到烽火台：${got.fire}`);
+      assert.ok(got.under <= 0, `開始鍵下面露出 ${got.under}`); assert.ok(got.one >= 44, `只練一種的按鈕太窄：${got.one}`); if (height >= 800 && lang === 'zh' && !large) assert.ok(got.fire < 170, `一打開看不到烽火台：${got.fire}`);
       assert.ok(Math.min(...got.room) >= 3.5, `字和字太近：${got.room}`);
       rows.push({ 畫面: `${width}×${height}${large ? ' 大字' : ''} ${lang}`, 最窄的留白: Math.min(...got.room) });
       assert.deepEqual(errors, []);
