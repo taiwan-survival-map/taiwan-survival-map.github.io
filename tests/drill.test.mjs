@@ -64,7 +64,7 @@ test('五個情境都能玩完一輪，每題有回饋、手冊原句和來源',
       assert.ok(await page.locator('#drill-body a[href^=https]').count() >= 1);
     } });
     assert.equal(new Set(seen).size, 3);
-    if (s === 'war') { assert.match(seen[0], /空襲警報/); assert.match(seen[1], /異味/); } // 答案相反的兩題同一輪
+    if (s === 'war') { assert.match(seen[0], /空襲警報/); assert.match(seen[1], /不明煙霧/); } // 答案相反的兩題同一輪
     await page.click('#drill-body [data-act=quit]');
   }
   assert.deepEqual(errors, []);
@@ -198,7 +198,7 @@ test('沒答應就不留紀錄、不定位，選的地點不會送出去；家�
   assert.equal(await page.evaluate(() => window.located), 0);
   const sent = requests.slice(from).filter((r) => !r.url.startsWith('data:'));
   const kinds = sent.map((r) => (r.url.startsWith('https://wmts.nlsc.gov.tw/') ? '線上底圖' : new URL(r.url).pathname.replace(/\d{5}/, '縣市')));
-  assert.deepEqual([...new Set(kinds)].filter((k) => !['線上底圖', '/drill/drill.js', '/drill/progress.js', '/drill/drill.css', '/drill/bank.json', '/data/airraid/縣市.json'].includes(k)), []);
+  assert.deepEqual([...new Set(kinds)].filter((k) => !['線上底圖', '/drill/drill.js', '/drill/progress.js', '/drill/drill.css', '/drill/bank.json', '/drill/en.js', '/drill/bank.en.json', '/data/airraid/縣市.json'].includes(k)), []);
   assert.ok(sent.every((r) => r.method === 'GET' && !r.body && !new URL(r.url).search && !/\d{2,3}\.\d{3,}/.test(r.url)));
   await save('drill_privacy.json', { 儲存變化: 0, 要求定位次數: 0, 網路請求種類: [...new Set(kinds)], 帶座標的請求: 0 });
   await ctx.close();
