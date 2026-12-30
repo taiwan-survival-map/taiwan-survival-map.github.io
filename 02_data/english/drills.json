@@ -457,7 +457,7 @@
   },
   "war-gas": {
    "name": "Poison gas",
-   "if": "people around you are coughing, there is a strange smell, or you see smoke you can’t identify",
+   "if": "you see smoke you can’t identify or people coughing, and the wind is blowing from behind you towards them",
    "then": "Cover your mouth and nose with a cloth, damp if you can, and walk away from the gas into the wind. If the gas is blowing towards you, never walk into it: go inside and shut everything.",
    "basis": [
     {
@@ -1435,6 +1435,61 @@
      ]
     }
    ]
+  },
+  "war-23": {
+   "title": "Strange smoke blowing towards you",
+   "setup": "You are in the street. Smoke you can’t identify is rising from the junction ahead. The wind is in your face, so the smoke will soon reach you. You can get into the building beside you, and it has no smoke inside. There is no air raid siren.",
+   "options": [
+    {
+     "text": "Go into the building, shut doors and windows, turn off the air conditioning and go upstairs"
+    },
+    {
+     "text": "Cover your mouth and nose with a damp cloth and cross the junction to get upwind",
+     "breaks": "This time upwind is on the far side of the smoke. You would have to walk through it to get there.",
+     "basis": [
+      {
+       "src": "epa-chem",
+       "quote": "if you are outside, you should go into your house or nearby public building"
+      }
+     ]
+    },
+    {
+     "text": "Turn round and run with the wind, as far from the smoke as you can",
+     "breaks": "The smoke is moving the same way, so you stay in its path. Going into the building beside you is safer.",
+     "basis": [
+      {
+       "src": "epa-chem",
+       "quote": "In any event, staying inside is safer than trying to outrun a release."
+      },
+      {
+       "src": "epa-chem",
+       "quote": "if you are outside, you should go into your house or nearby public building"
+      }
+     ]
+    }
+   ],
+   "move": {
+    "if": "smoke or a strange smell is drifting towards you",
+    "then": "Don’t walk into it. Go into the nearest building, shut the doors and windows, turn off the air conditioning and go upstairs. Can’t get in? Move sideways, out of its path.",
+    "basis": [
+     {
+      "src": "epa-chem",
+      "quote": "if you are outside, you should go into your house or nearby public building"
+     },
+     {
+      "src": "opcw",
+      "quote": "Close all doors and windows and turn off all ventilation, including furnaces, air conditioners and fans."
+     },
+     {
+      "src": "uscdc-sip",
+      "quote": "Is on the highest floor possible"
+     },
+     {
+      "src": "epa-chem",
+      "quote": "move crosswind (in a direction so the wind is blowing from your left to right or vice versa, but not into your face or from behind)."
+     }
+    ]
+   }
   },
   "mountain-11": {
    "title": "The trail ends and you are alone",

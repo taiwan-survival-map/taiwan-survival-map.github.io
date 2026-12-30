@@ -48,12 +48,21 @@ class Skill(Strict):
     more: Text | None = None
 
 
+class Move(Strict):
+    """動作和烽火台那句不同的題目，自己的「如果…就…」。"""
+
+    if_: str = Field(alias="if", max_length=120)
+    then: str = Field(max_length=200)
+    basis: list[Basis] = Field(min_length=1)
+
+
 class Drill(Strict):
     title: str = Field(max_length=50)
     setup: str = Field(max_length=260)
     options: list[Option] = Field(min_length=2, max_length=4)
     sides: list[Text] = []
     agree: list[Text] = []
+    move: Move | None = None
 
 
 class Card(Strict):
@@ -91,7 +100,7 @@ def strings(x: Any) -> list[str]:
 
 def every_basis(e: English) -> list[Basis]:
     lines = [*e.skills.values(), *(s.more for s in e.skills.values() if s.more), *e.cards.values()]
-    lines += [x for d in e.drills.values() for x in (*d.options, *d.sides, *d.agree)]
+    lines += [x for d in e.drills.values() for x in (*d.options, *d.sides, *d.agree, *([d.move] if d.move else []))]
     return [b for x in lines for b in x.basis]
 
 
@@ -99,7 +108,7 @@ def prints(bank: dict[str, Any]) -> dict[str, str]:
     """每個中文項目的指紋。英文要跟著重看的內容都算進去。"""
     out = {s["id"]: mark(s["if"] + s["then"]["quote"]) for s in bank["skills"]}
     for d in bank["drills"]:
-        said = [d["setup"], *(f"{o['result']}{o['text']}{o['breaks']}" for o in d["options"]), *d.get("conflict", []), *(r["quote"] for r in d.get("agree", []))]
+        said = [d["setup"], *(f"{o['result']}{o['text']}{o['breaks']}" for o in d["options"]), *d.get("conflict", []), *(r["quote"] for r in d.get("agree", [])), *([d["move"]["if"], d["move"]["then"]["quote"]] if "move" in d else [])]
         out[d["id"]] = mark("\n".join(said))
     out |= {c["id"]: mark(c["question"] + c["answer"]["quote"]) for c in bank["cards"]}
     return out | {f"homework-{k}": mark(v) for k, v in bank["homework"].items()}
@@ -108,6 +117,8 @@ def prints(bank: dict[str, Any]) -> dict[str, str]:
 def wrong_shape(e: Drill, zh: dict[str, Any]) -> str:
     if len(e.options) != len(zh["options"]):
         return "選項數量和中文不同"
+    if ("move" in zh) != bool(e.move):
+        return "題目自己的動作和中文對不上"
     if zh["kind"] == "discuss":
         return "" if e.sides and e.agree and all(o.text for o in e.options) else "討論題缺各方說法或沒有分歧的部分"
     for o, z in zip(e.options, zh["options"]):
@@ -132,13 +143,13 @@ def build(e: English, bank: dict[str, Any], reviewed: dict[str, str]) -> tuple[d
             held.setdefault(key, why)
     # 和中文題庫同一個規則：三題缺一題，整座不出；動作相反的兩座一起收
     for s in bank["skills"]:
-        if lost := [i for i in (*s["practice"], s["test"]) if i in held]:
+        if lost := [i for i in (*s["practice"], *s.get("extra", []), s["test"]) if i in held]:
             held.setdefault(s["id"], f"缺 {'、'.join(lost)}")
     for s in bank["skills"]:
         if s.get("opposite") in held:
             held.setdefault(s["id"], f"相反動作的 {s['opposite']} 收起來了")
     skills = [s for s in bank["skills"] if s["id"] not in held]
-    keep = {i for s in skills for i in (*s["practice"], s["test"])} | {d["id"] for d in bank["drills"] if d["kind"] == "discuss" and d["id"] not in held}
+    keep = {i for s in skills for i in (*s["practice"], *s.get("extra", []), s["test"])} | {d["id"] for d in bank["drills"] if d["kind"] == "discuss" and d["id"] not in held}
 
     def src(basis: list[Basis]) -> dict[str, list[str]]:
         return {"src": list(dict.fromkeys(b.src for b in basis))} if basis else {}
@@ -150,7 +161,8 @@ def build(e: English, bank: dict[str, Any], reviewed: dict[str, str]) -> tuple[d
         return {k: v for k, v in o.model_dump(exclude={"basis"}).items() if v} | src(o.basis)
 
     def drill(d: Drill) -> dict[str, Any]:
-        return {"setup": d.setup, "options": [option(o) for o in d.options], **({"sides": [text(x) for x in d.sides], "agree": [text(x) for x in d.agree]} if d.sides else {})}
+        return {"setup": d.setup, "options": [option(o) for o in d.options], **({"sides": [text(x) for x in d.sides], "agree": [text(x) for x in d.agree]} if d.sides else {}),
+                **({"move": {"if": d.move.if_, "then": d.move.then, **src(d.move.basis)}} if d.move else {})}
 
     site = {
         "handbook": bank["handbook"], "checked": e.checked,

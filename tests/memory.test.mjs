@@ -20,6 +20,10 @@ test('一路答對：第 0、1、8、29、89 天各考一次，第 29 天考重�
   assert.deepEqual(ids.slice(0, 4), ['river-01', 'river-11', 'river-01', 'river-12']);
   assert.equal(p.kept, true); assert.equal(level(p), 4);
 });
+test('平時的題目照順序輪流，兩題或三題都一樣', () => {
+  const s = { practice: ['a', 'b', 'c'], test: 't' }, next = (last) => variant(s, last && { last: D0, last_variant: last }, D0);
+  assert.deepEqual([undefined, 'a', 'b', 'c', 't', '舊題號'].map(next), ['a', 'b', 'c', 'a', 'a', 'a']);
+});
 test('提早重玩不加速；答錯退一級但不熄滅，同一天最多退一次', () => {
   let p = answer(null, S, 'river-01', true, D0);
   for (let i = 0; i < 10; i++) p = answer(p, S, variant(S, p, D0), true, D0);

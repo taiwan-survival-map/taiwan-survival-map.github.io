@@ -702,6 +702,58 @@
    "reviewed_on": "2026-12-30"
   },
   {
+   "id": "war-23",
+   "scenario": "war",
+   "kind": "choose",
+   "level": 2,
+   "title": "不明煙霧迎面飄來",
+   "setup": "假設你走在街上，前方路口冒出不明煙霧。風迎面吹來，煙正朝你飄，很快就會到。旁邊大樓可以進去，裡面沒有煙。這時沒有空襲警報。",
+   "options": [
+    {
+     "result": "right",
+     "ref": {
+      "chapter": "戰時求生",
+      "section": "化學與核災害",
+      "quote": "進最近的建築，關門窗和空調，往樓上去"
+     }
+    },
+    {
+     "text": "濕布遮口鼻，穿過路口往上風處走",
+     "result": "harm",
+     "breaks": "這次上風處在煙的另一頭，要穿過煙才到得了。",
+     "ref": {
+      "chapter": "戰時求生",
+      "section": "化學與核災害",
+      "quote": "煙或氣味朝你飄來時，不要迎著走"
+     }
+    },
+    {
+     "text": "順著風往回跑，離煙愈遠愈好",
+     "result": "harm",
+     "breaks": "煙也往同一個方向飄，你會一直在它的路線上。旁邊就能進去，比較安全。",
+     "ref": {
+      "chapter": "戰時求生",
+      "section": "化學與核災害",
+      "quote": "進最近的建築，關門窗和空調，往樓上去；進不去就往側邊離開"
+     }
+    }
+   ],
+   "basis": "intl_official",
+   "source_urls": [
+    "https://www.epa.gov/system/files/documents/2022-01/appendix-l-what-to-do-in-a-chemical-emergency.pdf",
+    "https://cdc.gov/chemical-emergencies/response/shelter-in-place.html"
+   ],
+   "move": {
+    "if": "煙或氣味朝你飄來",
+    "then": {
+     "chapter": "戰時求生",
+     "section": "化學與核災害",
+     "quote": "不要迎著走。進最近的建築，關門窗和空調，往樓上去；進不去就往側邊離開"
+    }
+   },
+   "reviewed_on": "2026-12-30"
+  },
+  {
    "id": "mountain-11",
    "scenario": "mountain",
    "kind": "choose",
@@ -1754,7 +1806,7 @@
   {
    "id": "war-gas",
    "name": "毒氣",
-   "if": "聞到刺鼻味，或看到不明煙霧",
+   "if": "看到不明煙霧或有人咳嗽，風從你背後吹向那邊",
    "then": {
     "chapter": "戰時求生",
     "section": "化學與核災害",
@@ -1765,7 +1817,10 @@
     "war-21"
    ],
    "test": "war-22",
-   "opposite": "war-alarm"
+   "opposite": "war-alarm",
+   "extra": [
+    "war-23"
+   ]
   },
   {
    "id": "quake-bed",

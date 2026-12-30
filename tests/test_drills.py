@@ -39,7 +39,7 @@ def test_drill_refs_match_handbook() -> None:
                 assert o["text"] == o["ref"]["quote"] and o["ref"]["cited"]
         assert d["sources"] and all(f"]({s['url']})" in MD for s in d["sources"])
     kinds = [(d["scenario"], d["kind"]) for d in bank["drills"]]
-    assert all(kinds.count((s, "choose")) == 6 for s in ("war", "mountain", "river", "coast")) and kinds.count(("quake", "choose")) == 9 and len(kinds) == 37
+    assert all(kinds.count((s, "choose")) == 6 for s in ("mountain", "river", "coast")) and kinds.count(("war", "choose")) == 7 and kinds.count(("quake", "choose")) == 9 and len(kinds) == 38
 
 
 def test_drill_held_questions_never_reach_the_site() -> None:
@@ -48,8 +48,8 @@ def test_drill_held_questions_never_reach_the_site() -> None:
     ids, names = {d["id"] for d in bank["drills"]}, {s["id"] for s in bank["skills"]}
     assert not set(SHIPPED.held) & ids and not bank["closed"]
     if SHIPPED.held:
-        away = {i for s in SOURCE.skills if s.id in report["收起來的烽火台"] for i in (*s.practice, s.test)}
-        assert set(SHIPPED.held) <= away and not away & ids and len(ids) == 37 - len(away)
+        away = {i for s in SOURCE.skills if s.id in report["收起來的烽火台"] for i in (*s.practice, *s.extra, s.test)}
+        assert set(SHIPPED.held) <= away and not away & ids and len(ids) == 38 - len(away)
         assert bank["paused"] == [s.name for s in SOURCE.skills if s.id not in names]
     raw = json.loads(build_drills.SRC.read_text(encoding="utf-8"))
     with pytest.raises(ValidationError):
@@ -87,7 +87,7 @@ def test_drill_stale_quote_drops_only_that_drill() -> None:
     assert MD.count(old) == 1
     changed = MD.replace(old, "馬上離開水面，往高處走")
     bank, report = build_drills.build(changed, SOURCE)
-    assert list(report["下架"]) == ["river-01", "river-11", "river-12"] and len(bank["drills"]) == 34 and not bank["closed"]
+    assert list(report["下架"]) == ["river-01", "river-11", "river-12"] and len(bank["drills"]) == 35 and not bank["closed"]
     build_handbook.build(changed)  # 手冊本身照常建置
     assert bank["handbook"] != build_handbook.version(MD)
 
@@ -146,5 +146,33 @@ def test_drill_text_cannot_pass_as_a_real_alert() -> None:
 def test_drill_ids_and_pairs_are_checked() -> None:
     raw = json.loads(build_drills.SRC.read_text(encoding="utf-8"))
     raw["drills"][0]["pair_with"] = None
+    with pytest.raises(ValidationError):
+        DrillFile.model_validate(raw)
+
+
+def test_gas_wind_and_answer_agree() -> None:
+    """煙往外飄才往上風處走；煙朝人飄來就進建築。每題都要寫明風向，人也要在外面。"""
+    gas = next(s for s in SOURCE.skills if s.id == "war-gas")
+    by = {d.id: d for d in SOURCE.drills}
+    toward = []
+    for i in (*gas.practice, *gas.extra, gas.test):
+        d, right = by[i], next(o.ref.quote for o in by[i].options if o.result == "right")
+        away, facing = "風從你背後吹" in d.setup, "風迎面吹來，煙正朝你飄" in d.setup
+        assert away != facing and re.search("街上|出口外|走出地下", d.setup), i
+        assert ("往上風處" in right) == away and ("進最近的建築" in right) == facing and bool(d.move) == facing, i
+        toward += [i] if facing else []
+    assert toward == ["war-23"]
+
+
+def test_drill_own_move_is_checked_like_an_answer() -> None:
+    bank, _ = build_drills.build(MD, SOURCE)
+    d = next(d for d in bank["drills"] if d["id"] == "war-23")
+    assert d["move"]["then"]["cited"] and next(o for o in d["options"] if o["result"] == "right")["text"] in d["move"]["then"]["quote"]
+    old = "進不去就往側邊離開（"
+    assert MD.count(old) == 1  # 一頁速查那句後面沒有括號
+    _, report = build_drills.build(MD.replace(old, "進不去就往旁邊走（"), SOURCE)
+    assert {"war-23", "war-02"} <= {*report["下架"], *(i for s in SOURCE.skills if s.id in report["收起來的烽火台"] for i in (*s.practice, *s.extra, s.test))}
+    raw = json.loads(build_drills.SRC.read_text(encoding="utf-8"))
+    next(x for x in raw["drills"] if x["id"] == "war-23").pop("move")  # 沒寫自己的動作，答案就和烽火台不一致
     with pytest.raises(ValidationError):
         DrillFile.model_validate(raw)

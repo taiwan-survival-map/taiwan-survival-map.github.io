@@ -29,6 +29,8 @@ async function load() {
 function useBank() {
   if (en() && !eng) throw new Error('bank.en.json');
   bank = en() ? translate(chinese, eng) : chinese;
+  // 例外題排在第一題後面。併入寫在這裡：只有會顯示「題目自己的動作」的版本才出得到
+  if (bank.skills) bank = { ...bank, skills: bank.skills.map((s) => (s.extra ? { ...s, practice: [s.practice[0], ...s.extra, ...s.practice.slice(1)] } : s)) };
 }
 // 英文只出核對過的：中文收起來、改過還沒重看、或沒有依據的都不出
 function translate(b, e) {
@@ -37,7 +39,7 @@ function translate(b, e) {
   const act = (d) => skills.find((s) => s.test === d.id || s.practice.includes(d.id))?.then.quote.replace(/\.$/, '');
   const away = Object.keys(e.names).filter((id) => !skills.some((s) => s.id === id)).map((id) => e.names[id]);
   return { ...b, closed: !skills.length, skills, homework: e.homework, paused: away.length ? away : undefined,
-    drills: b.drills.filter((d) => e.drills[d.id]).map((d) => ({ ...d, ...e.drills[d.id], options: d.options.map((o, i) => ({ ...o, ...e.drills[d.id].options[i], text: e.drills[d.id].options[i].text || act(d) })) })),
+    drills: b.drills.filter((d) => e.drills[d.id]).map((d) => ({ ...d, ...e.drills[d.id], move: d.move && { ...e.drills[d.id].move, then: { ...d.move.then, quote: e.drills[d.id].move.then } }, options: d.options.map((o, i) => ({ ...o, ...e.drills[d.id].options[i], text: e.drills[d.id].options[i].text || act(d) })) })),
     cards: b.cards.filter((c) => e.cards[c.id]).map((c) => ({ ...c, ...e.cards[c.id], answer: { ...c.answer, quote: e.cards[c.id].answer } })) };
 }
 /* 英文介面的來源：列出核對過的頁面 */
@@ -281,6 +283,8 @@ const list = (d, skill) => (en() ? [...new Set([...(skill?.src ?? []), ...(skill
 const sources = (d, skill) => `<h3>${t('官方來源')}</h3><ul>${list(d, skill).map((x) => `<li>${x}</li>`).join('')}</ul>`;
 // 中文是手冊原句；英文是編寫的句子，列出核對過的單位
 const from = (ref, src) => (en() ? `${t('對照過的來源：')}${labels(src)}` : `手冊「${esc(where(ref))}」原句`);
+// 動作和烽火台那句不同的題目（毒氣迎面飄來），顯示題目自己的那句
+const act = ({ d, skill }) => (d.move ? { ...skill, more: undefined, ...d.move } : skill);
 const ifThen = (s) => `<div class="ifthen"><p><span>${t('如果')}</span>${esc(s.if)}</p><p><span>${t('就')}</span><b>${esc(s.then.quote)}</b></p><small>${from(s.then, s.src)}</small></div>${en() && s.more ? `<p class="more">${cited(s.more)}</p>` : ''}`;
 const reason = (o) => (en() ? `${t('對照過的來源：')}${links(o.src)}` : `手冊「${esc(where(o.ref))}」：「${esc(o.ref.quote)}」${o.ref.cited ? '' : '（手冊整理，沒有單獨來源）'}`);
 
@@ -300,9 +304,9 @@ function choose(i) {
   const line = (o) => `<li><strong>${t(RESULT[o.result])}</strong>${esc(o.text)}<p>${esc(o.breaks)}</p><p class="quiet">${reason(o)}</p></li>`;
   draw(`${steps()}<h2 class="verdict ${picked.result}"><i aria-hidden="true">${RESULT[picked.result][0]}</i><span>${t('演練第 {i} 題：', { i: at + 1 })}${t(RESULT[picked.result]).slice(2)}</span></h2>
     ${right ? '' : `<div class="picked ${picked.result}"><small>${t('你選的')}</small><b>${esc(picked.text)}</b><p>${esc(picked.breaks)}</p></div>`}
-    <h3>${right ? t('記住這一句') : t('要做的是')}</h3>${ifThen(skill)}
+    <h3>${right ? t('記住這一句') : t('要做的是')}</h3>${ifThen(act(round[at]))}
     <p class="lead">${t('閉上眼睛，想像自己正在做一次。')}</p>
-    <details><summary>${t('其他選項為什麼不行、官方來源')}</summary><ul class="why">${[...(right ? [] : [picked]), ...rest].map(line).join('')}</ul>${sources(d, skill)}<p class="quiet">${t('為什麼不行，是編寫的說明，不是官方原文。')}</p></details>${next}`);
+    <details><summary>${t('其他選項為什麼不行、官方來源')}</summary><ul class="why">${[...(right ? [] : [picked]), ...rest].map(line).join('')}</ul>${sources(d, act(round[at]))}<p class="quiet">${t('為什麼不行，是編寫的說明，不是官方原文。')}</p></details>${next}`);
 }
 
 /* ---------- 一輪結束 ---------- */
@@ -329,7 +333,7 @@ function flip() {
 function end() {
   const scored = picks.filter((p) => p.skill), right = scored.filter((p) => p.picked.result === 'right').length;
   const worst = scored.find((p) => p.picked.result === 'harm') || scored.find((p) => p.picked.result === 'partial');
-  const learn = worst || scored[0], ref = learn.skill.then, up = bank.skills.filter((s) => level(save.skills[s.id]) > before[s.id]);
+  const learn = worst || scored[0], ref = act(learn).then, up = bank.skills.filter((s) => level(save.skills[s.id]) > before[s.id]);
   const visit = nextVisit(live(), now), done = tired();
   const won = card && DIALS.find(([k]) => k === save.cards.length);
   const back = visit && visit.days > 0 ? t('{when}有 {n} 座要添柴火。', { when: later(visit.days), n: visit.n }) : '';
@@ -337,7 +341,7 @@ function end() {
     <p class="lead">${rested ? t('今天已經練夠了，這一輪沒有加進度。') : up.length ? t('{names}變亮了。', { names: `<b>${names(up.map((s) => s.name))}</b>` }) : t('烽火台沒有變化，答錯的明天再考一次。')}${back}${won ? `<br><b>${t('指南針多了「{dial}」。', { dial: t(won[1]) })}</b>` : ''}</p>
     ${board(up.map((s) => s.id), scored.map((p) => p.skill))}
     <div id="ask">${keep === null && !rested && canStore() ? `<p><b>${t('要記住進度嗎？')}</b>${t('記住了，下次才知道該練哪一座。只存在這支手機，不含位置和你選的答案。')}</p><div class="row"><button class="btn" type="button" data-act="keep">${t('記住')}</button><button class="btn" type="button" data-act="nokeep">${t('不要')}</button></div>` : ''}</div>
-    ${worst ? `<h3>${t('最危險的一步')}</h3><div class="picked ${worst.picked.result}"><b>${esc(worst.picked.text)}</b><p>${esc(worst.picked.breaks)}</p></div>${ifThen(worst.skill)}` : ''}
+    ${worst ? `<h3>${t('最危險的一步')}</h3><div class="picked ${worst.picked.result}"><b>${esc(worst.picked.text)}</b><p>${esc(worst.picked.breaks)}</p></div>${ifThen(act(worst))}` : ''}
     <h3>${t('平時功課')}</h3><p>${esc(bank.homework[scenario ?? learn.d.scenario])}</p>
     <p><button class="link" type="button" data-act="chapter">${en() ? t('離開演練，看這個情境的做法') : `離開演練，看手冊「${esc(where(ref))}」`}</button></p>
     <div class="dock two">${done ? `<p><b>${t('今天夠了。')}</b>${t('隔幾天再練，比一次練很多更記得住。')}</p>` : ''}<button class="btn${done ? '' : ' main'}" type="button" data-act="again">${done ? t('回烽火台') : t('再練一輪')}</button><button class="btn${done ? ' main' : ''}" type="button" data-act="quit">${done ? t('收工') : t('回到真實地圖')}</button></div>`);

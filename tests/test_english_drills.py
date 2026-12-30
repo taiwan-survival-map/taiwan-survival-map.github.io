@@ -71,7 +71,7 @@ def test_chinese_change_hides_the_beacon(field: str) -> None:
 
 def test_opposite_beacons_go_together() -> None:
     site, held = build(english(lambda r: r["held"].update({"war-02": "審題沒過"})), ZH, SEEN)
-    assert {"war-gas", "war-alarm"} <= set(held) and not {"war-01", "war-02", "war-21"} & set(site["drills"])
+    assert {"war-gas", "war-alarm"} <= set(held) and not {"war-01", "war-02", "war-21", "war-23"} & set(site["drills"])
     assert "war-gas" in site["names"]  # 名稱留著，畫面才說得出哪幾座不出
 
 

@@ -43,10 +43,10 @@ export function answer(p, skill, variant, right, now) {
   const step = Math.min(was.step + 1, STEPS.length);
   return { ...next, step, due: plus(now, STEPS[step - 1]), kept: was.kept || (variant === skill.test && !!was.last && between(was.last, now) >= RETEST) };
 }
-// 重測題平時不出，隔 21 天以上才拿出來；平時兩題輪流
+// 重測題平時不出，隔 21 天以上才拿出來；平時的題目照順序輪流
 export function variant(skill, p, now) {
   if (p?.last && between(p.last, now) >= RETEST && p.last_variant !== skill.test) return skill.test;
-  return skill.practice.find((id) => id !== p?.last_variant) ?? skill.practice[0];
+  return skill.practice[(skill.practice.indexOf(p?.last_variant) + 1) % skill.practice.length];
 }
 export const isDue = (p, now) => !!p?.due && p.due <= now;
 export const LEVELS = ['還沒點亮', '點燃了', '記得了', '換情境也會', '隔一個月還會'];

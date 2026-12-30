@@ -75,6 +75,8 @@ def problems(drill: Drill, sections: dict[tuple[str, str], str], topics: list[st
             out.append(f"正確答案沒有附來源：{option.ref.quote}")
     for ref in drill.agree:
         find(ref)
+    if drill.move and find(drill.move.then) and not cited(sections[(drill.move.then.chapter, drill.move.then.section)], drill.move.then.quote):
+        out.append(f"這個動作沒有附來源：{drill.move.then.quote}")
     out += [f"手冊沒有這個來源連結：{u}" for u in map(str, drill.source_urls) if u not in links]
     out += [f"手冊已經沒有這個分歧主題：{t}" for t in drill.conflicts if t not in topics]
     return out
@@ -104,20 +106,20 @@ def build(md: str, source: DrillFile) -> tuple[dict[str, Any], dict[str, Any]]:
         return {"id": d.id, "scenario": d.scenario, "kind": d.kind, "level": d.level, "title": d.title, "setup": d.setup, "options": options,
                 "sources": [{"label": links[str(u)], "url": str(u)} for u in d.source_urls],
                 **({"conflict": [LINK.sub(r"\1", table[t]) for t in d.conflicts], "agree": [ref(r) for r in d.agree]} if d.kind == "discuss" else {}),
-                **({"pair": d.pair_with} if d.pair_with else {}), **({"map": d.map_need.model_dump()} if d.map_need else {}), **({"hands_on": True} if d.hands_on else {})}
+                **({"pair": d.pair_with} if d.pair_with else {}), **({"map": d.map_need.model_dump()} if d.map_need else {}), **({"move": {"if": d.move.if_, "then": ref(d.move.then)}} if d.move else {}), **({"hands_on": True} if d.hands_on else {})}
 
     # 三題缺一題，就練不到「換情境」，整座先不出。動作相反的兩座一起收
-    weak = {s.id: [f"缺 {i}" for i in (*s.practice, s.test) if i in dropped] for s in source.skills}
+    weak = {s.id: [f"缺 {i}" for i in (*s.practice, *s.extra, s.test) if i in dropped] for s in source.skills}
     weak = {k: v for k, v in weak.items() if v}
     for s in source.skills:
         if s.opposite in weak and s.id not in weak:
             weak[s.id] = [f"相反動作的 {s.opposite} 收起來了"]
     cards = {c.id: [p] for c in source.cards if (p := card_problem(c.answer, sections))}
     skills = [] if new else [s for s in source.skills if s.id not in weak]
-    keep = {i for s in skills for i in (*s.practice, s.test)}
+    keep = {i for s in skills for i in (*s.practice, *s.extra, s.test)}
     live = [] if new else [d for d in source.drills if d.id in keep or (d.kind == "discuss" and d.id not in dropped)]
     bank = {"handbook": version(md), "format": 2, "closed": bool(new) or not skills, "homework": source.homework, "drills": [pack(d) for d in live],
-            "skills": [{"id": s.id, "name": s.name, "if": s.if_, "then": ref(s.then), "practice": s.practice, "test": s.test, **({"opposite": s.opposite} if s.opposite else {})} for s in skills],
+            "skills": [{"id": s.id, "name": s.name, "if": s.if_, "then": ref(s.then), "practice": s.practice, "test": s.test, **({"extra": s.extra} if s.extra else {}), **({"opposite": s.opposite} if s.opposite else {})} for s in skills],
             "cards": [{"id": c.id, "question": c.question, "answer": ref(c.answer)} for c in source.cards if not new and c.id not in cards],
             **({"paused": [s.name for s in source.skills if s.id in weak]} if source.held and weak and not new else {})}
     report = {"說明": "由 01_src/build_drills.py 產生", "手冊版本": version(md), "題目數": len(source.drills), "上架": [d.id for d in live],

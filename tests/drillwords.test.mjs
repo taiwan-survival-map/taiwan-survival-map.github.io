@@ -54,7 +54,7 @@ for (const lang of ['en', 'zh']) {
     await drill.open(api()); page.press({ act: 'safe' });
     for (let k = 0; k < 3000 && seen.size < ZH.drills.reduce((a, d) => a + d.options.length, 0); k++) {
       if (k % 7 === 0) page.store.clear(); else if (k % 7 < 5) { // 隔很久再回來，重測題才會出
-        page.store.set('survival-drill.v1', JSON.stringify({ schema_version: 1, cards: [], day: null, rounds: 0, skills: Object.fromEntries(ZH.skills.map((s) => [s.id, { step: k % 3 ? 3 : 1, last: k % 3 ? '2026-01-01' : RECENT, due: '2026-02-01', last_variant: s.practice[k % 2], kept: false }])) }));
+        page.store.set('survival-drill.v1', JSON.stringify({ schema_version: 1, cards: [], day: null, rounds: 0, skills: Object.fromEntries(ZH.skills.map((s) => [s.id, { step: k % 3 ? 3 : 1, last: k % 3 ? '2026-01-01' : RECENT, due: '2026-02-01', last_variant: [...s.practice, ...(s.extra ?? [])][k % (s.extra ? 3 : 2)], kept: false }])) }));
       }
       page.press({ act: 'again' }); page.press(k % 6 ? { scenario: ['war', 'quake', 'mountain', 'river', 'coast'][k % 5] } : { act: 'go' });
       if (/drill-q/.test(page.last())) page.press({ act: 'nomap' });
@@ -68,6 +68,11 @@ for (const lang of ['en', 'zh']) {
           assert.ok(/Checked against|What each source says/.test(page.last()), d.id);
           for (const [, url] of page.last().matchAll(/href="([^"]+)"/g)) assert.match(url, /^https:\/\//);
           assert.ok(!/undefined|\[object/.test(page.last()), d.id);
+        }
+        if (d.id === 'war-23') { // 煙迎面飄來：要記住的那句不能是同一座的「往上風處離開」
+          const said = page.last().match(/<div class="ifthen">[\s\S]*?<\/div>/)[0];
+          assert.match(said, lang === 'en' ? /drifting towards you[\s\S]*walk into it\. Go into the nearest building/ : /朝你飄來[\s\S]*不要迎著走。進最近的建築/);
+          assert.ok(!/往上風處離開|into the wind/.test(said));
         }
         page.press({ act: 'next' });
       }
@@ -93,7 +98,7 @@ test('兩種語言共用進度；英文沒下載到時中文照樣能練；中�
   page.store.set('survival-drill.v1', JSON.stringify({ schema_version: 1, cards: ['card-01'], day: null, rounds: 0, skills: { 'coast-rip': { step: 2, last: '2026-12-01', due: '2099-01-01', last_variant: 'coast-02', kept: false } } }));
   assert.match(await drill.overview(api()), /Lit: 1 of 11/); setLang('zh'); assert.match(await drill.overview(api()), /亮了 1 座，共 11 座/);
   // 中文先收起來的，英文寫明哪幾座不出
-  const part = { ...ZH, paused: ['毒氣'], skills: ZH.skills.filter((s) => s.id !== 'war-gas'), drills: ZH.drills.filter((d) => !['war-02', 'war-21', 'war-22'].includes(d.id)) };
+  const part = { ...ZH, paused: ['毒氣'], skills: ZH.skills.filter((s) => s.id !== 'war-gas'), drills: ZH.drills.filter((d) => !['war-02', 'war-21', 'war-22', 'war-23'].includes(d.id)) };
   setLang('en'); fakePage({ 'bank.json': part, 'bank.en.json': ENG }); drill = await fresh();
   const text = words(await drill.overview(api())); assert.match(text, /Not available in English at the moment: Poison gas\./); assert.match(text, /each beacon is one action/i);
   // 手冊版本不同就不出題

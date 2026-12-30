@@ -1,7 +1,7 @@
 {
  "說明": "由 01_src/build_drills.py 產生",
  "手冊版本": "584b3f51fab8",
- "題目數": 37,
+ "題目數": 38,
  "上架": [
   "war-01",
   "war-02",
@@ -17,6 +17,7 @@
   "war-12",
   "war-21",
   "war-22",
+  "war-23",
   "mountain-11",
   "mountain-12",
   "mountain-21",

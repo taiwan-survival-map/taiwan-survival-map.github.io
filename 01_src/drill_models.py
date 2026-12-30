@@ -38,6 +38,13 @@ class MapNeed(Strict):
     max_m: int = Field(gt=0)
 
 
+class Move(Strict):
+    """同一座烽火台裡，動作不一樣的情況，例如毒氣迎面飄來。答完顯示這一句，不顯示烽火台那句。"""
+    model_config = ConfigDict(extra="forbid", populate_by_name=True)
+    if_: str = Field(alias="if", max_length=30)  # 編寫的觸發條件
+    then: Ref  # 動作只能引用手冊
+
+
 class Drill(Strict):
     id: str = Field(pattern=DRILL_ID)
     scenario: Scenario
@@ -52,6 +59,7 @@ class Drill(Strict):
     agree: list[Ref] = []  # 討論題用：各方沒有分歧的部分
     pair_with: str | None = Field(default=None, pattern=DRILL_ID)  # 答案相反的題目要一起出，少一題就兩題都不出
     map_need: MapNeed | None = None
+    move: Move | None = None  # 動作和烽火台那句不同時才寫
     hands_on: bool = False  # 要動手的技能，看手機學不會，畫面會提醒去上實體課
     reviewed_on: date
 
@@ -66,6 +74,8 @@ class Drill(Strict):
         if self.kind == "discuss":
             if set(results) != {"open"} or any(o.text is None for o in self.options):
                 raise ValueError("討論題不能有對錯，選項文字要自己寫")
+            if self.move:
+                raise ValueError("討論題沒有標準動作")
             if not self.conflicts:
                 raise ValueError("討論題要指到手冊的分歧主題")
             return self
@@ -90,6 +100,7 @@ class Skill(Strict):
     then: Ref  # 動作只能引用手冊
     practice: list[str] = Field(min_length=2)
     test: str  # 留著的題目，隔 21 天以上才第一次考
+    extra: list[str] = []  # 動作不同的例外題，和 practice 分開放，舊版程式看不懂就不會出
     opposite: str | None = None  # 動作相反的另一座，要排在同一輪，少一座就兩座都不出
 
 
@@ -119,15 +130,18 @@ class DrillFile(Strict):
         if missing := set(self.held) - set(ids):
             raise ValueError(f"要收起來的題目不存在：{missing}")
         by = {d.id: d for d in self.drills}
-        used = [i for s in self.skills for i in (*s.practice, s.test)]
+        used = [i for s in self.skills for i in (*s.practice, *s.extra, s.test)]
         if len(used) != len(set(used)) or set(used) != {d.id for d in self.drills if d.kind == "choose"}:
             raise ValueError("每題計分題要剛好屬於一座烽火台")
         if len({s.id for s in self.skills}) != len(self.skills) or len({c.id for c in self.cards}) != len(self.cards):
             raise ValueError("烽火台或小卡的編號重複")
         for s in self.skills:
-            for i in (*s.practice, s.test):
+            if [i for i in (*s.practice, *s.extra, s.test) if bool(by[i].move) != (i in s.extra)]:
+                raise ValueError(f"「{s.name}」的例外題要寫自己的動作，其他題不能寫")
+            for i in (*s.practice, *s.extra, s.test):
                 right = next(o.ref.quote for o in by[i].options if o.result == "right")
-                if by[i].scenario != s.id.split("-")[0] or right not in s.then.quote:
+                then = by[i].move.then if by[i].move else s.then
+                if by[i].scenario != s.id.split("-")[0] or right not in then.quote:
                     raise ValueError(f"{i} 的答案和烽火台「{s.name}」的動作不一致")
             if s.opposite and next((x.opposite for x in self.skills if x.id == s.opposite), None) != s.id:
                 raise ValueError(f"{s.id} 的相反動作沒有互相指到")
