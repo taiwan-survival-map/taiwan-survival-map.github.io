@@ -1,9 +1,4 @@
 {
- "held": {
-  "war-02": "煙正朝人飄來，往上風走等於走進煙裡，情境要重寫",
-  "war-21": "風從背後吹來卻已經聞到味道，風向和味道對不起來",
-  "war-22": "地下停車場判斷不了上風處，要先教人上到室外"
- },
  "known_conflicts": [
   "蛇咬包紮",
   "失溫泡熱水",
@@ -88,8 +83,8 @@
    "scenario": "war",
    "kind": "choose",
    "level": 2,
-   "title": "爆炸後聞到異味",
-   "setup": "假設你在一樓門口，爆炸聲後聞到刺鼻異味，不明煙霧貼著地面過來。",
+   "title": "爆炸後冒出不明煙霧",
+   "setup": "假設你走在街上，前面路口爆炸，冒出不明煙霧。風從你背後吹向煙霧。",
    "options": [
     {
      "result": "right",
@@ -110,9 +105,9 @@
      }
     },
     {
-     "text": "留在室內，開窗讓煙散掉",
+     "text": "躲進旁邊的店，開窗讓煙散掉",
      "result": "harm",
-     "breaks": "把毒氣引進來。出不去時要做的正好相反。",
+     "breaks": "把毒氣引進來。躲進室內時要做的正好相反。",
      "ref": {
       "chapter": "戰時求生",
       "section": "化學與核災害",
@@ -126,7 +121,7 @@
     "https://opcw.org/resources/assistance-and-protection/what-do-chemical-emergency"
    ],
    "pair_with": "war-01",
-   "reviewed_on": "2026-12-29"
+   "reviewed_on": "2026-12-30"
   },
   {
    "id": "war-03",
@@ -407,7 +402,7 @@
    "kind": "choose",
    "level": 2,
    "title": "被困在溪中間",
-   "setup": "假設溪水暴漲，你和朋友困在溪中間的大石頭上，離岸邊約十公尺。",
+   "setup": "假設溪水暴漲，你和朋友困在溪中間高出水面的大石頭上，離岸邊約十公尺。",
    "options": [
     {
      "result": "right",
@@ -443,7 +438,7 @@
     "https://www.nfa.gov.tw/pro/index.php?code=list&ids=484",
     "https://wrb1.tainan.gov.tw/News_Content.aspx?n=5272&s=22285"
    ],
-   "reviewed_on": "2026-12-29"
+   "reviewed_on": "2026-12-30"
   },
   {
    "id": "coast-01",
@@ -623,8 +618,8 @@
    "scenario": "war",
    "kind": "choose",
    "level": 2,
-   "title": "捷運站外有刺鼻味",
-   "setup": "假設你在捷運站出口外，空氣有刺鼻味，前面幾個人咳嗽流淚。風從你背後吹向他們。",
+   "title": "捷運站外有人咳嗽",
+   "setup": "假設你在捷運站出口外，前面一群人咳嗽流淚。你還沒聞到味道，風從你背後吹向他們。",
    "options": [
     {
      "result": "right",
@@ -660,15 +655,15 @@
     "https://prepare.mnd.gov.tw/casualty-care-procedures",
     "https://opcw.org/resources/assistance-and-protection/what-do-chemical-emergency"
    ],
-   "reviewed_on": "2026-12-29"
+   "reviewed_on": "2026-12-30"
   },
   {
    "id": "war-22",
    "scenario": "war",
    "kind": "choose",
    "level": 2,
-   "title": "地下停車場有刺鼻味",
-   "setup": "假設空襲警報已經解除，你還在地下停車場，聞到刺鼻味。有人說「再躲一下比較安全」。",
+   "title": "走出地下室看到煙",
+   "setup": "假設空襲警報解除，你剛走出地下停車場。前面巷口飄出不明煙霧，風從你背後吹過去。有人說「回地下室比較安全」。",
    "options": [
     {
      "result": "right",
@@ -679,7 +674,7 @@
      }
     },
     {
-     "text": "聽他的，留在地下室再等等",
+     "text": "聽他的，回地下室再躲一下",
      "result": "harm",
      "breaks": "躲空襲往下是對的，但有毒氣時低處最危險。",
      "ref": {
@@ -689,9 +684,9 @@
      }
     },
     {
-     "text": "原地先脫外衣、找水沖洗",
+     "text": "停在原地，先脫外衣、找水沖洗",
      "result": "harm",
-     "breaks": "還在有毒的空氣裡就停下來，會吸進更多。",
+     "breaks": "離毒氣還很近就停下來。先到安全的地方再脫。",
      "ref": {
       "chapter": "戰時求生",
       "section": "化學與核災害",
@@ -704,7 +699,7 @@
     "https://prepare.mnd.gov.tw/casualty-care-procedures",
     "https://opcw.org/resources/assistance-and-protection/what-do-chemical-emergency"
    ],
-   "reviewed_on": "2026-12-29"
+   "reviewed_on": "2026-12-30"
   },
   {
    "id": "mountain-11",
@@ -1016,7 +1011,7 @@
    "kind": "choose",
    "level": 2,
    "title": "對岸遊客丟來繩子",
-   "setup": "假設你和家人困在溪中的大石上，對岸的遊客丟來一條繩子，叫你們綁在腰上走過去。",
+   "setup": "假設你和家人困在溪中高出水面的大石上，對岸的遊客丟來一條繩子，叫你們綁在腰上走過去。",
    "options": [
     {
      "result": "right",
@@ -1052,7 +1047,7 @@
     "https://www.nfa.gov.tw/pro/index.php?code=list&ids=484",
     "https://wrb1.tainan.gov.tw/News_Content.aspx?n=5272&s=22285"
    ],
-   "reviewed_on": "2026-12-29"
+   "reviewed_on": "2026-12-30"
   },
   {
    "id": "coast-11",
