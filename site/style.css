@@ -182,3 +182,12 @@ body.drilling #lang{display:none}
 :root:lang(en) .leaflet-control-attribution{max-width:calc(100vw - 24px)}
 :root:lang(en) .area-label{line-height:14px}:root:lang(en) .area-label.county{display:block;min-height:0;border:0}
 @media (max-width:389px){:root:lang(en) #scenarios{gap:4px}:root:lang(en) .head{flex-wrap:wrap}}
+
+/* ---------- 第一次進站的操作教學 ---------- */
+#tour{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--ink);overflow:hidden}
+#tour::backdrop{background:none}#tour.plain{background:#000a}#tour.plain .hole{display:none}
+#tour .hole{position:absolute;border-radius:16px;outline:3px solid #fff;box-shadow:0 0 0 200vmax #000a;pointer-events:none}
+#tour .card{position:absolute;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--bg);box-shadow:0 4px 24px #0006}
+#tour .bar,#tour .foot{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+#tour .btn{padding:0 12px}#tour .foot .btn{flex:1 1 auto}#tour .bar span{color:var(--soft)}
+#tour .text{flex:1 1 auto;overflow:auto}#tour h2{margin:0 0 4px;font-size:1.25rem;line-height:1.35;outline:none}#tour p{margin:0;line-height:1.55}

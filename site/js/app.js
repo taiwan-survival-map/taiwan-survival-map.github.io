@@ -7,6 +7,7 @@ import { applyStatic, en, locale, meters, setLang, t, zh } from './i18n.js';
 import * as view from './map.js';
 import * as mine from './mine.js';
 import * as store from './store.js';
+import * as tour from './tour.js';
 import { direction, distance, esc, nearest, norm, parseLatLng, toTWD97 } from './util.js';
 
 const { db } = data;
@@ -292,10 +293,37 @@ async function openKit(name, options = {}) {
 }
 // 翻過幾張小卡，只決定指南針有哪些盤面
 function practiced() { try { return JSON.parse(localStorage.getItem('survival-drill.v1'))?.cards?.length ?? 0; } catch { return 0; } }
+/* ---------- 操作教學 ---------- */
+// 網站載入完之前就已經在按的人，不再跳出教學蓋住他
+let touched = false;
+for (const x of ['pointerdown', 'keydown']) addEventListener(x, () => { touched = true; }, { once: true, capture: true });
+const foreign = () => !en() && !(navigator.languages ?? [navigator.language]).some((x) => /^zh/i.test(x));
+const toEnglish = ['English', () => switchLang('en')];
+// 手機沒有設中文的人，第一次打開先告訴他有英文版。不直接換，免得把手機設成英文的台灣人帶走
+const offerEnglish = () => { if (foreign()) notice('This map is also in English.', false, toEnglish); };
+function openTour(first = false) {
+  picking = null; notice('');
+  $('#results').hidden = true; $('#layer-box').hidden = true; $('#layers').setAttribute('aria-expanded', 'false');
+  if (snapTo !== 'half') snap('half'); // 面板拉滿時，119 和定位鍵是收起來的
+  let pushed = false;
+  tour.open({
+    lang: () => switchLang(en() ? 'zh' : 'en'),
+    close: (reason, byBack) => {
+      // 打 119 時不能退回上一頁，會把正在叫出的撥號畫面取消。多出來的那一筆改成「報位置」用
+      if (reason === 'call') { if (pushed) history.replaceState({ d: 1 }, ''); } else if (pushed && !byBack) stepBack(1);
+      if (reason === 'call') afterCall();
+      else if (reason === 'urgent') { realEmergency(); notice(t('先在上面選你遇到的情況，或直接搜尋。')); } else if (first && reason !== 'use') { if (foreign()) offerEnglish(); else if (reason === 'skip') notice(t('要看操作教學，到「我的」。')); }
+    },
+  });
+  try { history.pushState({ d: (history.state?.d ?? 0) + 1 }, ''); pushed = true; } catch { /* 同 remember */ }
+}
+// 撥號交給手機；同時把座標準備好，撥號時切回來就能念
+function afterCall() { if (snapTo === 'low') snap('half'); show('report'); locateIfAllowed(); }
+function realEmergency() { urgent = true; snap('full'); show('guide'); panel.focus(); }
 function endDrill(reason, target) {
   view.setMine(store.get().places);
   urgent = reason === 'real';
-  if (reason === 'real') { snap('full'); show('guide'); $('#panel').focus(); return; }
+  if (reason === 'real') return realEmergency();
   if (reason === 'timeout') notice(t('離開超過 5 分鐘，已結束演練。現在是真實地圖。'));
   if (reason !== 'chapter') { show(reason === 'quit' ? drillFrom : 'guide'); return; }
   setScenario(target.scenario); snap('full'); show('guide').then(() => {
@@ -352,6 +380,7 @@ function remember() {
 function onBack(e) {
   if (going) { clearTimeout(going); going = 0; return remember(); }
   const d = e.state?.d ?? 0;
+  if (tour.active()) return tour.close('skip', true);
   if (kit?.active()) return kit.close(true);
   if (drill?.active()) return drill.exit('quit');
   if (d >= depth(tab)) return;
@@ -405,7 +434,8 @@ async function onPanelClick(e) {
   else if (b.dataset.do === 'meet') { mine.addPlace(detail.r[0], detail.r[1], describe(detail.kind, detail.r).name); b.disabled = true; }
   else if (b.dataset.do === 'copy') {
     try { await navigator.clipboard.writeText(reportText()); b.textContent = t('已複製'); } catch { notice(t('不能複製，請照著念。')); }
-  } else if (tab === 'mine') await mine.onClick(b);
+  } else if (b.dataset.do === 'tour') openTour();
+  else if (tab === 'mine') await mine.onClick(b);
   else if (tab === 'drill' && drill.press(b)) await render();
 }
 
@@ -570,7 +600,7 @@ function switchLang(next) {
 }
 function showLang() {
   const before = en();
-  applyLang(); failed?.();
+  applyLang(); failed?.(); tour.draw();
   if (before === en() || !db.handbook || !db.english) return;
   notice(''); picking = null;
   drawScenarios(); drawLayerBox(); drawLocate(); view.setMine(store.get().places); view.relabel();
@@ -582,7 +612,7 @@ function showLang() {
   render('reset');
 }
 async function start() {
-  const s = store.load();
+  const visit = tour.visit(), s = store.load(); // visit 要在第一次寫入設定之前問
   applySize(); applyLang();
   $('#lang').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) switchLang(b.dataset.lang); });
   try { await data.loadCore(); } catch (e) {
@@ -624,18 +654,18 @@ async function start() {
     if (tab === 'mine') render(document.activeElement.matches('input, textarea') ? undefined : 'reset');
   });
   $('#locate').addEventListener('click', locate);
-  // 撥號交給手機；同時把座標準備好，撥號時切回來就能念
-  $('#sos').addEventListener('click', () => setTimeout(() => { if (snapTo === 'low') snap('half'); show('report'); locateIfAllowed(); }));
+  $('#sos').addEventListener('click', () => setTimeout(afterCall));
   $('#layers').addEventListener('click', () => { const box = $('#layer-box'); box.hidden = !box.hidden; $('#layers').setAttribute('aria-expanded', String(!box.hidden)); });
   $('#layer-box').addEventListener('change', (e) => setLayer(e.target.dataset.layer, e.target.checked));
   $('#q').addEventListener('input', (e) => search(e.target.value));
   $('#search').addEventListener('submit', (e) => { e.preventDefault(); submit(); });
   $('#results').addEventListener('click', (e) => { if (e.target.closest('[data-lang]')) return switchLang('en'); const b = e.target.closest('[data-hit]'); if (b) choose(Number(b.dataset.hit)); });
-  addEventListener('resize', () => snap(snapTo));
+  addEventListener('resize', () => { snap(snapTo); tour.place(); });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', view.recolor);
   if (store.broken()) notice(t('之前存的約定讀不出來，原始內容還留著。請到「我的」看。'), true);
-  // 手機沒有設中文的人，第一次打開先告訴他有英文版。不直接換，免得把手機設成英文的台灣人帶走
-  else if (!en() && !(navigator.languages ?? [navigator.language]).some((x) => /^zh/i.test(x))) notice('This map is also in English.', false, ['English', () => switchLang('en')]);
+  else if (visit === 'show' && !touched) try { openTour(true); } catch { /* 教學打不開，地圖照樣要能用 */ }
+  else if (visit !== 'no') notice(t('第一次用這張地圖？'), false, ...(foreign() ? [toEnglish] : []), [t('看操作教學'), openTour]);
+  else offerEnglish();
   document.documentElement.dataset.ready = '1';
 }
 

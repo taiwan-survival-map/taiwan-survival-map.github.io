@@ -22,7 +22,7 @@ const holes = (s) => [...s.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort().join();
 /* ---------- 文字 ---------- */
 // 不經過 t() 的中文：手冊裡的章節名稱、固定印中文的家庭卡、給人看的中文、只在中文介面用的整段
 const SKIP = new Set(['en.js', 'english.js', 'find.js']);
-const NOT_UI = ['打雷', '來源互相矛盾', '和家人失散', '臺', '公尺', '公里', '假設你在這裡', 'A 點', '四', '三', '工具畫面沒有載入', ' 下載', '連線時即時取得', '內政部國土測繪中心', '關閉'];
+const NOT_UI = ['打雷', '來源互相矛盾', '和家人失散', '臺', '公尺', '公里', '假設你在這裡', 'A 點', '四', '三', '工具畫面沒有載入', ' 下載', '連線時即時取得', '中文', '內政部國土測繪中心', '關閉'];
 test('程式和網頁裡的介面文字都有英文，填空一樣，英文裡沒有夾中文，也沒有多餘的項目', async () => {
   const js = [...(await readdir(join(SITE, 'js'))).filter((f) => !SKIP.has(f)).map((f) => join(SITE, 'js', f)), join(SITE, 'kit/kit.js')];
   const used = new Set(), missing = [];

@@ -71,6 +71,7 @@ export async function html() {
     ${section('offline', t('離線資料'), `<div data-part="offline">${can ? `<p>${t('手冊、收容處所和行政區界已經存好。防空避難點要自己選縣市下載。')}</p>` : `<p class="warn">${t('離線資料還沒存好。請用一般視窗開正式網站，等一下再回來看。')}</p>`}
     ${db.index.map((c) => `<div class="county"><div>${data.countyHtml(c.county)}<br><small>${c.bbox ? t('{n} 處，{size}', { n: c.n.toLocaleString(), size: c.kb >= 1024 ? `${(c.kb / 1024).toFixed(1)} MB` : `${c.kb} KB` }) : t('授權未確認，請到警政署網站查')}</small></div>${c.bbox ? `<button class="btn" type="button" data-keep="${c.code}" ${kept.has(c.code) || !can ? 'disabled' : ''}>${t(kept.has(c.code) ? '已下載' : '下載')}</button>` : ''}</div>`).join('')}</div>`)}
     ${section('display', t('字體大小'), `<div class="row" role="group" aria-label="${t('字體大小')}">${[['standard', '標準'], ['large', '大']].map(([k, v]) => `<button class="btn" type="button" data-size="${k}" aria-pressed="${s.text_size === k}">${t(v)}</button>`).join('')}</div>`)}
+    ${section('tour', t('操作教學'), `<p class="quiet">${t('第一次進站時跳出來的說明，隨時可以再看一次。')}</p><div class="row"><button class="btn main" type="button" data-do="tour">${t('看操作教學')}</button></div>`)}
     ${section('privacy', t('隱私與清除'), `${privacyHtml()}<h3>${t('清除')}</h3>
     <div class="row"><button class="btn" type="button" data-wipe="family">${t('只清約定')}</button><button class="btn" type="button" data-wipe="offline">${t('只清離線資料')}</button><button class="btn" type="button" data-wipe="all">${t('全部清除')}</button></div>
     <p class="quiet">${t('全部清除後，下次要有網路才開得起來。沒有網路時不要按。')}</p>`)}

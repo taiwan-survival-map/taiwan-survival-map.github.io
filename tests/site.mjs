@@ -22,9 +22,10 @@ export async function serve({ full = true } = {}) {
   await new Promise((ok) => server.listen(0, ok));
   return { url: `http://localhost:${server.address().port}/`, stop: () => new Promise((ok) => { server.close(ok); server.closeAllConnections(); }) };
 }
+// tour：預設當作看過操作教學。要測第一次進站，用 { tour: true }
 export async function open(browser, url, options = {}) {
-  const { width = 390, height = 844, sw = 'block', tiles = false, geo = { latitude: 25.0418, longitude: 121.5436, accuracy: 18 }, patch = {}, ...rest } = options;
-  const ctx = await browser.newContext({ viewport: { width, height }, isMobile: width < 900, hasTouch: width < 900, locale: 'zh-TW', timezoneId: 'Asia/Taipei', serviceWorkers: sw, ...(geo ? { geolocation: geo, permissions: ['geolocation'] } : {}), ...rest });
+  const { width = 390, height = 844, sw = 'block', tiles = false, geo = { latitude: 25.0418, longitude: 121.5436, accuracy: 18 }, patch = {}, tour = false, ...rest } = options;
+  const ctx = await browser.newContext({ viewport: { width, height }, isMobile: width < 900, hasTouch: width < 900, locale: 'zh-TW', timezoneId: 'Asia/Taipei', serviceWorkers: sw, ...(tour ? {} : { storageState: { cookies: [], origins: [{ origin: new URL(url).origin, localStorage: [{ name: 'survival-tour.v1', value: 'seen' }] }] } }), ...(geo ? { geolocation: geo, permissions: ['geolocation'] } : {}), ...rest });
   const requests = [], errors = [];
   ctx.on('request', (r) => requests.push({ url: r.url(), method: r.method(), body: r.postData() }));
   await ctx.route('https://wmts.nlsc.gov.tw/**', (r) => (tiles ? r.fulfill({ contentType: 'image/png', body: PNG }) : r.abort()));
