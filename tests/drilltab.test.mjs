@@ -36,10 +36,12 @@ for (const [width, height] of [[320, 568], [360, 640], [390, 844], [568, 320], [
         const go = document.querySelector('.drill-tab .dock .btn'), g = go.getBoundingClientRect(), v = p.getBoundingClientRect();
         return { n: list.length, row: new Set(box.map((r) => r.top)).size, lines: list.map((b) => { const r = document.createRange(); r.selectNodeContents(b); return r.getClientRects().length; }), room, cut: list.filter((b) => b.scrollWidth > b.clientWidth + 1).map((b) => b.textContent), small: box.filter((r) => r.width < 43.5 || r.height < 43.5 || r.left < -0.5 || r.right > innerWidth + 0.5).length,
           over: Math.max(document.documentElement.scrollWidth - innerWidth, p.scrollWidth - p.clientWidth), go: getComputedStyle(go.parentElement).display === 'none' || (g.top >= v.top && g.bottom <= innerHeight + 1),
+          under: getComputedStyle(go.parentElement).display === 'none' ? 0 : Math.round(innerHeight - go.parentElement.getBoundingClientRect().bottom), one: Math.min(...[...p.querySelectorAll('.one button')].map((b) => b.offsetWidth)), fire: p.querySelector('.island').getBoundingClientRect().top - v.top,
           bad: [...p.querySelectorAll('button')].filter((b) => b.offsetParent && (b.offsetHeight < 43.5 || b.scrollWidth > b.clientWidth + 1)).map((b) => b.textContent) };
       });
       assert.deepEqual([got.n, got.row, got.cut, got.small, got.bad], [5, 1, [], 0, []], JSON.stringify(got));
       assert.ok(got.lines.every((l) => l === 1), '分頁的字折成兩行'); assert.ok(got.over <= 0, `超出 ${got.over}`); assert.ok(got.go, '開始鍵不用捲就看得到');
+      assert.ok(got.under <= 0, `開始鍵下面露出 ${got.under}`); assert.ok(got.one >= 44, `只練一種的按鈕太窄：${got.one}`); if (height >= 800 && lang === 'zh') assert.ok(got.fire < 170, `一打開看不到烽火台：${got.fire}`);
       assert.ok(Math.min(...got.room) >= 3.5, `字和字太近：${got.room}`);
       rows.push({ 畫面: `${width}×${height}${large ? ' 大字' : ''} ${lang}`, 最窄的留白: Math.min(...got.room) });
       assert.deepEqual(errors, []);
