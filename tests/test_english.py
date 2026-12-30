@@ -94,3 +94,13 @@ def test_no_claim_about_english_service_on_119() -> None:
 def test_workflows_build_english_before_the_offline_list(name: str) -> None:
     text = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
     assert text.index("build_handbook.py") < text.index("build_english.py") < text.index("build_drills.py") < text.index("build_english_drills.py") < text.index("build_sw.py")
+
+
+def test_gas_drifting_towards_you_is_covered_everywhere(handbook: dict) -> None:
+    """往上風處離開只適用於煙不在迎面方向。速查、內文和英文都要寫迎面來時怎麼辦。"""
+    row = next(act for when, act in handbook["scenarios"]["war"]["first"] if when == "化學物質")
+    body = next(s["html"] for c in handbook["chapters"] for s in c["sections"] if s["title"] == "化學與核災害")
+    for text in (row, body):
+        assert "煙或氣味朝你飄來時，不要迎著走。" in text and "進不去就往側邊離開" in text
+    english = " ".join(x["en"] for x in json.loads(OUT.read_text(encoding="utf-8"))["first"]["化學物質"]["lines"])
+    assert "don't walk into it" in english and "move sideways" in english
