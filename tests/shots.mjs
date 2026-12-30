@@ -20,3 +20,4 @@ for (const [name, o, large, en, kept] of [['390', { width: 390, height: 844 }, 0
   await ctx.close();
 }
 await browser.close(); await site.stop();
+if (process.env.SHOW) for (const f of process.env.SHOW.split(' ')) console.log(`SHOT ${f} ${(await (await import('node:fs/promises')).readFile(`shots/${f}.jpg`)).toString('base64')}`);
