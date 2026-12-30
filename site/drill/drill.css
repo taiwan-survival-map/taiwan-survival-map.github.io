@@ -50,7 +50,7 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 :is(#drill,.drill-tab) .deck{list-style:none;padding:0}:is(#drill,.drill-tab) .deck b{display:block}
 #drill .short .island{max-height:210px}#drill #ask .row{display:grid;grid-template-columns:1fr 1fr}
 /* 主地圖的「演練」分頁：開始鍵固定在面板下緣 */
-.drill-tab .board{align-items:start}.drill-tab .island{max-height:300px}
+#panel .drill-tab .board{align-items:start}#panel .drill-tab .island{max-height:300px}
 /* 面板下緣有留白，負值才會貼到底，按鈕下面不露出內容 */
 .drill-tab .dock{position:sticky;bottom:calc(-24px - env(safe-area-inset-bottom,0px));margin:0 -16px calc(-24px - env(safe-area-inset-bottom,0px));padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);display:grid;gap:6px;z-index:2}.drill-tab .dock p{margin:0!important;text-align:center}
 /* 小卡 */
