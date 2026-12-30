@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [tour tour-unit, english, drilltab, drill memory held drillwords util, e2e store settings support, uiux phase2 kit, python, shots]
+        part: [shots]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

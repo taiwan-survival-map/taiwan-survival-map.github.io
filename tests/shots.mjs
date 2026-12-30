@@ -12,7 +12,7 @@ for (const lang of ['zh', 'en']) for (const [name, o, large] of [['320', { width
       { name: 'survival-drill.v1', value: JSON.stringify({ schema_version: 1, cards: [], day: null, rounds: 0, skills: { 'war-alarm': { ...past, last_variant: 'war-01' }, 'war-gas': { ...past, last_variant: 'war-02' } } }) }] }] } });
     const day = (await page.evaluate(() => new Date().getFullYear())); assert.ok(day >= 2026);
     const fits = async (what) => { const w = await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.querySelector('#drill-body').scrollWidth - document.querySelector('#drill-body').clientWidth]); assert.ok(w.every((x) => x <= 1), `${lang} ${name} ${what} 超出 ${w}`); };
-    const snap = async () => { if (pick === 1) sheets[lang].push({ w: o.width, b: (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64') }); };
+    const snap = async () => { await page.waitForTimeout(900); if (pick === 1) sheets[lang].push({ w: o.width, b: (await page.screenshot({ type: 'jpeg', quality: 70 })).toString('base64') }); };
     await page.click('#t-drill'); await page.click('#panel [data-do=drill][data-only=war]'); await page.click('[data-act=safe]');
     await page.waitForFunction(() => document.querySelector('#drill-q') || document.querySelector('#drill .setup'));
     if (await page.locator('#drill-q').count()) await page.click('[data-act=nomap]');
